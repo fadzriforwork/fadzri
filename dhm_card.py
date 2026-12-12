@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 import requests
 
-from news_bot import (APIFY_URL, GEMINI_URL, HISTORY, ROOT, SHORTCODE, exact_source_title, fetch_file,
+from news_bot import (APIFY_URL, GEMINI_URL, HISTORY, ROOT, SHORTCODE, fetch_file,
                       image_urls, media_from_row, telegram)
 
 DETECTION_PROMPT = (
@@ -232,6 +232,7 @@ def instagram_source(session, shortcode, kind):
     if not token:
         return None, "", "", ""
     url = f"https://www.instagram.com/{kind}/{shortcode}/"
+    caption = title = media_name = ""
     try:
         response = session.post(
             APIFY_URL, headers={"Authorization": f"Bearer {token}"},
@@ -244,10 +245,10 @@ def instagram_source(session, shortcode, kind):
         for item in response.json():
             if not isinstance(item, dict) or item.get("shortCode") != shortcode:
                 continue
-            media = media_from_row(item)
             caption = str(item.get("caption") or "")
             title = str(item.get("title") or item.get("headline") or "")
             media_name = str(item.get("sourceName") or item.get("ownerFullName") or item.get("ownerUsername") or "")
+            media = media_from_row(item)
             if len(media) > 1:
                 candidates = []
                 # Alternatives precede the cover, which often contains the text poster.
@@ -275,7 +276,7 @@ def instagram_source(session, shortcode, kind):
             return None, caption, title, media_name
     except (ValueError, requests.RequestException, TypeError):
         pass
-    return None, "", "", ""
+    return None, caption, title, media_name
 
 
 def saved_source_title(shortcode):
@@ -285,6 +286,49 @@ def saved_source_title(shortcode):
         return ""
     return next((record["source_title"] for record in history.values()
                  if record.get("shortcode") == shortcode and record.get("source_title")), "")
+
+
+MEDIA_NAMES = (
+    "Detik.com", "Detikcom", "Detik News", "CNN Indonesia", "Kompas.com",
+    "Kompas", "Tempo.co", "Antara News", "Liputan6.com", "Tribunnews.com",
+)
+TITLE_LABEL = re.compile(r"^(?:judul|headline)\s*:\s*", re.IGNORECASE)
+CAPTION_METADATA = re.compile(
+    r"^\s*(?:🕒\s*)?(?:sumber|source|via|credit|kredit|foto|jam posting|diposting)\s*:",
+    re.IGNORECASE,
+)
+
+
+def select_headline(source_title, source_caption, media_name, shortcode):
+    """Use the current source first, and the previously recorded source title as fallback."""
+    publishers = {*MEDIA_NAMES}
+    publishers.update(name.strip() for name in (media_name, media_name.lstrip("@")) if name.strip())
+    names = "|".join(re.escape(name) for name in sorted(publishers))
+    publisher_suffix = re.compile(rf"(?:\s+[-–—]\s+|\s*\|\s*)(?:{names})\s*$", re.IGNORECASE)
+
+    def normalized(line):
+        line = TITLE_LABEL.sub("", line.strip())
+        return publisher_suffix.sub("", line).strip()
+
+    caption_lines = []
+    for line in source_caption.splitlines():
+        if CAPTION_METADATA.match(line):
+            continue
+        text = re.sub(r"(^|\s)(?:https?://\S+|[#＃@][\w.]+)", r"\1", line).strip()
+        if any(letter.isalpha() for letter in normalized(text)):
+            caption_lines.append(text)
+    marked_title = next((line for line in caption_lines if TITLE_LABEL.match(line)), "")
+    caption_title = marked_title or (caption_lines[0] if caption_lines else "")
+    for origin, candidate in (("judul sumber", source_title), ("baris caption asli", caption_title)):
+        title = normalized(candidate)
+        if any(letter.isalpha() for letter in title):
+            print(f"Headline DHM [{shortcode}]: {origin}", flush=True)
+            return title.upper()
+    title = normalized(saved_source_title(shortcode))
+    if any(letter.isalpha() for letter in title):
+        print(f"Headline DHM [{shortcode}]: judul asli dari riwayat", flush=True)
+        return title.upper()
+    raise ValueError(f"Judul atau caption asli tidak tersedia untuk {shortcode}.")
 
 
 def canva_overlay():
@@ -386,7 +430,7 @@ def main():
             raise ValueError("Clean-up status: FAILED — GEMINI_API_KEY belum tersedia; kartu tidak dikirim.")
         image, source_caption, source_title, media_name = instagram_source(session, shortcode, kind)
         # DHM_CAPTION may be the Telegram summary; never use it as the headline.
-        title = exact_source_title(source_title or saved_source_title(shortcode), source_caption, media_name)
+        title = select_headline(source_title, source_caption, media_name, shortcode)
         if not image:
             image = telegram_image(session, token, os.environ.get("DHM_FILE_ID", ""))
         if not image:
