@@ -1,8 +1,13 @@
 {
   "d6a3a6b99d6b826805f8e9b9a743a2dddedc9fcf3a9826ad802320b1bcae7e32": {
+    "followup": "single",
+    "media_message_ids": [
+      79
+    ],
     "shortcode": "Dg1XihxSy0r",
-    "state": "media_sending",
+    "state": "media_sent",
     "url": "https://www.instagram.com/p/Dg1XihxSy0r/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   }
 }
