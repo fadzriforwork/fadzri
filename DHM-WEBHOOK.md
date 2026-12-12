@@ -12,6 +12,6 @@ Raw media tetap dikirim oleh News Auto-Poster. Kartu hanya dibuat oleh workflow 
 
 Jika foto Telegram atau caption tidak tersedia, renderer mencoba satu lookup Apify dari shortcode, yang dapat memakai kredit. API key Gemini opsional. Saat Gemini tidak tersedia, headline lokal memakai potongan caption sampai 13 kata. Jadwal pengiriman tidak perlu laptop menyala. URL Worker harus terdaftar sebelum tombol DHM ditampilkan.
 
-## Pembersihan foto opsional
+## Pembersihan foto wajib
 
-Set variabel GitHub `DHM_IMAGE_EDIT_MODEL` ke `gemini-3.1-flash-lite-image` bila ingin mengaktifkan model edit gambar berbayar memakai `GEMINI_API_KEY`. Tahap ini hanya dipanggil saat render kartu. Hasil valid disimpan sebagai `cleaned_bg.png`. Jika model/key tidak disetel atau API gagal, kartu memakai gambar sumber. Gunakan log render untuk membedakan hasil AI dan fallback.
+Workflow render memakai `GEMINI_API_KEY` dengan akses ke `gemini-2.5-flash-image` untuk membersihkan foto, dan Gemini 3.5 Flash-Lite untuk seleksi slide, validasi visual, serta headline 9–13 kata. Render berhenti sebelum mengirim apabila kunci tidak tersedia atau foto edit belum lolos verifikasi. Untuk carousel, bot memeriksa kandidat slide alternatif dari Apify. Overlay diambil dari `OVERLAY DHM NEWS.png`; pada ekspor contoh yang dikenal, headline contoh di dalam PNG dikeluarkan saat render.
