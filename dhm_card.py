@@ -299,7 +299,17 @@ CAPTION_METADATA = re.compile(
 )
 
 
-def select_headline(source_title, source_caption, media_name, shortcode):
+def legacy_telegram_caption(caption):
+    """The old forwarder used this exact footer for verbatim Instagram captions."""
+    lines = [line.strip() for line in caption.splitlines() if line.strip()]
+    if (len(lines) >= 3 and lines[-1] == "#DHM #departemenHiburanMalam"
+            and lines[-2].startswith("🕒 Diposting:")
+            and not any(line.startswith("🕒 Jam Posting:") for line in lines)):
+        return "\n".join(lines[:-2])
+    return ""
+
+
+def select_headline(source_title, source_caption, media_name, shortcode, telegram_caption=""):
     """Use the current source first, and the previously recorded source title as fallback."""
     publishers = {*MEDIA_NAMES}
     publishers.update(name.strip() for name in (media_name, media_name.lstrip("@")) if name.strip())
@@ -310,24 +320,26 @@ def select_headline(source_title, source_caption, media_name, shortcode):
         line = TITLE_LABEL.sub("", line.strip())
         return publisher_suffix.sub("", line).strip()
 
-    caption_lines = []
-    for line in source_caption.splitlines():
-        if CAPTION_METADATA.match(line):
-            continue
-        text = re.sub(r"(^|\s)(?:https?://\S+|[#＃@][\w.]+)", r"\1", line).strip()
-        if any(letter.isalpha() for letter in normalized(text)):
-            caption_lines.append(text)
-    marked_title = next((line for line in caption_lines if TITLE_LABEL.match(line)), "")
-    caption_title = marked_title or (caption_lines[0] if caption_lines else "")
-    for origin, candidate in (("judul sumber", source_title), ("baris caption asli", caption_title)):
+    def title_line(caption):
+        caption_lines = []
+        for line in caption.splitlines():
+            if CAPTION_METADATA.match(line):
+                continue
+            text = re.sub(r"(^|\s)(?:https?://\S+|[#＃@][\w.]+)", r"\1", line).strip()
+            if any(letter.isalpha() for letter in normalized(text)):
+                caption_lines.append(text)
+        marked_title = next((line for line in caption_lines if TITLE_LABEL.match(line)), "")
+        return marked_title or (caption_lines[0] if caption_lines else "")
+    for origin, candidate in (
+        ("judul sumber", source_title),
+        ("baris caption asli", title_line(source_caption)),
+        ("judul asli dari riwayat", saved_source_title(shortcode)),
+        ("caption Telegram format asli", title_line(legacy_telegram_caption(telegram_caption))),
+    ):
         title = normalized(candidate)
         if any(letter.isalpha() for letter in title):
             print(f"Headline DHM [{shortcode}]: {origin}", flush=True)
             return title.upper()
-    title = normalized(saved_source_title(shortcode))
-    if any(letter.isalpha() for letter in title):
-        print(f"Headline DHM [{shortcode}]: judul asli dari riwayat", flush=True)
-        return title.upper()
     raise ValueError(f"Judul atau caption asli tidak tersedia untuk {shortcode}.")
 
 
@@ -429,8 +441,9 @@ def main():
         if not os.getenv("GEMINI_API_KEY", "").strip():
             raise ValueError("Clean-up status: FAILED — GEMINI_API_KEY belum tersedia; kartu tidak dikirim.")
         image, source_caption, source_title, media_name = instagram_source(session, shortcode, kind)
-        # DHM_CAPTION may be the Telegram summary; never use it as the headline.
-        title = select_headline(source_title, source_caption, media_name, shortcode)
+        title = select_headline(
+            source_title, source_caption, media_name, shortcode, os.getenv("DHM_CAPTION", "")
+        )
         if not image:
             image = telegram_image(session, token, os.environ.get("DHM_FILE_ID", ""))
         if not image:
