@@ -11,3 +11,7 @@ Raw media tetap dikirim oleh News Auto-Poster. Kartu hanya dibuat oleh workflow 
 5. Jalankan **News Auto-Poster → live**, atau tunggu jadwal. Klik **DHM** pada kiriman baru. Worker langsung memberi pop-up dan memicu render. Kartu dikirim sebagai balasan ke pesan sumber. Riwayat raw media tetap berlaku. Kiriman lama tidak diedit.
 
 Jika foto Telegram atau caption tidak tersedia, renderer mencoba satu lookup Apify dari shortcode, yang dapat memakai kredit. API key Gemini opsional. Saat Gemini tidak tersedia, headline lokal memakai potongan caption sampai 13 kata. Jadwal pengiriman tidak perlu laptop menyala. URL Worker harus terdaftar sebelum tombol DHM ditampilkan.
+
+## Pembersihan foto opsional
+
+Set variabel GitHub `DHM_IMAGE_EDIT_MODEL` ke `gemini-3.1-flash-lite-image` bila ingin mengaktifkan model edit gambar berbayar memakai `GEMINI_API_KEY`. Tahap ini hanya dipanggil saat render kartu. Hasil valid disimpan sebagai `cleaned_bg.png`. Jika model/key tidak disetel atau API gagal, kartu memakai gambar sumber. Gunakan log render untuk membedakan hasil AI dan fallback.
