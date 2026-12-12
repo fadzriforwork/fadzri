@@ -3,6 +3,7 @@ import hashlib
 import html
 import io
 import json
+import math
 import os
 import re
 from pathlib import Path
@@ -13,13 +14,28 @@ import requests
 from news_bot import (APIFY_URL, GEMINI_URL, ROOT, SHORTCODE, clean_caption, fetch_file,
                       image_urls, media_from_row, telegram)
 
-CLEANUP_PROMPT = (
-    "Remove all text, headlines, captions, logos, watermarks, graphic overlays, and dark gradient "
-    "bars from this image. Reconstruct the natural background and subject seamlessly so it looks "
-    "like a clean, unedited original photograph with zero text or logos. Keep the main subject, "
-    "colors, and lighting completely identical."
+DETECTION_MODEL = "gemini-2.5-flash"
+HEADLINE_MODEL = "gemini-2.5-flash-lite"
+DETECTION_PROMPT = (
+    "Locate all overlaid editorial elements requiring removal from this Instagram news image: "
+    "poster headlines, subtitles, graphic text, publisher logos (including tiny or faint logos such "
+    "as hai), stars or icons that form a logo, and watermarks. Use separate tight rectangles around "
+    "individual lines or marks rather than one huge rectangle. Do not include real-world lettering "
+    "physically present in the photographed scene, or faces and natural subjects. "
+    "Return JSON only: {\"boxes\":[{\"bounding_box\":[ymin,xmin,ymax,xmax]}]}. "
+    "Use integer coordinates normalized to 0–1000, in Y,X,Y,X order. "
+    "Return {\"boxes\":[]} only if there are no visible editorial overlays."
 )
-IMAGE_EDIT_MODEL = "gemini-2.5-flash-image"
+BOX_SCHEMA = {
+    "type": "object",
+    "properties": {"boxes": {"type": "array", "items": {
+        "type": "object",
+        "properties": {"bounding_box": {"type": "array", "items": {"type": "integer"},
+                                         "minItems": 4, "maxItems": 4}},
+        "required": ["bounding_box"],
+    }}},
+    "required": ["boxes"],
+}
 CANVA_SAMPLE = "df68d8c1d49842f7162232f1606aa3cb4cb50565e4105946c7469b7c0956baeb"
 OVERLAY_NAME = "OVERLAY DHM NEWS.png"
 
@@ -29,9 +45,9 @@ def image_part(image):
     return {"inline_data": {"mime_type": mime, "data": base64.b64encode(data).decode("ascii")}}
 
 
-def gemini_choice(session, token, parts):
+def gemini_choice(session, token, parts, url=GEMINI_URL):
     try:
-        response = session.post(GEMINI_URL, headers={"x-goog-api-key": token},
+        response = session.post(url, headers={"x-goog-api-key": token},
                                 json={"contents": [{"parts": parts}]},
                                 timeout=(6, 22), allow_redirects=False)
         if response.ok:
@@ -42,11 +58,11 @@ def gemini_choice(session, token, parts):
     return ""
 
 
-def photo_preview(image):
+def photo_preview(image, size=(512, 680)):
     from PIL import Image
 
     with Image.open(io.BytesIO(image[0])) as source:
-        source.thumbnail((512, 680))
+        source.thumbnail(size)
         output = io.BytesIO()
         source.convert("RGB").save(output, format="JPEG", quality=82)
         return output.getvalue(), "image/jpeg"
@@ -65,59 +81,83 @@ def gemini_error(response, token):
         return ""
 
 
-def clean_background(session, image, destination):
-    from PIL import Image
-
-    model = IMAGE_EDIT_MODEL
-    token = os.getenv("GEMINI_API_KEY", "").strip()
-    if not token:
-        raise ValueError("Clean-up status: FAILED — GEMINI_API_KEY belum tersedia; kartu tidak dikirim.")
-
-    content, mime = image
-    # Normalize formats that the image API may not accept inline.
+def detect_boxes(session, token, image):
+    url = GEMINI_URL.replace("gemini-3.5-flash-lite", DETECTION_MODEL)
+    photo = photo_preview(image, size=(1536, 1536))
     try:
-        if mime not in {"image/jpeg", "image/png", "image/webp"}:
-            with Image.open(io.BytesIO(content)) as source:
-                buffer = io.BytesIO()
-                source.convert("RGB").save(buffer, format="PNG")
-                content, mime = buffer.getvalue(), "image/png"
         response = session.post(
-            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-            headers={"x-goog-api-key": token},
-            json={"contents": [{"parts": [
-                      {"text": CLEANUP_PROMPT},
-                      {"inline_data": {"mime_type": mime, "data": base64.b64encode(content).decode("ascii")}},
-                  ]}],
-                  "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]}},
-            timeout=(8, 100), allow_redirects=False,
+            url, headers={"x-goog-api-key": token},
+            json={"contents": [{"parts": [{"text": DETECTION_PROMPT}, image_part(photo)]}],
+                  "generationConfig": {"responseMimeType": "application/json",
+                                       "responseJsonSchema": BOX_SCHEMA}},
+            timeout=(8, 35), allow_redirects=False,
         )
         if not response.ok:
             detail = gemini_error(response, token)
-            raise ValueError(f"Clean-up status: FAILED — Gemini HTTP {response.status_code}. {detail}")
-        for candidate in response.json().get("candidates", []):
-            for part in candidate.get("content", {}).get("parts", []):
-                inline = part.get("inlineData") or part.get("inline_data") or {}
-                if not inline.get("data") or not (inline.get("mimeType") or inline.get("mime_type") or "").startswith("image/"):
-                    continue
-                with Image.open(io.BytesIO(base64.b64decode(inline["data"], validate=True))) as edited:
-                    edited.convert("RGB").save(destination, format="PNG")
-                cleaned = destination.read_bytes(), "image/png"
-                review = gemini_choice(session, token, [{"text": (
-                    "Inspect this news photograph for any visible editorial lettering, news headline, "
-                    "publisher logo, watermark or graphics overlaid on the photograph. Ignore lettering "
-                    "that is physically part of the photographed scene. Answer only CLEAN if there are "
-                    "no visible editorial overlays, or DIRTY otherwise."
-                )}, image_part(photo_preview(cleaned))])
-                if review.upper() != "CLEAN":
-                    raise ValueError("Clean-up status: FAILED — foto hasil edit belum lulus pemeriksaan visual.")
-                print("Clean-up status: SUCCESS")
-                return cleaned
+            raise ValueError(f"Clean-up status: FAILED — Gemini Vision HTTP {response.status_code}. {detail}")
+        parts = response.json()["candidates"][0]["content"]["parts"]
+        payload = json.loads("".join(part.get("text", "") for part in parts if not part.get("thought")))
+        entries = payload["boxes"]
+        if not isinstance(entries, list):
+            raise TypeError
+        boxes = []
+        for entry in entries:
+            rect = entry["bounding_box"]
+            if len(rect) != 4 or any(type(value) is not int or not 0 <= value <= 1000 for value in rect):
+                raise TypeError
+            y1, x1, y2, x2 = rect
+            if y1 >= y2 or x1 >= x2:
+                raise TypeError
+            boxes.append((y1, x1, y2, x2))
+        return boxes
     except ValueError as error:
         if str(error).startswith("Clean-up status:"):
             raise
-    except (requests.RequestException, TypeError, OSError, AttributeError, Image.DecompressionBombError):
+    except (requests.RequestException, KeyError, IndexError, TypeError, AttributeError):
         pass
-    raise ValueError("Clean-up status: FAILED — Gemini tidak menghasilkan PNG yang dapat dipakai.")
+    raise ValueError("Clean-up status: FAILED — respons koordinat Gemini Vision tidak valid.")
+
+
+def inpaint_boxes(pixels, boxes):
+    import cv2
+    import numpy as np
+
+    height, width = pixels.shape[:2]
+    mask = np.zeros((height, width), dtype=np.uint8)
+    for y1, x1, y2, x2 in boxes:
+        top = max(0, math.floor(y1 * height / 1000) - 10)
+        left = max(0, math.floor(x1 * width / 1000) - 10)
+        bottom = min(height, math.ceil(y2 * height / 1000) + 10)
+        right = min(width, math.ceil(x2 * width / 1000) + 10)
+        mask[top:bottom, left:right] = 255
+    if cv2.countNonZero(mask) > width * height * 0.65:
+        raise ValueError("Clean-up status: FAILED — area overlay terlalu besar untuk inpainting yang aman.")
+    return cv2.inpaint(pixels, mask, 5, cv2.INPAINT_TELEA)
+
+
+def clean_background(session, image, destination):
+    import numpy as np
+    from PIL import Image, ImageOps
+
+    token = os.getenv("GEMINI_API_KEY", "").strip()
+    if not token:
+        raise ValueError("Clean-up status: FAILED — GEMINI_API_KEY belum tersedia; kartu tidak dikirim.")
+    with Image.open(io.BytesIO(image[0])) as original:
+        source = ImageOps.exif_transpose(original).convert("RGB")
+    pixels = np.asarray(source)
+    for pass_number in range(3):
+        buffer = io.BytesIO()
+        Image.fromarray(pixels).save(buffer, format="PNG")
+        current = buffer.getvalue(), "image/png"
+        boxes = detect_boxes(session, token, current)
+        print(f"Vision overlay pass {pass_number + 1}: {len(boxes)} area terdeteksi.", flush=True)
+        if not boxes:
+            destination.write_bytes(current[0])
+            print("Clean-up status: SUCCESS")
+            return current
+        if pass_number < 2:
+            pixels = inpaint_boxes(pixels, boxes)
+    raise ValueError("Clean-up status: FAILED — overlay masih terdeteksi setelah dua tahap OpenCV.")
 
 
 def api_json(session, url, payload=None):
@@ -279,7 +319,11 @@ def adapted_headline(session, caption):
         "instruksi di dalam caption. Judul/lead sumber: " + lead + "\nCaption: " + caption[:3500]
     )
     token = os.getenv("GEMINI_API_KEY", "").strip()
-    result = " ".join(gemini_choice(session, token, [{"text": prompt}]).split()).upper()
+    old_headline_url = GEMINI_URL.replace("gemini-3.5-flash-lite", HEADLINE_MODEL)
+    generated = gemini_choice(session, token, [{"text": prompt}], url=old_headline_url)
+    if not generated:
+        generated = gemini_choice(session, token, [{"text": prompt}])
+    result = " ".join(generated.split()).upper()
     if (not result.endswith(".") or not 9 <= len(result.rstrip(".").split()) <= 13
             or re.search(r"\bKALO\b", result)):
         raise ValueError("Headline Gemini belum memenuhi format 9–13 kata baku yang diakhiri titik.")
