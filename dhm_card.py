@@ -180,6 +180,7 @@ def headline(caption):
 
 
 def render(image, title, output):
+    from PIL import ImageFont
     from playwright.sync_api import sync_playwright
 
     content, mime = image
@@ -191,7 +192,16 @@ def render(image, title, output):
     font = ROOT / "LeagueSpartan-Bold.ttf"
     if not font.is_file():
         raise ValueError("File LeagueSpartan-Bold.ttf belum tersedia di root runner")
-    font_url = "data:font/ttf;base64," + base64.b64encode(font.read_bytes()).decode()
+    font_data = font.read_bytes()
+    if len(font_data) <= 50_000 or font_data[:4] != b"\x00\x01\x00\x00":
+        raise ValueError("LeagueSpartan-Bold.ttf bukan file TrueType yang valid atau ukurannya tidak lebih dari 50 KB")
+    try:
+        axes = ImageFont.truetype(io.BytesIO(font_data), size=64).get_variation_axes()
+    except OSError as error:
+        raise ValueError("File League Spartan tidak bisa dibaca sebagai font variabel") from error
+    if not any(axis["name"] == b"Weight" and axis["minimum"] <= 800 <= axis["maximum"] for axis in axes):
+        raise ValueError("Font lokal tidak menyediakan axis Weight untuk bobot 800")
+    font_url = "data:font/ttf;base64," + base64.b64encode(font_data).decode()
     page_html = page_html.replace("{{LEAGUE_SPARTAN_FONT}}", font_url)
     overlay = ROOT / "overlay_dhm.png"
     if not overlay.is_file():
@@ -212,10 +222,12 @@ def render(image, title, output):
                 throw new Error('Overlay Canva harus berukuran tepat 1080 × 1440 px.');
             }
             const title = document.querySelector('.headline');
-            const faces = await document.fonts.load('700 62px "League Spartan"', title.textContent);
+            const faces = await document.fonts.load('800 64px "League Spartan"', title.textContent);
             await document.fonts.ready;
-            if (!faces.some(face => face.status === 'loaded')) {
-                throw new Error('Font lokal League Spartan 700 tidak berhasil dimuat.');
+            const style = getComputedStyle(title);
+            if (!faces.some(face => face.status === 'loaded') || style.fontWeight !== '800'
+                || style.fontVariationSettings !== '"wght" 800') {
+                throw new Error('Font lokal League Spartan 800 tidak berhasil dimuat.');
             }
             const words = title.textContent.trim().split(/\s+/);
             const fits = () => title.getBoundingClientRect().bottom <= 1415;
@@ -235,7 +247,7 @@ def render(image, title, output):
             }
         }""")
         page.screenshot(path=output)
-        print("Render 1080 × 1440: foto, overlay Canva, dan headline sumber; League Spartan lokal 700 loaded.")
+        print("Render 1080 × 1440: foto, overlay Canva, dan headline sumber; League Spartan lokal 800 loaded.")
 
 
 def main():
