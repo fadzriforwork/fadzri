@@ -362,8 +362,11 @@ def media_plan(post, session, thumbnails_only=False):
     album = len(post.media) > 1
     for index, media in enumerate(post.media[:10]):
         if media.kind == "photo":
-            kind = "photo" if album else "document"
-            upl = make_upload(session, media.urls, PHOTO_LIMIT if album else FILE_LIMIT, "photo", post.url)
+            kind = "photo"
+            upl = make_upload(session, media.urls, PHOTO_LIMIT, "photo", post.url)
+            if not upl and not album:
+                kind = "document"
+                upl = make_upload(session, media.urls, FILE_LIMIT, "photo", post.url)
             if not upl:
                 if media.urls:
                     links.append(index)
@@ -438,9 +441,14 @@ def forward(post, key, record, history, media_session, session, token, target, g
             ids = checkpoint_send(history, key, record, "media", session, token, target,
                                   method, data, files, git_history)
         except TelegramRejected as error:
-            if error.code not in {400, 413} or not uploads or not any(m.kind == "video" for m in post.media):
+            if error.code not in {400, 413} or not uploads:
                 raise
-            uploads, links = media_plan(post, media_session, thumbnails_only=True)
+            if len(post.media) == 1 and post.media[0].kind == "photo" and method == "sendPhoto":
+                uploads = [("document", uploads[0][1])]
+            elif any(m.kind == "video" for m in post.media):
+                uploads, links = media_plan(post, media_session, thumbnails_only=True)
+            else:
+                raise
             if uploads:
                 method, data, files = multipart(uploads, "" if long_caption else caption, markup)
                 record["followup"] = "album" if method == "sendMediaGroup" else "single"
@@ -492,7 +500,7 @@ def run(args, config):
     if not args.preview and not (re.fullmatch(r"\d+:[\w-]+", token) and re.fullmatch(r"-?\d+|@[\w]+", target)):
         raise ValueError("Isi TELEGRAM_BOT_TOKEN dan TELEGRAM_CHAT_ID")
     history = json.loads(HISTORY.read_text(encoding="utf-8"))
-    maximum = min(3, max(1, int(config["max_news_per_run"])))
+    maximum = min(5, max(1, int(config["max_news_per_run"])))
     with requests.Session() as media_session, requests.Session() as session:
         posts = fetch_posts(media_session, apify, config)
         touched = 0
