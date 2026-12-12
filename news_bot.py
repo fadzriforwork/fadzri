@@ -722,8 +722,15 @@ def run(args, config):
     apify = os.getenv("APIFY_TOKEN", "").strip()
     if not apify:
         raise ValueError("APIFY_TOKEN belum tersedia")
-    if not args.preview and target != '-5969181473':
-        raise ValueError('Periksa tujuan DHM DAILY UPDATE')
+    if not args.preview:
+        try:
+            chat = requests.post(f'https://api.telegram.org/bot{token}/getChat',
+                                 data={'chat_id': target}, timeout=15, allow_redirects=False).json()['result']
+        except (requests.RequestException, ValueError, KeyError, TypeError):
+            raise ValueError('Telegram tidak dapat memverifikasi grup tujuan') from None
+        if str(chat.get('id')) not in {'-5969181473', '-1005969181473'}:
+            raise ValueError('ID grup tujuan tidak cocok')
+        LOG.info('Telegram: grup DHM terverifikasi (%s)', chat.get('type'))
     if not args.preview and not (re.fullmatch(r"\d+:[\w-]+", token) and re.fullmatch(r"-?\d+|@[\w]+", target)):
         raise ValueError("Isi TELEGRAM_BOT_TOKEN dan TELEGRAM_CHAT_ID")
     gemini_token = os.getenv("GEMINI_API_KEY", "").strip()
