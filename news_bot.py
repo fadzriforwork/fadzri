@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urljoin, urlsplit
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -31,7 +32,7 @@ HASHTAG = re.compile(r"https?://[^\s]+|[#＃][\w\u0300-\u036f]+")
 REQUIRED_TAGS = "#DHM #departemenHiburanMalam"
 PHOTO_LIMIT = 10_000_000
 FILE_LIMIT = 50_000_000
-LINK_BUTTON = "🔗 Lihat Postingan Asli"
+LINK_BUTTON = "Link Post"
 VIDEO_NOTE = "🎬 Tonton video lengkapnya melalui tombol di bawah."
 BROWSER_USER_AGENT = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
                       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
@@ -74,6 +75,7 @@ class Post:
     alt: str
     published: datetime
     media: list[Media]
+    template_enabled: bool = False
 
 
 def web_url(value):
@@ -437,18 +439,41 @@ def download_video(session, urls, directory, index, referer):
     return None
 
 
+def posting_time(post):
+    if post.published.year == 1:
+        return ""
+    timestamp = post.published.astimezone(ZoneInfo("Asia/Jakarta"))
+    months = ("Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des")
+    return f"🕒 Diposting: {timestamp.day} {months[timestamp.month - 1]} {timestamp:%Y, %H:%M} WIB"
+
+
 def compose_caption(post, video_fallback=False):
     body = clean_caption(post.caption)
     if any(media.kind == "video" for media in post.media):
         body = re.sub(r"https?://[^\s]+",
                       lambda match: "" if cdn_url(match[0]) else match[0], body).strip()
-    parts = [body, VIDEO_NOTE if video_fallback else "", REQUIRED_TAGS]
+    parts = [body, VIDEO_NOTE if video_fallback else "", posting_time(post), REQUIRED_TAGS]
     return "\n\n".join(part for part in parts if part)
 
 
 def original_button(post):
-    return json.dumps({"inline_keyboard": [[{"text": LINK_BUTTON, "url": post.url}]]},
-                      ensure_ascii=False)
+    row = [{"text": LINK_BUTTON, "url": post.url}]
+    if post.template_enabled:
+        row.insert(0, {"text": "DHM", "callback_data": f"dhm:{post.shortcode}"})
+    return json.dumps({"inline_keyboard": [row]}, ensure_ascii=False)
+
+
+def template_webhook_ready(session, token, expected):
+    if not expected:
+        return False
+    try:
+        response = session.get(f"https://api.telegram.org/bot{token}/getWebhookInfo", timeout=8,
+                               allow_redirects=False)
+        body = response.json()
+        return body.get("ok") is True and body.get("result", {}).get("url") == expected
+    except (requests.RequestException, ValueError, AttributeError):
+        LOG.warning("Status webhook DHM belum dapat diverifikasi")
+        return False
 
 
 def telegram(session, token, target, method, data, files=None):
@@ -639,8 +664,11 @@ def run(args, config):
     maximum = min(5, max(1, int(config["max_news_per_run"])))
     with requests.Session() as media_session, requests.Session() as session:
         posts = fetch_posts(media_session, apify, config)
+        template_enabled = not args.preview and template_webhook_ready(
+            session, token, os.getenv("DHM_WEBHOOK_URL", "").strip())
         touched = 0
         for post in posts:
+            post.template_enabled = template_enabled
             if touched >= maximum:
                 break
             prior = next(((key, record) for key, record in history.items() if same_post(record, post)), None)

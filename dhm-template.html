@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1080px; height: 1440px; overflow: hidden; background: #000000; font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; }
+  .canvas { position: relative; width: 1080px; height: 1440px; background-image: url('{{IMAGE_URL}}'); background-size: cover; background-position: center 22%; }
+  .gradient-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.00) 20%, rgba(0,0,0,0.00) 48%, rgba(0,0,0,0.72) 68%, rgba(0,0,0,0.96) 84%, #000000 100%); }
+  .brand-top { position: absolute; top: 62px; left: 62px; display: flex; align-items: center; gap: 10px; z-index: 10; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.55)); }
+  .brand-stack { display: flex; flex-direction: column; color: #FFFFFF; font-family: Arial, 'Liberation Sans', sans-serif; font-weight: 900; font-size: 20px; line-height: 1.15; letter-spacing: 0.4px; text-transform: uppercase; }
+  .brand-plus { color: #E31E24; font-family: Arial, 'Liberation Sans', sans-serif; font-weight: 900; font-size: 58px; line-height: 0.8; margin-top: 4px; }
+  .bottom-content { position: absolute; left: 62px; right: 62px; bottom: 72px; z-index: 10; }
+  .category-badge { display: flex; align-items: center; margin-bottom: 20px; font-family: Arial, 'Liberation Sans', sans-serif; font-size: 31px; line-height: 1; letter-spacing: 0.3px; }
+  .category-badge .plus { color: #E31E24; font-weight: 900; margin-right: 2px; }
+  .category-badge .dhm { color: #FFFFFF; font-weight: 900; }
+  .category-badge .news { color: #FFFFFF; font-weight: 400; font-style: italic; }
+  .headline { color: #FFFFFF; font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; font-weight: 700; font-size: 56px; line-height: 1.24; letter-spacing: 0.2px; text-transform: uppercase; text-align: left; word-wrap: break-word; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="gradient-overlay"></div>
+    <div class="brand-top">
+      <div class="brand-stack"><span>DEPARTEMEN</span><span>HIBURAN</span><span>MALAM</span></div>
+      <div class="brand-plus">+</div>
+    </div>
+    <div class="bottom-content">
+      <div class="category-badge"><span class="plus">+</span><span class="dhm">DHM</span><span class="news">NEWS</span></div>
+      <div class="headline">{{HEADLINE_TEXT}}</div>
+    </div>
+  </div>
+</body>
+</html>
