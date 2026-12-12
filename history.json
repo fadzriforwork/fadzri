@@ -11,10 +11,15 @@
     "video_fallback": false
   },
   "a05939cdd524af52a6e477ed3078fa35185c8e3b4d3b365c8112c73b2337a034": {
+    "followup": "single",
+    "media_message_ids": [
+      83
+    ],
     "shortcode": "Dgz5JYYTQU-",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dgz5JYYTQU-/",
-    "username": "halucymedia"
+    "username": "halucymedia",
+    "video_fallback": false
   },
   "d2b3049f38a37e877d8472c1bc9f352b0f45b91b963d744893d7a425d2252f4a": {
     "followup": "single",
