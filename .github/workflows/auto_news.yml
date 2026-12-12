@@ -11,7 +11,7 @@ on:
         options:
           - preview
           - live
-        default: preview
+        default: live
 
 permissions:
   contents: write
