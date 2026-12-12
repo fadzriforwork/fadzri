@@ -468,18 +468,24 @@ def legacy_caption(post, video_fallback=False):
     return "\n\n".join(part for part in parts if part)
 
 
-def posting_time(post):
+def posting_label(post):
+    account = f"IG:{post.username}"
     if post.published.year == 1:
-        return "🕒 Jam Posting: Tidak tercantum di sumber"
-    timestamp = post.published.astimezone(ZoneInfo("Asia/Jakarta"))
-    months = ("Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des")
-    return f"🕒 Jam Posting: {timestamp.day} {months[timestamp.month - 1]} {timestamp:%Y, %H:%M} WIB"
+        return account
+    seconds = max(0, int((datetime.now(timezone.utc) - post.published).total_seconds()))
+    if seconds < 60:
+        age = "baru saja"
+    elif seconds < 3600:
+        age = f"{seconds // 60}m yang lalu"
+    elif seconds < 86400:
+        age = f"{seconds // 3600}j yang lalu"
+    else:
+        age = f"{seconds // 86400}h yang lalu"
+    return f"{age} • {account}"
 
 
 def original_caption(post):
-    footer = [f"Sumber Instagram: {post.url}"]
-    if post.published.year != 1:
-        footer.append(posting_time(post))
+    footer = [f"Sumber Instagram: {post.url}", posting_label(post)]
     return "\n\n".join([post.caption, *footer]) if post.caption else "\n\n".join(footer)
 
 
@@ -524,10 +530,9 @@ def checkpoint_send(history, key, record, stage, session, token, target, method,
     try:
         ids = telegram(session, token, target, method, data, files)
     except TelegramRejected:
+        record["state"] = previous
         if previous == "new":
             history.pop(key)
-        else:
-            record["state"] = previous
         checkpoint(history, git_history)
         raise
     # An uncertain response intentionally leaves the *_sending state on disk.
@@ -607,6 +612,9 @@ def forward(post, key, record, history, media_session, session, token, target, g
         with TemporaryDirectory(prefix="dhm-media-") as folder:
             directory = Path(folder)
             uploads, cover = media_plan(post, media_session, directory)
+            if not uploads:
+                LOG.warning("Postingan dilewati karena media tidak bisa diunduh: %s", post.url)
+                return
             method, data, files, needs_reply, followup = send_plan(post, uploads, caption)
             history[key] = record
             try:
@@ -621,18 +629,13 @@ def forward(post, key, record, history, media_session, session, token, target, g
                     uploads, cover = media_plan(post, media_session, directory, thumbnails_only=True)
                 else:
                     raise
+                if not uploads:
+                    LOG.warning("Postingan dilewati karena media cadangan tidak tersedia: %s", post.url)
+                    return
                 method, data, files, needs_reply, followup = send_plan(post, uploads, caption)
                 history[key] = record
-                try:
-                    ids = checkpoint_send(history, key, record, "media", session, token, target,
-                                          method, data, files, git_history)
-                except TelegramRejected as fallback_error:
-                    if not cover or not uploads or fallback_error.code not in {400, 413, 415, 422}:
-                        raise
-                    method, data, files, needs_reply, followup = send_plan(post, [], caption)
-                    history[key] = record
-                    ids = checkpoint_send(history, key, record, "media", session, token, target,
-                                          method, data, files, git_history)
+                ids = checkpoint_send(history, key, record, "media", session, token, target,
+                                      method, data, files, git_history)
         record.update(media_message_ids=ids, followup=followup, video_fallback=cover,
                       state="media_sent" if needs_reply else "complete")
         checkpoint(history, git_history)
