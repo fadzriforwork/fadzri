@@ -2,13 +2,17 @@ name: News Auto-Poster
 
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '17 */2 * * *'
   workflow_dispatch:
     inputs:
-      dry_run:
-        description: 'Uji render tanpa Telegram dan tanpa menulis riwayat'
-        type: boolean
-        default: true
+      mode:
+        description: 'demo tanpa API, preview dengan Apify, atau kirim live'
+        type: choice
+        options:
+          - demo
+          - preview
+          - live
+        default: demo
 
 permissions:
   contents: write
@@ -44,20 +48,25 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Run news bot
         env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          NEWS_DRY_RUN: ${{ inputs.dry_run }}
+          NEWS_MODE: ${{ inputs.mode }}
         run: |
-          if [ "$NEWS_DRY_RUN" = "true" ]; then
-            python news_bot.py --dry-run
-          elif [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
-            python news_bot.py --git-history
-          else
-            echo "Configure Telegram repository secrets before starting live delivery."
-          fi
+          case "${NEWS_MODE:-live}" in
+            demo) python news_bot.py --demo ;;
+            preview) python news_bot.py --dry-run ;;
+            live)
+              if [ -z "$APIFY_TOKEN" ] || [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+                echo "::warning::Configure APIFY_TOKEN, TELEGRAM_BOT_TOKEN, and TELEGRAM_CHAT_ID repository secrets before starting live delivery."
+              else
+                python news_bot.py --git-history
+              fi
+              ;;
+          esac
       - name: Upload previews
-        if: github.event_name == 'workflow_dispatch' && inputs.dry_run
+        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'live'
         uses: actions/upload-artifact@v4
         with:
           name: news-previews
