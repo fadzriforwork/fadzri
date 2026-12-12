@@ -1,34 +1,16 @@
 {
-  "brand": "DEPARTEMEN HIBURAN MALAM",
-  "hashtags": [
-    "#DHM",
-    "#DepartemenHiburanMalam"
-  ],
+  "hashtags": ["#DHM", "#DepartemenHiburanMalam"],
   "gemini_model": "gemini-3.5-flash-lite",
   "fallback_local": true,
   "max_news_per_run": 3,
-  "max_age_hours": 24,
-  "entries_per_feed": 12,
-  "exclude_phrases": [
-    "dj",
-    "clubbing",
-    "bar",
-    "diskotek",
-    "dunia malam",
-    "nightlife"
-  ],
-  "feeds": [
-    {
-      "name": "CNN Indonesia",
-      "url": "https://www.cnnindonesia.com/hiburan/rss"
-    },
-    {
-      "name": "detikHot",
-      "url": "https://hot.detik.com/rss"
-    },
-    {
-      "name": "ANTARA News",
-      "url": "https://www.antaranews.com/rss/hiburan.xml"
-    }
+  "posts_per_account": 2,
+  "apify_max_charge_per_run_usd": 0.02,
+  "exclude_phrases": ["dj", "clubbing", "bar", "diskotek", "dunia malam", "nightlife"],
+  "instagram_accounts": [
+    "https://www.instagram.com/btgfeed/",
+    "https://www.instagram.com/cegilera.id/",
+    "https://www.instagram.com/halucymedia/",
+    "https://www.instagram.com/cretivox/",
+    "https://www.instagram.com/volix.media/"
   ]
 }

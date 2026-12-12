@@ -6,3 +6,5 @@ __pycache__/
 output/
 .history.lock
 .history.tmp
+
+!.env.example
