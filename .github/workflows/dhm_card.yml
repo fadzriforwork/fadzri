@@ -1,0 +1,58 @@
+name: DHM On-Demand Card
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [render, register]
+        default: render
+      shortcode:
+        type: string
+      post_kind:
+        type: string
+        default: p
+      reply_to:
+        type: string
+      file_id:
+        type: string
+      caption:
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dhm-card-${{ inputs.operation }}-${{ inputs.reply_to }}
+  cancel-in-progress: false
+
+jobs:
+  card:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Install render browser
+        if: inputs.operation == 'render'
+        run: |
+          python -m pip install playwright==1.66.0
+          python -m playwright install chromium --only-shell
+      - name: Register webhook or reply with DHM card
+        env:
+          DHM_OPERATION: ${{ inputs.operation }}
+          DHM_SHORTCODE: ${{ inputs.shortcode }}
+          DHM_POST_KIND: ${{ inputs.post_kind }}
+          DHM_REPLY_TO: ${{ inputs.reply_to }}
+          DHM_FILE_ID: ${{ inputs.file_id }}
+          DHM_CAPTION: ${{ inputs.caption }}
+          DHM_WEBHOOK_URL: ${{ vars.DHM_WEBHOOK_URL }}
+          TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python dhm_card.py
