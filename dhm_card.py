@@ -52,6 +52,19 @@ def photo_preview(image):
         return output.getvalue(), "image/jpeg"
 
 
+def gemini_error(response, token):
+    try:
+        error = response.json().get("error", {})
+        status = str(error.get("status", ""))
+        if not re.fullmatch(r"[A-Z_]{1,40}", status):
+            status = ""
+        message = " ".join(str(error.get("message", "")).replace(token, "[redacted]").split())
+        message = re.sub(r"https?://\S+|AIza[A-Za-z0-9_-]{20,}", "[redacted]", message)
+        return " ".join(part for part in (status, message[:220]) if part)
+    except (ValueError, AttributeError, TypeError):
+        return ""
+
+
 def clean_background(session, image, destination):
     from PIL import Image
 
@@ -79,7 +92,8 @@ def clean_background(session, image, destination):
             timeout=(8, 100), allow_redirects=False,
         )
         if not response.ok:
-            raise ValueError(f"Clean-up status: FAILED — Gemini HTTP {response.status_code}.")
+            detail = gemini_error(response, token)
+            raise ValueError(f"Clean-up status: FAILED — Gemini HTTP {response.status_code}. {detail}")
         for candidate in response.json().get("candidates", []):
             for part in candidate.get("content", {}).get("parts", []):
                 inline = part.get("inlineData") or part.get("inline_data") or {}
