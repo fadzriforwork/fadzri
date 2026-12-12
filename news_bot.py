@@ -226,7 +226,21 @@ def checkpoint(history, git_history):
         subprocess.run(["git", "add", "--", "history.json"], cwd=ROOT, check=True)
         subprocess.run(["git", "commit", "-m", "Update news delivery history", "--", "history.json"],
                        cwd=ROOT, check=True)
-        subprocess.run(["git", "push", "origin", "HEAD"], cwd=ROOT, check=True)
+        for attempt in range(3):
+            push = subprocess.run(["git", "push", "--porcelain", "origin", "HEAD:refs/heads/main"],
+                                  cwd=ROOT, capture_output=True, text=True)
+            if push.returncode == 0:
+                return
+            if attempt == 2 or not re.search(r"\[rejected\].*\((?:fetch first|non-fast-forward)\)", push.stdout):
+                raise subprocess.CalledProcessError(push.returncode, push.args)
+            LOG.info("Branch main berubah; menyelaraskan commit riwayat sebelum push ulang")
+            subprocess.run(["git", "fetch", "origin", "main"], cwd=ROOT, check=True)
+            subprocess.run(["git", "diff", "--quiet", "HEAD^", "FETCH_HEAD", "--", "history.json"],
+                           cwd=ROOT, check=True)
+            rebase = subprocess.run(["git", "rebase", "FETCH_HEAD"], cwd=ROOT)
+            if rebase.returncode:
+                subprocess.run(["git", "rebase", "--abort"], cwd=ROOT, capture_output=True)
+                raise subprocess.CalledProcessError(rebase.returncode, rebase.args)
 
 
 class TelegramRejected(Exception):
@@ -669,34 +683,41 @@ def run(args, config):
         for post in posts:
             if touched >= maximum:
                 break
-            prior = next(((key, record) for key, record in history.items() if same_post(record, post)), None)
-            if prior and prior[1]["state"] != "media_sent":
-                if prior[1]["state"].endswith("_sending"):
-                    LOG.warning("Periksa status Telegram sebelum mencoba ulang: %s", post.url)
-                continue
-            if not prior:
-                if not post.media or excluded(post, config):
+            try:
+                prior = next(((key, record) for key, record in history.items() if same_post(record, post)), None)
+                if prior and prior[1]["state"] != "media_sent":
+                    if prior[1]["state"].endswith("_sending"):
+                        LOG.warning("Periksa status Telegram sebelum mencoba ulang: %s", post.url)
                     continue
-                verdict = quote_verdict(post, media_session, gemini_token, ocr_executable)
-                if verdict is True:
-                    LOG.info("Quotes dilewati: @%s %s", post.username, post.shortcode)
-                    if not args.preview:
-                        history[record_key(post)] = {"shortcode": post.shortcode, "url": post.url,
-                                                     "state": "skipped_quote"}
-                        checkpoint(history, args.git_history)
+                if not prior:
+                    if not post.media or excluded(post, config):
+                        continue
+                    verdict = quote_verdict(post, media_session, gemini_token, ocr_executable)
+                    if verdict is True:
+                        LOG.info("Quotes dilewati: @%s %s", post.username, post.shortcode)
+                        if not args.preview:
+                            history[record_key(post)] = {"shortcode": post.shortcode, "url": post.url,
+                                                         "state": "skipped_quote"}
+                            checkpoint(history, args.git_history)
+                        continue
+                    if verdict is None:
+                        LOG.warning("Visual belum bisa diperiksa; postingan ditunda: @%s %s",
+                                    post.username, post.shortcode)
+                        continue
+                touched += 1
+                if args.preview:
+                    LOG.info("Pratinjau: %s (%s media, %s karakter caption)", post.url, len(post.media),
+                             units(post.caption))
                     continue
-                if verdict is None:
-                    LOG.warning("Visual belum bisa diperiksa; postingan ditunda: @%s %s",
-                                post.username, post.shortcode)
-                    continue
-            touched += 1
-            if args.preview:
-                LOG.info("Pratinjau: %s (%s media, %s karakter caption)", post.url, len(post.media),
-                         units(post.caption))
-                continue
-            key, record = prior or (record_key(post), {"shortcode": post.shortcode, "url": post.url,
-                                                        "username": post.username, "state": "new"})
-            forward(post, key, record, history, media_session, session, token, target, args.git_history)
+                key, record = prior or (record_key(post), {"shortcode": post.shortcode, "url": post.url,
+                                                            "username": post.username, "state": "new"})
+                forward(post, key, record, history, media_session, session, token, target, args.git_history)
+            except TelegramRejected as error:
+                if error.code in {401, 403}:
+                    raise
+                LOG.warning("Postingan dilewati karena ditolak Telegram: %s (%s)", post.url, error)
+            except TelegramUncertain:
+                LOG.warning("Status kiriman belum pasti; tidak dikirim ulang otomatis: %s", post.url)
         LOG.info("Putaran selesai: %d postingan diproses", touched)
 
 
