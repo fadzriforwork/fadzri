@@ -16,9 +16,10 @@
       "5b2a416acb5a2398d4fb4f81323c64be5fb12875d3c42097f51a9ce5d1673475",
       "b393be08b3e132992274a3ad2f66ebc959dd8fc299c4ea5cb559eb948fac3c51"
     ],
+    "card_message_id": 60,
     "original_sha256": "39259eaf8c91f24d3448161a61083e1b871a1d95c63488c126a8ca1e602bff48",
     "shortcode": "DgzWaTzzscn",
-    "state": "card_sending",
+    "state": "card_sent",
     "url": "https://www.instagram.com/p/DgzWaTzzscn/",
     "username": "halucymedia"
   }
