@@ -51,3 +51,53 @@ jobs:
           else
             python news_bot.py --git-history
           fi
+      - name: Notify Telegram on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID || vars.ADMIN_CHAT_ID }}
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from datetime import datetime
+          from urllib.request import Request, urlopen
+          from zoneinfo import ZoneInfo
+
+          token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+          chat_id = (os.getenv("ADMIN_CHAT_ID", "").strip()
+                     or os.getenv("TELEGRAM_CHAT_ID", "").strip())
+          if not token or not chat_id:
+              raise SystemExit("Telegram alert skipped: bot token or destination is missing.")
+
+          time_wib = datetime.now(ZoneInfo("Asia/Jakarta")).strftime("%d-%m-%Y %H:%M:%S WIB")
+          message = (
+              "⚠️ ALERT: Bot News Auto-Poster Eror!\n\n"
+              f"Waktu: {time_wib}\n"
+              "Cek log GitHub Actions untuk penyebabnya. Kemungkinan: kredit Apify "
+              "($5/bulan pada paket Free) habis, koneksi bermasalah, atau skrip Python gagal."
+          )
+          payload = {
+              "chat_id": chat_id,
+              "text": message,
+              "reply_markup": {"inline_keyboard": [[{
+                  "text": "🔗 Buka log GitHub Actions",
+                  "url": os.environ["RUN_URL"],
+              }]]},
+          }
+          request = Request(
+              f"https://api.telegram.org/bot{token}/sendMessage",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          try:
+              with urlopen(request, timeout=15) as response:
+                  if json.load(response).get("ok") is not True:
+                      raise ValueError("Telegram rejected the alert")
+          except (OSError, ValueError):
+              raise SystemExit("Telegram alert could not be delivered. Check bot permissions and connectivity.") from None
+          print("Telegram failure alert delivered.")
+          PY
