@@ -25,11 +25,16 @@
     "video_fallback": false
   },
   "53db8e852deb722a030a06c864b210887ed15b17c522c9a39bff198e97f967d3": {
+    "followup": "single",
+    "media_message_ids": [
+      109
+    ],
     "original_caption": true,
     "shortcode": "Dg2WH2Jy2YZ",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg2WH2Jy2YZ/",
-    "username": "cretivox"
+    "username": "cretivox",
+    "video_fallback": false
   },
   "551ddf66c5aa44ca870da7edc98c89363878240de52294a6d3b2a645aa9e67ed": {
     "caption_v2": true,
