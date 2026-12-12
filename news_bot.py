@@ -138,7 +138,7 @@ def fetch_posts(session, token, config):
         )
     except requests.RequestException:
         raise ValueError("Apify tidak dapat dihubungi. Periksa log Actor sebelum mencoba lagi.") from None
-    if response.status_code != 200:
+    if response.status_code not in {200, 201}:
         raise ValueError(f"Apify mengembalikan HTTP {response.status_code}. Periksa token, kredit, dan log Actor.")
     try:
         rows = response.json()
