@@ -36,10 +36,16 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
+      - name: Download League Spartan locally
+        if: inputs.operation == 'render'
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --max-time 30 \
+            'https://raw.githubusercontent.com/google/fonts/main/ofl/leaguespartan/LeagueSpartan%5Bwght%5D.ttf' \
+            --output LeagueSpartan-Bold.ttf
       - name: Install render browser
         if: inputs.operation == 'render'
         run: |
-          python -m pip install playwright==1.66.0
+          python -m pip install playwright==1.66.0 "Pillow>=11.3,<14"
           python -m playwright install chromium --only-shell
       - name: Register webhook or reply with DHM card
         env:
