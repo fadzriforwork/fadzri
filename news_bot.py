@@ -154,6 +154,30 @@ def media_from_row(row, permalink=None):
     return [Media("photo", photos, [])] if photos else []
 
 
+def log_apify_row_error(row, accounts, token):
+    candidates = (row.get(field) for field in ("inputUrl", "username", "ownerUsername", "url"))
+    handle = next((name for value in candidates if (name := profile_handle(value)) in accounts), "")
+    error = row["error"]
+    fields = [row.get("errorCode"), row.get("errorDescription"), row.get("errorMessage")]
+    if isinstance(error, dict):
+        fields.extend(error.get(key) for key in ("code", "type", "message", "description"))
+    elif isinstance(error, (str, int, float)) and not isinstance(error, bool):
+        fields.insert(0, error)
+
+    details = []
+    for field in fields:
+        if isinstance(field, (str, int, float)) and not isinstance(field, bool):
+            detail = str(field)
+            if token:
+                detail = detail.replace(token, "[disamarkan]")
+            detail = re.sub(r"https?://[^\s]+|\bapify_api_[\w-]+", "[disamarkan]", detail, flags=re.I)
+            detail = " ".join("".join(char if char.isprintable() else " " for char in detail).split())[:300]
+            if detail and detail not in details:
+                details.append(detail)
+    LOG.warning("Apify gagal membaca %s: %s", f"@{handle}" if handle else "akun tidak teridentifikasi",
+                " | ".join(details) or "baris error tidak menyertakan detail")
+
+
 def fetch_posts(session, token, config):
     accounts = config["instagram_accounts"]
     handles = dict.fromkeys(profile_handle(account) for account in accounts)
@@ -180,8 +204,11 @@ def fetch_posts(session, token, config):
         raise ValueError("Apify tidak mengembalikan daftar postingan")
     groups = {handle: {} for handle in handles if handle}
     for row in rows:
-        if not isinstance(row, dict) or row.get("error"):
-            LOG.warning("Apify melaporkan satu baris sumber yang tidak dapat diproses")
+        if not isinstance(row, dict):
+            LOG.warning("Baris Apify tidak valid (tipe: %s)", type(row).__name__)
+            continue
+        if row.get("error"):
+            log_apify_row_error(row, groups, token)
             continue
         owner = profile_handle(row.get("ownerUsername"))
         feed = profile_handle(row.get("inputUrl")) or owner
