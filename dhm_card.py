@@ -424,8 +424,18 @@ def render(image, title, output):
                 || style.fontVariationSettings !== '"wght" 800') {
                 throw new Error('Font lokal League Spartan 800 tidak berhasil dimuat.');
             }
-            if (title.getBoundingClientRect().bottom > 1415) {
-                throw new Error('Headline asli terlalu panjang untuk kanvas DHM pada ukuran font tetap.');
+            const maxBottom = 1415;
+            const size = parseFloat(style.fontSize);
+            if (title.getBoundingClientRect().bottom > maxBottom) {
+                let low = 1;
+                let high = Math.floor(size);
+                while (low < high) {
+                    const middle = Math.ceil((low + high) / 2);
+                    title.style.fontSize = middle + 'px';
+                    if (title.getBoundingClientRect().bottom <= maxBottom) low = middle;
+                    else high = middle - 1;
+                }
+                title.style.fontSize = low + 'px';
             }
         }""")
         page.screenshot(path=output)
