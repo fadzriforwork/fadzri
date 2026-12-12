@@ -1,8 +1,13 @@
 {
   "3a439e498d5dbdafdad18838c063219965eb999d6960b83a2eea2e416af71e0f": {
+    "followup": "single",
+    "media_message_ids": [
+      73
+    ],
     "shortcode": "Dg1Sg72xptQ",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg1Sg72xptQ/",
-    "username": "cretivox"
+    "username": "cretivox",
+    "video_fallback": false
   }
 }
