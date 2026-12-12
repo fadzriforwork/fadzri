@@ -32,11 +32,7 @@ function jobFrom(query, env) {
   };
 }
 
-async function dispatch(query, job, env) {
-  await telegram(env, "answerCallbackQuery", {
-    callback_query_id: query.id,
-    text: "⏳ Sedang membuat template DHM...",
-  }).catch(() => null);
+async function dispatch(job, env) {
   try {
     const response = await fetch(`https://api.github.com/repos/${repository}/actions/workflows/${workflow}/dispatches`, {
       method: "POST",
@@ -77,7 +73,21 @@ export default {
     }
     const query = update?.callback_query;
     const job = jobFrom(query, env);
-    if (job) ctx.waitUntil(dispatch(query, job, env));
+    if (job) {
+      ctx.waitUntil(dispatch(job, env));
+      return Response.json({
+        method: "answerCallbackQuery",
+        callback_query_id: query.id,
+        text: "⏳ Sedang membuat template DHM...",
+      });
+    }
+    if (typeof query?.id === "string" && /^dhm:/.test(query.data ?? "")) {
+      return Response.json({
+        method: "answerCallbackQuery",
+        callback_query_id: query.id,
+        text: "Tombol DHM ini tidak cocok dengan grup atau bot yang dikonfigurasi.",
+      });
+    }
     return new Response("OK");
   },
 };
