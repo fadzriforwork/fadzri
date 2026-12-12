@@ -11,6 +11,7 @@ on:
         options:
           - preview
           - live
+          - test
         default: live
 
 permissions:
@@ -45,10 +46,11 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           NEWS_MODE: ${{ inputs.mode }}
-          DHM_WEBHOOK_URL: ${{ vars.DHM_WEBHOOK_URL }}
         run: |
           if [ "$NEWS_MODE" = "preview" ]; then
             python news_bot.py --preview
+          elif [ "$NEWS_MODE" = "test" ]; then
+            python news_bot.py --test --git-history
           else
             python news_bot.py --git-history
           fi
