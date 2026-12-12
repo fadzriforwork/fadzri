@@ -58,11 +58,16 @@
   },
   "bfa38e6dc7008ee0188d4e084c2fe134aae5ceedbbb3c695624a4e7346013520": {
     "caption_v2": true,
+    "followup": "single",
+    "media_message_ids": [
+      99
+    ],
     "shortcode": "Dg1bXI8yg6l",
     "source_title": "TIDAK ADA SEPATU, TIDAK ADA KEMEJA, TAPI PS5-NYA AMAN 😭🎮⁠",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg1bXI8yg6l/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "d2b3049f38a37e877d8472c1bc9f352b0f45b91b963d744893d7a425d2252f4a": {
     "caption_v2": true,
