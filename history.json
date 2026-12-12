@@ -60,8 +60,12 @@
   },
   "c670a855ba33f96248aa0b899e525bc75a006d65d86a71dfa7618b4d58536061": {
     "followup": "single",
+    "linked_media_indexes": [],
+    "media_message_ids": [
+      66
+    ],
     "shortcode": "DgzbhzmyOnF",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DgzbhzmyOnF/",
     "username": "feelsgood.id_"
   },
