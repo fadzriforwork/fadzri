@@ -105,11 +105,16 @@
     "video_fallback": false
   },
   "bc3294651c0aa5589a9034399bf08f8edda03478a9e917a7483601cec33045d0": {
+    "followup": "single",
+    "media_message_ids": [
+      110
+    ],
     "original_caption": true,
     "shortcode": "Dg2nnTwSvyP",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg2nnTwSvyP/",
-    "username": "volix.media"
+    "username": "volix.media",
+    "video_fallback": false
   },
   "bc61fca41ddc92e4232d3cf62e745a8fec119b4bab39877b5a099b601d9f72ad": {
     "caption_v2": true,
