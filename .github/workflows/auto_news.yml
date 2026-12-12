@@ -6,13 +6,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'demo tanpa API, preview dengan Apify, atau kirim live'
+        description: 'Preview kandidat atau kirim media asli ke Telegram'
         type: choice
         options:
-          - demo
           - preview
           - live
-        default: demo
+        default: preview
 
 permissions:
   contents: write
@@ -24,7 +23,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v6
         with:
@@ -33,43 +32,19 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
-      - name: Cache Chromium
-        id: chromium
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: chromium-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('requirements.txt') }}
-      - name: Install Chromium
-        if: steps.chromium.outputs.cache-hit != 'true'
-        run: python -m playwright install chromium --only-shell
       - name: Configure history commits
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - name: Run news bot
+      - name: Run raw media forwarder
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NEWS_MODE: ${{ inputs.mode }}
         run: |
-          case "${NEWS_MODE:-live}" in
-            demo) python news_bot.py --demo ;;
-            preview) python news_bot.py --dry-run ;;
-            live)
-              if [ -z "$APIFY_TOKEN" ] || [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
-                echo "::warning::Configure APIFY_TOKEN, TELEGRAM_BOT_TOKEN, and TELEGRAM_CHAT_ID repository secrets before starting live delivery."
-              else
-                python news_bot.py --git-history
-              fi
-              ;;
-          esac
-      - name: Upload previews
-        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'live'
-        uses: actions/upload-artifact@v4
-        with:
-          name: news-previews
-          path: output/
-          if-no-files-found: ignore
-          retention-days: 1
+          if [ "$NEWS_MODE" = "preview" ]; then
+            python news_bot.py --preview
+          else
+            python news_bot.py --git-history
+          fi
