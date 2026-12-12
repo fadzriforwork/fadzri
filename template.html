@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #111215; font-family: Arial, sans-serif; }
+main { position: relative; width: 1080px; height: 1440px; overflow: hidden; color: white; }
+#photo, .shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+#photo { object-fit: cover; object-position: center; }
+.shade { background: linear-gradient(180deg, rgba(8,9,12,.64), transparent 25%, transparent 41%, rgba(8,9,12,.88) 70%, #08090c 100%), radial-gradient(ellipse at center, transparent 40%, rgba(8,9,12,.36)); }
+.brand { position: absolute; top: 61px; left: 68px; max-width: 680px; text-shadow: 0 2px 8px #000; font-size: 24px; font-weight: 800; letter-spacing: .12em; }
+#logo { display: block; max-width: 220px; max-height: 90px; }
+.copy { position: absolute; left: 68px; right: 68px; bottom: 88px; border-bottom: 3px solid #dcff43; padding-bottom: 38px; }
+#category { display: inline-block; background: #dcff43; padding: 11px 18px 9px; color: #111215; font-size: 26px; font-weight: 900; letter-spacing: .07em; }
+h1 { margin: 25px 0 0; font-weight: 900; font-size: 110px; line-height: .99; letter-spacing: -.045em; overflow-wrap: anywhere; text-wrap: balance; }
+</style>
+</head>
+<body>
+<main>
+  <img id="photo" alt="">
+  <div class="shade"></div>
+  <div class="brand" id="brand"></div>
+  <section class="copy">
+    <div id="category"></div>
+    <h1 id="headline"></h1>
+  </section>
+</main>
+</body>
+</html>

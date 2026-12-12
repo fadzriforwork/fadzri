@@ -1,0 +1,34 @@
+{
+  "brand": "DEPARTEMEN HIBURAN MALAM",
+  "hashtags": [
+    "#DHM",
+    "#DepartemenHiburanMalam"
+  ],
+  "gemini_model": "gemini-3.5-flash-lite",
+  "fallback_local": true,
+  "max_news_per_run": 3,
+  "max_age_hours": 24,
+  "entries_per_feed": 12,
+  "exclude_phrases": [
+    "dj",
+    "clubbing",
+    "bar",
+    "diskotek",
+    "dunia malam",
+    "nightlife"
+  ],
+  "feeds": [
+    {
+      "name": "CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/hiburan/rss"
+    },
+    {
+      "name": "detikHot",
+      "url": "https://hot.detik.com/rss"
+    },
+    {
+      "name": "ANTARA News",
+      "url": "https://www.antaranews.com/rss/hiburan.xml"
+    }
+  ]
+}
