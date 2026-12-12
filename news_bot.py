@@ -7,10 +7,12 @@ import os
 import re
 import subprocess
 import time
+from contextlib import ExitStack
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlsplit
+from tempfile import TemporaryDirectory
+from urllib.parse import urljoin, urlsplit
 
 import requests
 
@@ -27,6 +29,9 @@ REQUIRED_TAGS = "#DHM #departemenHiburanMalam"
 PHOTO_LIMIT = 10_000_000
 FILE_LIMIT = 50_000_000
 LINK_BUTTON = "🔗 Lihat Postingan Asli"
+VIDEO_NOTE = "🎬 Tonton video lengkapnya melalui tombol di bawah."
+BROWSER_USER_AGENT = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                      "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 QUOTE_CUE = re.compile(
     r"\b(?:quotes?|kata[- ]kata(?: mutiara| bijak| galau)?|self[- ]reminder|reminder hari ini|"
     r"pesan untuk diri sendiri|motivasi hari ini|buat kamu yang sedang|affirmations?|afirmasi)\b",
@@ -269,7 +274,7 @@ def split_text(text, maximum=4000):
 
 def fetch_file(session, url, maximum, referer):
     try:
-        with session.get(url, headers={"Referer": referer}, stream=True, timeout=(7, 15),
+        with session.get(url, headers={"Referer": referer, "User-Agent": BROWSER_USER_AGENT}, stream=True, timeout=(7, 15),
                          allow_redirects=False) as response:
             if response.status_code != 200:
                 return None
@@ -305,9 +310,56 @@ def make_upload(session, urls, maximum, kind, referer):
     return None
 
 
-def compose_caption(post):
+def download_video(session, urls, directory, index, referer):
+    destination = directory / f"video-{index}.mp4"
+    headers = {"User-Agent": BROWSER_USER_AGENT, "Referer": referer,
+               "Accept": "video/mp4,video/*;q=0.9,*/*;q=0.8"}
+    for url in urls:
+        try:
+            for _ in range(4):
+                if not cdn_url(url):
+                    break
+                with session.get(url, headers=headers, stream=True, timeout=(8, 20),
+                                 allow_redirects=False) as response:
+                    if response.is_redirect:
+                        url = urljoin(url, response.headers["Location"])
+                        continue
+                    if response.status_code != 200:
+                        break
+                    length = response.headers.get("Content-Length", "")
+                    if length.isdigit() and int(length) > FILE_LIMIT:
+                        break
+                    mime = response.headers.get("Content-Type", "").split(";")[0].lower()
+                    if mime not in {"video/mp4", "application/octet-stream", ""}:
+                        break
+                    deadline = time.monotonic() + 80
+                    size = 0
+                    with destination.open("wb") as output:
+                        for chunk in response.iter_content(131072):
+                            size += len(chunk)
+                            if size > FILE_LIMIT or time.monotonic() > deadline:
+                                raise ValueError("Video exceeds the upload size or download deadline")
+                            output.write(chunk)
+                    if not size:
+                        break
+                    if mime != "video/mp4":
+                        with destination.open("rb") as source:
+                            if source.read(8)[4:] != b"ftyp":
+                                break
+                    return "video.mp4", destination, "video/mp4"
+        except (requests.RequestException, OSError, ValueError):
+            pass
+        destination.unlink(missing_ok=True)
+    return None
+
+
+def compose_caption(post, video_fallback=False):
     body = clean_caption(post.caption)
-    return f"{body}\n\n{REQUIRED_TAGS}" if body else REQUIRED_TAGS
+    if any(media.kind == "video" for media in post.media):
+        body = re.sub(r"https?://[^\s]+",
+                      lambda match: "" if cdn_url(match[0]) else match[0], body).strip()
+    parts = [body, VIDEO_NOTE if video_fallback else "", REQUIRED_TAGS]
+    return "\n\n".join(part for part in parts if part)
 
 
 def original_button(post):
@@ -317,9 +369,14 @@ def original_button(post):
 
 def telegram(session, token, target, method, data, files=None):
     try:
-        response = session.post(f"https://api.telegram.org/bot{token}/{method}",
-                                data={"chat_id": target, **data}, files=files,
-                                timeout=(8, 95), allow_redirects=False)
+        with ExitStack() as stack:
+            multipart_files = {
+                field: (name, stack.enter_context(content.open("rb")) if isinstance(content, Path) else content, mime)
+                for field, (name, content, mime) in (files or {}).items()
+            }
+            response = session.post(f"https://api.telegram.org/bot{token}/{method}",
+                                    data={"chat_id": target, **data}, files=multipart_files or None,
+                                    timeout=(8, 95), allow_redirects=False)
     except requests.RequestException:
         raise TelegramUncertain("Respons Telegram tidak dapat dipastikan") from None
     try:
@@ -357,8 +414,8 @@ def checkpoint_send(history, key, record, stage, session, token, target, method,
     return ids
 
 
-def media_plan(post, session, thumbnails_only=False):
-    uploads, links = [], []
+def media_plan(post, session, directory, thumbnails_only=False):
+    uploads, video_fallback = [], False
     album = len(post.media) > 1
     for index, media in enumerate(post.media[:10]):
         if media.kind == "photo":
@@ -368,26 +425,18 @@ def media_plan(post, session, thumbnails_only=False):
                 kind = "document"
                 upl = make_upload(session, media.urls, FILE_LIMIT, "photo", post.url)
             if not upl:
-                if media.urls:
-                    links.append(index)
                 continue
             uploads.append((kind, upl))
         else:
-            upl = None if thumbnails_only else make_upload(session, media.urls, FILE_LIMIT, "video", post.url)
+            upl = None if thumbnails_only else download_video(session, media.urls, directory, index, post.url)
             if upl:
                 uploads.append(("video", upl))
                 continue
-            if media.urls:
-                links.append(index)
+            video_fallback = True
             thumbnail = make_upload(session, media.thumbnails, PHOTO_LIMIT, "photo", post.url)
             if thumbnail:
                 uploads.append(("photo", thumbnail))
-    return uploads, links
-
-
-def media_links(post, indexes):
-    return "\n".join(post.media[i].urls[0] for i in indexes
-                     if i < len(post.media) and post.media[i].urls)
+    return uploads, video_fallback
 
 
 def multipart(uploads, caption, markup):
@@ -419,64 +468,65 @@ def same_post(record, post):
             (record.get("url") or "").rstrip("/") == post.url.rstrip("/"))
 
 
-def forward(post, key, record, history, media_session, session, token, target, git_history):
-    caption = compose_caption(post)
+def send_plan(post, uploads, video_fallback):
+    caption = compose_caption(post, video_fallback)
     markup = original_button(post)
-    # Rebuild the same reply from the source after a confirmed first send.
-    # History stores the stage and message IDs, keeping captions and CDN URLs out of Git.
+    if not uploads:
+        first, *replies = split_text(caption)
+        return "sendMessage", {"text": first, "reply_markup": markup,
+                               "link_preview_options": '{"is_disabled":true}'}, None, bool(replies), "text"
+    long_caption = units(caption) > 1000
+    method, data, files = multipart(uploads, "" if long_caption else caption, markup)
+    album = method == "sendMediaGroup"
+    return method, data, files, album or long_caption, "album" if album else "single"
+
+
+def forward(post, key, record, history, media_session, session, token, target, git_history):
     if record["state"] == "new":
-        uploads, links = media_plan(post, media_session)
-        long_caption = units(caption) > 1000
-        if not uploads:
-            preview = (media_links(post, links) + "\n\n") if links else ""
-            texts = list(split_text(preview + caption))
-            method, data, files = "sendMessage", {"text": texts[0], "reply_markup": markup,
-                                                   "link_preview_options": '{"is_disabled":true}'}, None
-            record["followup"] = "text_fallback" if len(texts) > 1 else ""
-        else:
-            method, data, files = multipart(uploads, "" if long_caption else caption, markup)
-            record["followup"] = "album" if method == "sendMediaGroup" else "single"
-        history[key] = record
-        try:
-            ids = checkpoint_send(history, key, record, "media", session, token, target,
-                                  method, data, files, git_history)
-        except TelegramRejected as error:
-            if error.code not in {400, 413} or not uploads:
-                raise
-            if len(post.media) == 1 and post.media[0].kind == "photo" and method == "sendPhoto":
-                uploads = [("document", uploads[0][1])]
-            elif any(m.kind == "video" for m in post.media):
-                uploads, links = media_plan(post, media_session, thumbnails_only=True)
-            else:
-                raise
-            if uploads:
-                method, data, files = multipart(uploads, "" if long_caption else caption, markup)
-                record["followup"] = "album" if method == "sendMediaGroup" else "single"
-            else:
-                texts = list(split_text((media_links(post, links) + "\n\n" if links else "") + caption))
-                method, data, files = "sendMessage", {"text": texts[0], "reply_markup": markup,
-                                                       "link_preview_options": '{"is_disabled":true}'}, None
-                record["followup"] = "text_fallback" if len(texts) > 1 else ""
+        with TemporaryDirectory(prefix="dhm-media-") as folder:
+            directory = Path(folder)
+            uploads, cover = media_plan(post, media_session, directory)
+            method, data, files, needs_reply, followup = send_plan(post, uploads, cover)
             history[key] = record
-            ids = checkpoint_send(history, key, record, "media", session, token, target,
-                                  method, data, files, git_history)
-        record["media_message_ids"] = ids
-        record["linked_media_indexes"] = links
-        needs_reply = record["followup"] in {"album", "text_fallback"} or (
-            record["followup"] == "single" and (long_caption or bool(links)))
-        record["state"] = "media_sent" if needs_reply else "complete"
+            try:
+                ids = checkpoint_send(history, key, record, "media", session, token, target,
+                                      method, data, files, git_history)
+            except TelegramRejected as error:
+                if error.code not in {400, 413, 415, 422} or not uploads:
+                    raise
+                if len(post.media) == 1 and post.media[0].kind == "photo" and method == "sendPhoto":
+                    uploads = [("document", uploads[0][1])]
+                elif any(m.kind == "video" for m in post.media):
+                    uploads, cover = media_plan(post, media_session, directory, thumbnails_only=True)
+                else:
+                    raise
+                method, data, files, needs_reply, followup = send_plan(post, uploads, cover)
+                history[key] = record
+                try:
+                    ids = checkpoint_send(history, key, record, "media", session, token, target,
+                                          method, data, files, git_history)
+                except TelegramRejected as fallback_error:
+                    if not cover or not uploads or fallback_error.code not in {400, 413, 415, 422}:
+                        raise
+                    method, data, files, needs_reply, followup = send_plan(post, [], cover)
+                    history[key] = record
+                    ids = checkpoint_send(history, key, record, "media", session, token, target,
+                                          method, data, files, git_history)
+        record.update(media_message_ids=ids, followup=followup, video_fallback=cover,
+                      state="media_sent" if needs_reply else "complete")
         checkpoint(history, git_history)
 
     if record["state"] == "media_sent":
-        extra = media_links(post, record.get("linked_media_indexes", []))
-        if record["followup"] == "text_fallback":
-            texts = list(split_text((extra + "\n\n" if extra else "") + caption))[1:]
+        cover = record.get("video_fallback", bool(record.get("linked_media_indexes")))
+        caption = compose_caption(post, cover)
+        if record["followup"] in {"text", "text_fallback"}:
+            texts = list(split_text(caption))[1:]
         elif units(caption) > 1000:
-            texts = list(split_text((extra + "\n\n" if extra else "") + caption))
+            texts = list(split_text(caption))
         else:
-            texts = list(split_text(extra or "Postingan Instagram asli"))
+            texts = [VIDEO_NOTE if cover else "Postingan Instagram asli"]
         for text in texts[len(record.get("reply_message_ids", [])):]:
-            data = {"text": text, "reply_markup": markup,
+            data = {"text": text, "reply_markup": original_button(post),
                     "link_preview_options": '{"is_disabled":true}',
                     "reply_parameters": json.dumps({"message_id": record["media_message_ids"][0],
                                                     "allow_sending_without_reply": True})}
