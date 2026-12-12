@@ -1,0 +1,36 @@
+name: DHM Photo Editor
+on:
+  repository_dispatch:
+    types: [dhm-photo]
+permissions:
+  contents: read
+jobs:
+  photo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install editor dependencies and Arial Bold
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y cabextract tesseract-ocr
+          python -m pip install Pillow requests opencv-python-headless numpy
+          if [ ! -s assets/fonts/Arial-Bold.ttf ]; then
+            mkdir -p assets/fonts
+            curl -fsSL --retry 3 https://downloads.sourceforge.net/corefonts/arial32.exe -o /tmp/arial.exe
+            echo '85297a4d146e9c87ac6f74822734bdee5f4b2a722d7eaa584b7f2cbf76f478f6  /tmp/arial.exe' | sha256sum -c -
+            cabextract -p -F Arialbd.TTF /tmp/arial.exe > assets/fonts/Arial-Bold.ttf
+          fi
+          echo '4044aa6b5bebbc36980206b45b0aaaaa5681552a48bcadb41746d5d1d71fd7b4  assets/fonts/Arial-Bold.ttf' | sha256sum -c -
+      - name: Edit and return PNG
+        env:
+          EDITOR_BOT_TOKEN: ${{ secrets.EDITOR_BOT_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CLIPDROP_API_KEY: ${{ secrets.CLIPDROP_API_KEY }}
+        run: python dhm_photo_editor.py
