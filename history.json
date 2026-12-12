@@ -110,6 +110,72 @@
     "username": "cretivox",
     "video_fallback": false
   },
+  "_engagement": {
+    "accounts": {
+      "btgfeed": {
+        "Dg1nH8nEu4s": {
+          "comments": 5,
+          "likes": 555,
+          "ts": 1797055203
+        }
+      },
+      "cegilera.id": {
+        "Dg2JWi2mgvb": {
+          "comments": 0,
+          "ts": 1797073202
+        }
+      },
+      "cretivox": {
+        "Dg2kCueSY5i": {
+          "comments": 5,
+          "likes": 1496,
+          "ts": 1797087590
+        }
+      },
+      "feelsgood.id_": {
+        "Dg2BMXmmm8p": {
+          "comments": 50,
+          "ts": 1797068923
+        }
+      },
+      "hai_online": {
+        "Dg2c5FCyKI7": {
+          "comments": 78,
+          "likes": 3963,
+          "ts": 1797083567
+        }
+      },
+      "halucymedia": {
+        "Dg3KL4MT5ht": {
+          "comments": 0,
+          "likes": 6,
+          "ts": 1797107215
+        }
+      },
+      "lique.id": {
+        "Dg2Ci8QB_w7": {
+          "comments": 12,
+          "likes": 479,
+          "ts": 1797069606
+        }
+      },
+      "ussfeeds": {
+        "Dg3EyGwP-B4": {
+          "comments": 13,
+          "likes": 2450,
+          "ts": 1797104512
+        }
+      },
+      "volix.media": {
+        "Dg2-if-yTa0": {
+          "comments": 29,
+          "likes": 2288,
+          "ts": 1797101203
+        }
+      }
+    },
+    "state": "statistics"
+  },
   "a05939cdd524af52a6e477ed3078fa35185c8e3b4d3b365c8112c73b2337a034": {
     "caption_v2": true,
     "followup": "single",
