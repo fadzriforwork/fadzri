@@ -75,7 +75,7 @@ class Post:
     alt: str
     published: datetime
     media: list[Media]
-    template_enabled: bool = False
+    template_enabled: bool = True
 
 
 def web_url(value):
@@ -133,7 +133,6 @@ def image_urls(row):
                 entries.append((pixels, item.get("url") or item.get("src")))
             else:
                 entries.append((0, item))
-    # Instagram's displayUrl is authoritative when variants have no dimensions.
     return list(dict.fromkeys(url for _, value in sorted(entries, key=lambda item: item[0], reverse=True)
                               if (url := cdn_url(value))))
 
@@ -145,7 +144,6 @@ def media_from_row(row, permalink=None):
                 for item in media_from_row(child)]
     kind = str(row.get("type", "")).lower()
     if kind in {"sidecar", "carousel"}:
-        # Basic actor output may expose photo-only albums as an array of image URLs.
         return [Media("photo", [url], []) for value in (row.get("images") or [])[:10]
                 if (url := cdn_url(value))]
     photos = image_urls(row)
@@ -195,7 +193,6 @@ def fetch_posts(session, token, config):
             shortcode = match.group(2) if match else ""
         if not shortcode:
             continue
-        # A collaboration uses the canonical publishing account for credit.
         username = owner or feed
         url = (f"https://www.instagram.com/{('reel' if match.group(1) in {'reel', 'reels'} else match.group(1))}/{shortcode}/"
                if match and match.group(2) == shortcode else
@@ -246,7 +243,6 @@ def clean_caption(text):
 
 
 def editorial_context(text):
-    # Remove credits so a linked attribution alone cannot pass a quote card.
     body = re.sub(r"(?im)^\s*(?:source|sumber|via|foto|credit|kredit)\s*:.*$", "", text).strip()
     return body, bool(NEWS_CUE.search(body))
 
@@ -332,7 +328,6 @@ def quote_verdict(post, session, gemini_token, ocr_executable):
         return True
     if len(scanned) == len(collected) and scanned and all(text is not None for text in scanned):
         return False
-    # Leave unclassified posts unrecorded. A later run can retry their visuals.
     return None
 
 
@@ -519,7 +514,6 @@ def checkpoint_send(history, key, record, stage, session, token, target, method,
             record["state"] = previous
         checkpoint(history, git_history)
         raise
-    # An uncertain response intentionally leaves the *_sending state on disk.
     return ids
 
 
@@ -664,8 +658,7 @@ def run(args, config):
     maximum = min(5, max(1, int(config["max_news_per_run"])))
     with requests.Session() as media_session, requests.Session() as session:
         posts = fetch_posts(media_session, apify, config)
-        template_enabled = not args.preview and template_webhook_ready(
-            session, token, os.getenv("DHM_WEBHOOK_URL", "").strip())
+        template_enabled = not args.preview
         touched = 0
         for post in posts:
             post.template_enabled = template_enabled
