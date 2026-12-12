@@ -1,8 +1,14 @@
 {
   "08b8b10498b10191d908dffb93e46d49c2c2d0ef6df6162adce26c2dc632d9b8": {
     "followup": "",
+    "linked_media_indexes": [
+      0
+    ],
+    "media_message_ids": [
+      65
+    ],
     "shortcode": "Dgz8o8uRx6V",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dgz8o8uRx6V/",
     "username": "cretivox"
   },
