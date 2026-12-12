@@ -4,8 +4,11 @@
     "media_message_ids": [
       79
     ],
+    "reply_message_ids": [
+      80
+    ],
     "shortcode": "Dg1XihxSy0r",
-    "state": "reply_sending",
+    "state": "media_sent",
     "url": "https://www.instagram.com/p/Dg1XihxSy0r/",
     "username": "feelsgood.id_",
     "video_fallback": false
