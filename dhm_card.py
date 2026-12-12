@@ -14,7 +14,6 @@ import requests
 from news_bot import (APIFY_URL, GEMINI_URL, ROOT, SHORTCODE, clean_caption, fetch_file,
                       image_urls, media_from_row, telegram)
 
-DETECTION_MODEL = "gemini-2.5-flash"
 HEADLINE_MODEL = "gemini-2.5-flash-lite"
 DETECTION_PROMPT = (
     "Locate all overlaid editorial elements requiring removal from this Instagram news image: "
@@ -82,11 +81,10 @@ def gemini_error(response, token):
 
 
 def detect_boxes(session, token, image):
-    url = GEMINI_URL.replace("gemini-3.5-flash-lite", DETECTION_MODEL)
     photo = photo_preview(image, size=(1536, 1536))
     try:
         response = session.post(
-            url, headers={"x-goog-api-key": token},
+            GEMINI_URL, headers={"x-goog-api-key": token},
             json={"contents": [{"parts": [{"text": DETECTION_PROMPT}, image_part(photo)]}],
                   "generationConfig": {"responseMimeType": "application/json",
                                        "responseJsonSchema": BOX_SCHEMA}},
