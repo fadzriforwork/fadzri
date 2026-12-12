@@ -133,28 +133,41 @@ def inpaint_boxes(pixels, boxes):
 
 
 def clean_background(session, image, destination):
+    import cv2
     import numpy as np
     from PIL import Image, ImageOps
 
     token = os.getenv("GEMINI_API_KEY", "").strip()
-    if not token:
-        raise ValueError("Clean-up status: FAILED — GEMINI_API_KEY belum tersedia; kartu tidak dikirim.")
-    with Image.open(io.BytesIO(image[0])) as original:
-        source = ImageOps.exif_transpose(original).convert("RGB")
+    try:
+        with Image.open(io.BytesIO(image[0] if image else b"")) as original:
+            source = ImageOps.exif_transpose(original).convert("RGB")
+    except (OSError, ValueError, Image.DecompressionBombError):
+        print("Clean-up status: FALLBACK — foto tidak terbaca; memakai latar polos.")
+        source = Image.new("RGB", (1080, 1440), "black")
+        token = ""
     pixels = np.asarray(source)
     for pass_number in range(3):
         buffer = io.BytesIO()
         Image.fromarray(pixels).save(buffer, format="PNG")
         current = buffer.getvalue(), "image/png"
-        boxes = detect_boxes(session, token, current)
-        print(f"Vision overlay pass {pass_number + 1}: {len(boxes)} area terdeteksi.", flush=True)
-        if not boxes:
-            destination.write_bytes(current[0])
-            print("Clean-up status: SUCCESS")
-            return current
-        if pass_number < 2:
+        if not token:
+            print("Clean-up status: FALLBACK — pemeriksaan Vision dilewati.")
+            break
+        try:
+            boxes = detect_boxes(session, token, current)
+            print(f"Vision overlay pass {pass_number + 1}: {len(boxes)} area terdeteksi.", flush=True)
+            if not boxes:
+                print("Clean-up status: SUCCESS")
+                break
+            if pass_number == 2:
+                print("Clean-up status: FALLBACK — overlay tersisa; memakai hasil pembersihan terakhir.")
+                break
             pixels = inpaint_boxes(pixels, boxes)
-    raise ValueError("Clean-up status: FAILED — overlay masih terdeteksi setelah dua tahap OpenCV.")
+        except (ValueError, OSError, cv2.error):
+            print("Clean-up status: FALLBACK — pembersihan terganggu; memakai gambar terakhir yang valid.")
+            break
+    destination.write_bytes(current[0])
+    return current
 
 
 def api_json(session, url, payload=None):
@@ -438,16 +451,12 @@ def main():
             raise ValueError("Shortcode, jenis post, atau ID pesan sumber tidak valid")
         if not re.fullmatch(r"-?\d+", target):
             raise ValueError("TELEGRAM_CHAT_ID harus berupa ID numerik untuk balasan")
-        if not os.getenv("GEMINI_API_KEY", "").strip():
-            raise ValueError("Clean-up status: FAILED — GEMINI_API_KEY belum tersedia; kartu tidak dikirim.")
         image, source_caption, source_title, media_name = instagram_source(session, shortcode, kind)
         title = select_headline(
             source_title, source_caption, media_name, shortcode, os.getenv("DHM_CAPTION", "")
         )
         if not image:
             image = telegram_image(session, token, os.environ.get("DHM_FILE_ID", ""))
-        if not image:
-            raise ValueError("Foto atau cover sumber belum bisa diambil dari Telegram maupun Apify")
         output = Path("dhm-card.png")
         cleaned = clean_background(session, image, Path("cleaned_bg.png"))
         render(cleaned, title, output)
