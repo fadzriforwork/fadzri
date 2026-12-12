@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 import requests
 
-from news_bot import (APIFY_URL, GEMINI_URL, ROOT, SHORTCODE, clean_caption, fetch_file,
+from news_bot import (APIFY_URL, GEMINI_URL, HISTORY, ROOT, SHORTCODE, exact_source_title, fetch_file,
                       image_urls, media_from_row, telegram)
 
 DETECTION_PROMPT = (
@@ -230,7 +230,7 @@ def choose_photo(session, candidates):
 def instagram_source(session, shortcode, kind):
     token = os.getenv("APIFY_TOKEN", "").strip()
     if not token:
-        return None, ""
+        return None, "", "", ""
     url = f"https://www.instagram.com/{kind}/{shortcode}/"
     try:
         response = session.post(
@@ -240,12 +240,14 @@ def instagram_source(session, shortcode, kind):
             timeout=(8, 195), allow_redirects=False,
         )
         if response.status_code not in {200, 201}:
-            return None, ""
+            return None, "", "", ""
         for item in response.json():
             if not isinstance(item, dict) or item.get("shortCode") != shortcode:
                 continue
             media = media_from_row(item)
             caption = str(item.get("caption") or "")
+            title = str(item.get("title") or item.get("headline") or "")
+            media_name = str(item.get("sourceName") or item.get("ownerFullName") or item.get("ownerUsername") or "")
             if len(media) > 1:
                 candidates = []
                 # Alternatives precede the cover, which often contains the text poster.
@@ -262,48 +264,27 @@ def instagram_source(session, shortcode, kind):
                             candidates.append((index, image))
                             break
                 if candidates:
-                    return choose_photo(session, candidates), caption
+                    return choose_photo(session, candidates), caption, title, media_name
             urls = image_urls(item)
             urls.extend(url for slide in media for url in (
                 slide.thumbnails if slide.kind == "video" else slide.urls))
             for photo in dict.fromkeys(urls):
                 image = fetch_file(session, photo, 10_000_000, url)
                 if image and image[1].startswith("image/"):
-                    return image, caption
-            return None, str(item.get("caption") or "")
+                    return image, caption, title, media_name
+            return None, caption, title, media_name
     except (ValueError, requests.RequestException, TypeError):
         pass
-    return None, ""
+    return None, "", "", ""
 
 
-def headline(caption):
-    lines = []
-    for raw_line in clean_caption(caption).splitlines():
-        line = re.sub(r"https?://\S+|(?<![\w@])@[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*", "", raw_line).strip()
-        line = re.sub(r"[ \t]{2,}", " ", line)
-        if not line or re.match(
-            r"(?i)^(?:(?:via|source|sumber|foto|credit|kredit)\s*:|🕒 Diposting:|🎬)", line,
-        ):
-            continue
-        line = re.sub(r"(?i)^(?:headline|judul)\s*:\s*", "", line)
-        if not any(char.isalpha() for char in line):
-            continue
-        if re.match(r"(?i)^\s*(?:headline|judul)\s*:", raw_line):
-            return line.upper()
-        lines.append(line)
-    if not lines:
-        raise ValueError("Judul atau kalimat utama tidak tersedia di caption sumber.")
-    # Keep the source lead verbatim rather than creating an editorial hook.
-    lead = lines[0]
-    for match in re.finditer(r"[.!?]+(?=\s|$)", lead):
-        fragment = lead[:match.start()]
-        previous = fragment.split()[-1].rstrip(".") if fragment.split() else ""
-        if previous.casefold() in {"dr", "prof", "no", "pt", "cv", "mr", "mrs", "st", "rp", "jl"}:
-            continue
-        if len(previous) == 1 and previous.isalpha() and match[0] == ".":
-            continue
-        return lead[:match.end()].upper()
-    return lead.upper()
+def saved_source_title(shortcode):
+    try:
+        history = json.loads(HISTORY.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    return next((record["source_title"] for record in history.values()
+                 if record.get("shortcode") == shortcode and record.get("source_title")), "")
 
 
 def canva_overlay():
@@ -403,16 +384,16 @@ def main():
             raise ValueError("TELEGRAM_CHAT_ID harus berupa ID numerik untuk balasan")
         if not os.getenv("GEMINI_API_KEY", "").strip():
             raise ValueError("Clean-up status: FAILED — GEMINI_API_KEY belum tersedia; kartu tidak dikirim.")
-        caption = os.environ.get("DHM_CAPTION", "").strip()
-        image, source_caption = instagram_source(session, shortcode, kind)
-        caption = source_caption or caption
+        image, source_caption, source_title, media_name = instagram_source(session, shortcode, kind)
+        # DHM_CAPTION may be the Telegram summary; never use it as the headline.
+        title = exact_source_title(source_title or saved_source_title(shortcode), source_caption, media_name)
         if not image:
             image = telegram_image(session, token, os.environ.get("DHM_FILE_ID", ""))
         if not image:
             raise ValueError("Foto atau cover sumber belum bisa diambil dari Telegram maupun Apify")
         output = Path("dhm-card.png")
         cleaned = clean_background(session, image, Path("cleaned_bg.png"))
-        render(cleaned, headline(caption), output)
+        render(cleaned, title, output)
         result = telegram(session, token, target, "sendPhoto",
                           {"reply_parameters": json.dumps({"message_id": int(anchor)})},
                           {"photo": (output.name, output, "image/png")})
