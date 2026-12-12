@@ -16,9 +16,12 @@
     "https://www.instagram.com/halucymedia/",
     "https://www.instagram.com/cretivox/",
     "https://www.instagram.com/volix.media/",
+    "https://www.instagram.com/jakarta.keras/",
     "https://www.instagram.com/ussfeeds/",
     "https://www.instagram.com/feelsgood.id_/",
     "https://www.instagram.com/lique.id/",
     "https://www.instagram.com/hai_online/"
-  ]
+  ],
+  "engagement_multiplier": 1.25,
+  "minimum_samples": 3
 }
