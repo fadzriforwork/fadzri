@@ -69,11 +69,16 @@
     "url": "https://www.instagram.com/p/DgzSZ_tMH-_/"
   },
   "ac179caffb42f05087a48bb35d614f098a782ee93c161d77bca4c457f0fe4a14": {
+    "followup": "single",
+    "media_message_ids": [
+      107
+    ],
     "original_caption": true,
     "shortcode": "Dg2hpuKuao1",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg2hpuKuao1/",
-    "username": "ussfeeds"
+    "username": "ussfeeds",
+    "video_fallback": false
   },
   "bc61fca41ddc92e4232d3cf62e745a8fec119b4bab39877b5a099b601d9f72ad": {
     "caption_v2": true,
