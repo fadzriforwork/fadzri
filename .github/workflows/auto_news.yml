@@ -2,7 +2,7 @@ name: News Auto-Poster
 
 on:
   schedule:
-    - cron: '17 */2 * * *'
+    - cron: '27 1-23/2 * * *'
   workflow_dispatch:
     inputs:
       mode:
