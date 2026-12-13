@@ -727,7 +727,14 @@ def run(args, config):
     maximum = 1 if args.test else min(10, max(1, int(config["max_news_per_run"])))
     with requests.Session() as media_session, requests.Session() as session:
         posts = fetch_posts(media_session, apify, config)
-        posts.sort(key=lambda p: priority(p, config), reverse=True)
+        def prior_for(post):
+            return next(((k, r) for k, r in history.items() if same_post(r, post)), None)
+
+        if args.test:
+            # Prefer fresh reporting, then the latest previously delivered story.
+            posts.sort(key=lambda p: (not prior_for(p), p.published), reverse=True)
+        else:
+            posts.sort(key=lambda p: priority(p, config), reverse=True)
         LOG.info('Mode normal: %d kandidat, %d prioritas', len(posts),
                  sum(priority(p, config) > 0 for p in posts))
         LOG.info('Batas putaran: %d berita, jeda Telegram: 2 detik', maximum)
@@ -736,8 +743,18 @@ def run(args, config):
             if touched >= maximum:
                 break
             try:
-                prior = next(((key, record) for key, record in history.items() if same_post(record, post)), None)
+                prior = prior_for(post)
+                replay = bool(args.test and prior and prior[1].get('state') == 'complete'
+                              and prior[1].get('media_message_ids'))
+                if args.test:
+                    body = clean_caption(post.caption)
+                    if len(body.split()) < 8 or not re.search(r'(?i)\b(?:warga|terlihat|terekam|viral|mengalami|berhasil|membuat|diketahui|tampil|menjadi|beredar|muncul|dilaporkan|menggelar|dilakukan|ditemukan|terjadi|seorang|sebuah|merilis|mengumumkan|membawa|mengunggah|mendadak|menunjukkan|menyebut|resmi|menarik|kejadian|saat|setelah|tengah|baru saja|baru-baru ini|berlangsung|dikabarkan)\b', body) and not editorial_context(body)[1]:
+                        continue
+                    if replay:
+                        LOG.info('Uji ulang berita lama dengan tombol baru: %s', post.shortcode)
+                        prior = None
                 if prior and prior[1]["state"] != "media_sent":
+                    LOG.info('Riwayat @%s %s: %s', post.username, post.shortcode, prior[1]['state'])
                     if prior[1]["state"].endswith("_sending"):
                         LOG.warning("Periksa status Telegram sebelum mencoba ulang: %s", post.url)
                     continue
@@ -748,7 +765,7 @@ def run(args, config):
                     verdict = screen(post, media_session, gemini_token, ocr_executable)
                     if verdict in {'quote', 'ad'}:
                         LOG.info("Filter %s: @%s %s", verdict, post.username, post.shortcode)
-                        if not args.preview:
+                        if not args.preview and not replay:
                             history[record_key(post)] = {"shortcode": post.shortcode, "url": post.url,
                                                          "state": "skipped_" + verdict}
                             checkpoint(history, args.git_history)
@@ -762,7 +779,10 @@ def run(args, config):
                     LOG.info("Pratinjau: %s (%s media, %s karakter caption)", post.url, len(post.media),
                              units(post.caption))
                     continue
-                key, record = prior or (record_key(post), {"shortcode": post.shortcode, "url": post.url,
+                delivery_key = record_key(post)
+                if replay:
+                    delivery_key += ':test:' + str(time.time_ns())
+                key, record = prior or (delivery_key, {"shortcode": post.shortcode, "url": post.url,
                                                             "username": post.username, "state": "new"})
                 try:
                     forward(post, key, record, history, media_session, session, token, target, args.git_history)
