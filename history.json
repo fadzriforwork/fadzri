@@ -227,8 +227,11 @@
       121
     ],
     "original_caption": true,
+    "reply_message_ids": [
+      122
+    ],
     "shortcode": "Dg1nH8nEu4s",
-    "state": "reply_sending",
+    "state": "media_sent",
     "url": "https://www.instagram.com/p/Dg1nH8nEu4s/",
     "username": "btgfeed",
     "video_fallback": false
