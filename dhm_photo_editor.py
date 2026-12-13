@@ -7,6 +7,7 @@ import os
 import subprocess
 from pathlib import Path
 
+from PIL.PngImagePlugin import PngInfo
 import cv2
 import numpy as np
 import requests
@@ -146,23 +147,53 @@ def editorial(source):
     return title.upper()
 
 
-def layout(title):
+SPARTAN = Path("assets/fonts/LeagueSpartan-Bold.ttf")
+FONT_SHA = "2dbb6290b39ab7c48a40b18f74ca59ef48a69a015c3ea0542703f0c6ce51d617"
+
+
+def headline_font(size, design_id):
+    if design_id == 1:
+        face = ImageFont.truetype(FONT, size)
+        if face.getname() != ("Arial", "Bold"):
+            raise ValueError("Arial Bold required")
+        return face
+    if design_id != 2:
+        raise ValueError("Unknown design")
+    if not SPARTAN.exists():
+        response = requests.get(
+            "https://raw.githubusercontent.com/google/fonts/main/ofl/leaguespartan/"
+            "LeagueSpartan%5Bwght%5D.ttf", timeout=30)
+        response.raise_for_status()
+        if hashlib.sha256(response.content).hexdigest() != FONT_SHA:
+            raise ValueError("League Spartan checksum mismatch")
+        SPARTAN.parent.mkdir(parents=True, exist_ok=True)
+        SPARTAN.write_bytes(response.content)
+    face = ImageFont.truetype(str(SPARTAN), size)
+    if face.getname()[0] != "League Spartan":
+        raise ValueError("League Spartan required")
+    # Google Fonts distributes this family as a variable font.
+    face.set_variation_by_axes([700])
+    return face
+
+
+def layout(title, design_id=1):
     """Find the largest fitting type size and balance actual pixel widths."""
     words = title.upper().split()
     n = len(words)
     limit = round(SIZE[0] * .88)
-    for size in range(116, 6, -1):
-        font = ImageFont.truetype(FONT, size)
-        if font.getname() != ("Arial", "Bold"):
-            raise ValueError("Arial Bold required")
+    spacing = 1.16 if design_id == 2 else 1.10
+    for size in range(102 if design_id == 2 else 116, 6, -1):
+        font = headline_font(size, design_id)
         if font.getlength(" ".join(words)) > 4 * (limit + font.getlength(" ")):
             continue
         if any(font.getlength(w) > limit for w in words):
             continue
         # Keep the bottom 65 pixels clear, including descenders and accents.
-        step = round(size * 1.10)
+        step = round(size * spacing)
         for count in (3, 4):
-            if count > n or 1001 + (count-1)*step + size > SIZE[1]-65:
+            if design_id == 2 and count == 4 and size > 70:
+                continue
+            if count > n or 991 + (count-1)*step + size > SIZE[1]-78:
                 continue
             states = {0: (0, [])}
             for row in range(count):
@@ -181,12 +212,12 @@ def layout(title):
                             following[end] = score, lines+[line]
                 states = following
             if n in states:
-                return font, states[n][1]
+                return font, states[n][1], step
     raise ValueError("Headline tidak muat")
 
 
-def compose(photo, title, progress=lambda text: None):
-    font, lines = layout(title)
+def compose(photo, title, progress=lambda text: None, design_id=1):
+    font, lines, step = layout(title, design_id)
     progress(f"⏳ Merender tipografi {len(lines)} baris & overlay...")
     layer = Image.open(TEMPLATE).convert("RGBA")
     if layer.size != SIZE or layer.getchannel("A").getextrema()[0] == 255:
@@ -198,7 +229,7 @@ def compose(photo, title, progress=lambda text: None):
     draw = ImageDraw.Draw(canvas)
     for i, line in enumerate(lines):
         left, top, _, _ = font.getbbox(line)
-        draw.text((66-left, 1001+i*round(font.size*1.10)-top), line,
+        draw.text((66-left, 991+i*step-top), line,
                   font=font, fill="#FFFFFF")
     return canvas
 
@@ -221,13 +252,12 @@ def controls(api, event):
         return True
     chat = event["chat_id"]
     if action in ("start", "edit"):
-        intro = "Selamat datang di DHM Photo Editor!" if action == "start" else "Siap edit!"
-        call("sendMessage", chat_id=chat,
-             text=intro + "\n\nKirim satu foto beserta caption berita dalam satu pesan. "
-             "Untuk revisi, pilih Edit Teks / Ulangi di bawah DHM.png.",
+        selected = int(event.get("design_id", 1))
+        call("sendMessage", chat_id=chat, text="Pilih desain lalu kirim foto dan teks berita.",
              reply_markup={"inline_keyboard": [[
-                 {"text": "Start", "callback_data": "start"},
-                 {"text": "Mulai Edit Foto", "callback_data": "edit"}]]})
+                 {"text": ("✅ " if selected == i else "") + name,
+                  "callback_data": f"design_{i}"}
+                 for i, name in enumerate(("Desain 1 (Arial)", "Desain 2 (League Spartan)"), 1)]]})
         return True
 
     # Telegram can omit reply_to_message on callback updates. Recover the
@@ -279,28 +309,43 @@ def main():
         if controls(api, event):
             return
         stage = "unduh foto"
-        path = requests.post(api+"getFile", data={"file_id": event["file_id"]},
-                             timeout=25).json()["result"]["file_path"]
-        r = requests.get("https://api.telegram.org/file/"+bot+"/"+path, timeout=45)
-        r.raise_for_status()
-        photo = ImageOps.exif_transpose(Image.open(io.BytesIO(r.content))).convert("RGB")
+        def download(file_id):
+            path = requests.post(api+"getFile", data={"file_id": file_id},
+                                 timeout=25).json()["result"]["file_path"]
+            response = requests.get("https://api.telegram.org/file/"+bot+"/"+path, timeout=45)
+            response.raise_for_status()
+            return Image.open(io.BytesIO(response.content))
+
+        design_id = int(event.get("design_id", 1))
+        photo = ImageOps.exif_transpose(download(event["file_id"])).convert("RGB")
         stage = "olah foto"
         progress("⏳ Membersihkan teks pada foto...")
         base = prepare(photo, progress)
         stage = "headline dan template"
-        if event.get("action") == "revise":
+        if event.get("action") == "restyle":
+            # Reuse the exact headline, never run AI on an existing design.
+            with download(event["document_id"]) as previous:
+                title = previous.info["DHMHeadline"]
+        elif event.get("action") == "revise":
             title = " ".join(event["headline"].upper().split())
         else:
             progress("⏳ Menyusun headline DHM...")
             title = editorial(event["caption"])
-        png = encode(compose(base, title, progress))
+        artwork = compose(base, title, progress, design_id)
+        meta = PngInfo()
+        meta.add_itxt("DHMHeadline", title)
+        output = io.BytesIO()
+        artwork.save(output, "PNG", pnginfo=meta)
+        png = output.getvalue()
         stage = "kirim PNG"
         if "owner" in event:
             owner = event["owner"]
             original = event.get("original_id", event["message_id"])
-            reply["reply_markup"] = json.dumps({"inline_keyboard": [[{
-                "text": "Edit Teks / Ulangi", "callback_data": f"redo:{owner}:{original}"
-            }]]})
+            ref = f"{owner}:{original}"
+            reply["reply_markup"] = json.dumps({"inline_keyboard": [
+                [{"text": f"Desain {i}", "callback_data": f"design_{i}:{ref}"} for i in (1, 2)],
+                [{"text": "Edit Teks", "callback_data": f"redo:{ref}"}]
+            ]})
         notify("sendChatAction", action="upload_photo")
         if status_id and notify("deleteMessage", message_id=status_id):
             status_id = None
