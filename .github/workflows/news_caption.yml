@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: dhm-news-caption
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }}
 jobs:
   listen:
     if: github.ref == 'refs/heads/main' && github.event.repository.private == false
@@ -30,8 +30,18 @@ jobs:
           python -u - <<'PY'
           import json, os, re, subprocess, time
           from urllib.request import Request, urlopen
-          from news_bot import split_text
+          from news_bot import split_text, caption_reply
           
+          from news_bot import news_text
+          from datetime import datetime, timezone, timedelta
+          from types import SimpleNamespace
+          sample = 'Berita #lama\nSource: @media\nVia @reporter\nFoto: A\nSumber: https://example.org/a#foto\n#DHM'
+          assert caption_reply(sample).splitlines()[1:] == ['Source: @media', 'Via @reporter', 'Foto: A', 'Sumber: https://example.org/a#foto', '#departemenhiburanmalam #DHM']
+          assert '#lama' not in caption_reply(sample)
+          assert caption_reply(caption_reply(sample)) == caption_reply(sample)
+          example = SimpleNamespace(caption='Judul berita', published=datetime.now(timezone.utc)-timedelta(hours=3))
+          assert news_text(example) == 'Judul berita\n🕒 3 jam yang lalu'
+          print('Headline time and caption credit checks passed')
           token = os.environ['NEWS_TOKEN'].strip()
           allowed = set(re.findall(r'\d+', os.environ['ALLOWED_USER_IDS']))
           chat = os.environ['NEWS_CHAT'].strip()
@@ -71,7 +81,7 @@ jobs:
               if not valid:
                   return
               r = lookup(code[1], msg['message_id'])
-              text = r['caption_original'] + '\n#departemenhiburanmalam #DHM' if r else 'Caption belum tersedia. Coba lagi sebentar.'
+              text = caption_reply(r['caption_original']) if r else 'Caption belum tersedia. Coba lagi sebentar.'
               target = r['media_message_ids'][0] if r else msg['message_id']
               for part in split_text(text):
                   result = api('sendMessage', chat_id=chat, text=part, reply_parameters={'message_id': target},
