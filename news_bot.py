@@ -27,7 +27,7 @@ SHORTCODE = re.compile(r"[A-Za-z0-9_-]{1,40}")
 HANDLE = re.compile(r"[a-z0-9_.]{1,30}")
 POST_PATH = re.compile(r"/(p|reel|reels|tv)/([A-Za-z0-9_-]{1,40})/?")
 PROFILE_PATH = re.compile(r"/([A-Za-z0-9_.]{1,30})/?")
-HASHTAG = re.compile(r"https?://[^\s]+|[#＃][\w\u0300-\u036f]+")
+HASHTAG = re.compile(r"(?i:https?://|www\.)[^\s]+|(?<![\w@])[#＃][\w\u0300-\u036f]+")
 PHOTO_LIMIT = 10_000_000
 FILE_LIMIT = 50_000_000
 LINK_BUTTON = "Link Post"
@@ -287,7 +287,7 @@ class TelegramUncertain(Exception):
 
 
 def clean_caption(text):
-    return HASHTAG.sub(lambda match: match[0] if match[0].startswith(("http://", "https://")) else "", text).strip()
+    return HASHTAG.sub(lambda match: match[0] if not match[0].startswith(('#', '＃')) else '', text).strip()
 
 
 def editorial_context(text):
@@ -507,6 +507,22 @@ def download_video(session, urls, directory, index, referer):
     return None
 
 
+def caption_reply(text):
+    body = clean_caption(text)
+    return (body + '\n' if body else '') + '#departemenhiburanmalam #DHM'
+
+
+def news_text(post):
+    title = headline(post)
+    if post.published.year == 1:
+        return title
+    age = max(0, int((datetime.now(timezone.utc) - post.published).total_seconds()))
+    for seconds, label in ((86400, 'hari'), (3600, 'jam'), (60, 'menit'), (1, 'detik')):
+        if age >= seconds:
+            return f'{title}\n🕒 {age // seconds} {label} yang lalu'
+    return title + '\n🕒 baru saja'
+
+
 def headline(post):
     for line in post.caption.splitlines():
         line = re.sub(r'https?://\S+|(?<!\w)[#@]\S+', '', line).strip()
@@ -652,8 +668,9 @@ def send_plan(post, uploads, caption):
 
 def forward(post, key, record, history, media_session, session, token, target, git_history):
     if record["state"] == "new":
-        caption = headline(post)
-        record.update(caption_original=post.caption, headline=caption)
+        caption = news_text(post)
+        record.update(caption_original=clean_caption(post.caption), headline=headline(post),
+                      published_at=post.published.isoformat(), news_text=caption)
         with TemporaryDirectory(prefix="dhm-media-") as folder:
             directory = Path(folder)
             uploads, cover = media_plan(post, media_session, directory)
@@ -686,8 +703,8 @@ def forward(post, key, record, history, media_session, session, token, target, g
         checkpoint(history, git_history)
 
     if record["state"] == "media_sent":
-        record.setdefault('caption_original', post.caption)
-        texts = [record.get('headline') or headline(post)]
+        record['caption_original'] = clean_caption(record.get('caption_original', post.caption))
+        texts = [record.get('news_text') or news_text(post)]
         for text in texts[len(record.get("reply_message_ids", [])):]:
             data = {"text": text, "reply_markup": original_button(post),
                     "link_preview_options": '{"is_disabled":true}',
