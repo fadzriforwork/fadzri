@@ -24,11 +24,16 @@
     "video_fallback": false
   },
   "1dd964240c7472da291ee014245775b20e7116df3dc4be2e218220411213159a": {
+    "followup": "single",
+    "media_message_ids": [
+      118
+    ],
     "original_caption": true,
     "shortcode": "Dg3gZq2SXZp",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg3gZq2SXZp/",
-    "username": "hai_online"
+    "username": "hai_online",
+    "video_fallback": false
   },
   "52e997965a860f934c9c0c81e3d669be66d916e7af0d94a5febcbd0ee6f819e2": {
     "caption_v2": true,
