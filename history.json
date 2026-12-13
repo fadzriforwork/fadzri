@@ -414,8 +414,11 @@
       133
     ],
     "original_caption": true,
+    "reply_message_ids": [
+      134
+    ],
     "shortcode": "Dg4gcA7BCkz",
-    "state": "reply_sending",
+    "state": "media_sent",
     "url": "https://www.instagram.com/p/Dg4gcA7BCkz/",
     "username": "lique.id",
     "video_fallback": false
