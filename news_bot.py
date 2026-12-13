@@ -743,6 +743,36 @@ def run(args, config):
     history = json.loads(HISTORY.read_text(encoding="utf-8"))
     maximum = 1 if args.test else min(10, max(1, int(config["max_news_per_run"])))
     with requests.Session() as media_session, requests.Session() as session:
+        if args.test:
+            from types import SimpleNamespace
+            old = max((r for r in history.values() if r.get('state') == 'complete' and r.get('media_message_ids')),
+                      key=lambda r: max(r['media_message_ids']))
+            if old['media_message_ids'] != [149] or old['shortcode'] != 'Dg5Fwg3Ej6x':
+                raise ValueError('Last post changed')
+            cfg = dict(config, instagram_accounts=['https://www.instagram.com/cretivox/'], posts_per_account=2)
+            try:
+                candidates = fetch_posts(media_session, apify, cfg)
+            except ValueError:
+                candidates = []
+            published = next((p.published for p in candidates if p.shortcode == old['shortcode'] and p.published.year > 1), None)
+            approximate = published is None
+            if approximate:
+                published = datetime.fromtimestamp(1797171980, timezone.utc)
+            post = SimpleNamespace(**old, caption=old['caption_original'], published=published)
+            text = news_text(post)
+            if approximate:
+                text = text.replace('🕒 ', '🕒 sekitar ')
+            rec = dict(old, news_text=text, timestamp_estimated=approximate, published_at=published.isoformat(), media_message_ids=[])
+            key = record_key(post) + ':preview:149'
+            if key in history:
+                raise ValueError('Already requested')
+            history[key] = rec
+            data = dict(from_chat_id=target, message_id=149, caption=text, reply_markup=original_button(post))
+            ids = checkpoint_send(history, key, rec, 'media', session, token, target, 'copyMessage', data, None, args.git_history)
+            rec.update(state='complete', media_message_ids=ids)
+            checkpoint(history, args.git_history)
+            LOG.info('Copied 149 to %s %s', ids, text.splitlines()[-1])
+            return
         posts = fetch_posts(media_session, apify, config)
         def prior_for(post):
             return next(((k, r) for k, r in history.items() if same_post(r, post)), None)
