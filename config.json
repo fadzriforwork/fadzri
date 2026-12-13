@@ -1,6 +1,6 @@
 {
-  "max_news_per_run": 5,
-  "posts_per_account": 1,
+  "max_news_per_run": 10,
+  "posts_per_account": 2,
   "apify_max_charge_per_run_usd": 0.02,
   "instagram_accounts": [
     "https://www.instagram.com/btgfeed/",
