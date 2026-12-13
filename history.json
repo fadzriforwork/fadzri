@@ -41,8 +41,11 @@
       119
     ],
     "original_caption": true,
+    "reply_message_ids": [
+      120
+    ],
     "shortcode": "Dg3ehhJkx7D",
-    "state": "reply_sending",
+    "state": "media_sent",
     "url": "https://www.instagram.com/p/Dg3ehhJkx7D/",
     "username": "feelsgood.id_",
     "video_fallback": false
