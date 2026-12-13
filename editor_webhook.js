@@ -44,7 +44,7 @@ export default {
     const render = async (action,data) => {
       await tg("sendChatAction",{action:"upload_photo"})
       const status = await tg("sendMessage",{
-        text:"✦ Memproses gambar & menyusun layout DHM...",
+        text:"⏳ Memproses gambar & menyusun layout DHM...",
         reply_parameters:{message_id:m.message_id,allow_sending_without_reply:true}
       })
       const status_id = status?.message_id
@@ -80,8 +80,8 @@ export default {
     const prev = m.reply_to_message
     if (text && prev?.from?.is_bot && prev.photo?.length &&
         prev.caption?.split("\n")[0] === "Balas foto ini dengan headline baru • DHM "+uid) {
-      if (text.length > 120 || text.split(/\s+/).length < 4)
-        return send("Balas lagi foto revisinya dengan minimal 4 kata, maksimal 120 karakter.")
+      if (text.length > 120 || text.split(/\s+/).length < 3)
+        return send("Balas lagi foto revisinya dengan minimal 3 kata, maksimal 120 karakter.")
       return render("revise",{file_id:prev.photo.at(-1).file_id,
         original_id:prev.message_id,headline:text})
     }
