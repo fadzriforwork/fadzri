@@ -517,13 +517,18 @@
   },
   "beddfd11f1b25aeb142f85d46e9a86a59bf796747773594797a24419bfe295de": {
     "caption_original": "⚠️ Trigger warning: flashing lights\n\nAfrojack tutup hari terakhir DWP 2026 di Garuda Land Stage 🔥 DJ asal Belanda ini main di hari Minggu, 13 Desember, bareng Eli & Fur, Lilly Palmer, dan Ian Asher.\n\nSiapa yang malam tadi masih sanggup rave party menyambut hari Senin? 🥲\n\n\n\n[🎥 via SA]",
+    "followup": "single",
     "headline": "⚠️ Trigger warning: flashing lights",
+    "media_message_ids": [
+      153
+    ],
     "news_text": "⚠️ Trigger warning: flashing lights\n🕒 53 menit yang lalu",
     "published_at": "2026-12-13T19:36:47+00:00",
     "shortcode": "Dg5pMw-SRbo",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg5pMw-SRbo/",
-    "username": "volix.media"
+    "username": "volix.media",
+    "video_fallback": false
   },
   "bfa38e6dc7008ee0188d4e084c2fe134aae5ceedbbb3c695624a4e7346013520": {
     "caption_v2": true,
