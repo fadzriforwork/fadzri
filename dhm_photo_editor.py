@@ -171,7 +171,7 @@ def editorial(source):
     if not re.search(r"komentar|komen\b", shorten(parts[3], 208), re.I):
         parts[3] = shorten(parts[3], 145) + " Tulis pendapat kalian di kolom komentar!"
     caption = "\n\n".join(shorten(" ".join(p.split()), n)
-                          for p, n in zip(parts, (220, 320, 270, 208)))
+                          for p, n in zip(parts, (210, 290, 250, 200)))
     return title, caption
 
 
@@ -208,14 +208,62 @@ def compose(photo, title):
     raise ValueError("Headline too long")
 
 
+def controls(api, event):
+    action = event.get("action", "photo")
+    if action not in ("commands", "start", "edit", "prompt"):
+        return False
+
+    def call(method, **data):
+        response = requests.post(api + method, json=data, timeout=30).json()
+        if not response.get("ok"):
+            raise RuntimeError(method)
+        return response["result"]
+
+    if action == "commands":
+        call("setMyCommands", commands=[
+            {"command": "start", "description": "Buka menu DHM Photo Editor"},
+            {"command": "edit", "description": "Mulai edit foto baru"}])
+        return True
+    chat = event["chat_id"]
+    if action in ("start", "edit"):
+        intro = "Selamat datang di DHM Photo Editor!" if action == "start" else "Siap edit!"
+        call("sendMessage", chat_id=chat,
+             text=intro + "\n\nKirim satu foto beserta caption berita dalam satu pesan. "
+             "Untuk revisi, pilih Edit Teks / Ulangi di bawah DHM.png.",
+             reply_markup={"inline_keyboard": [[
+                 {"text": "Start", "callback_data": "start"},
+                 {"text": "Mulai Edit Foto", "callback_data": "edit"}]]})
+        return True
+
+    # Telegram can omit reply_to_message on callback updates. Recover the
+    # original only inside the same chat, then remove the temporary copy.
+    file_id = event.get("file_id")
+    if not file_id:
+        copy = call("forwardMessage", chat_id=chat, from_chat_id=chat,
+                    message_id=event["original_id"], disable_notification=True)
+        try:
+            file_id = max(copy["photo"], key=lambda p: p["width"]*p["height"])["file_id"]
+        finally:
+            call("deleteMessage", chat_id=chat, message_id=copy["message_id"])
+    prefix = "Balas foto ini dengan headline baru • DHM " + str(event["owner"]) + "\n"
+    call("sendPhoto", chat_id=chat, photo=file_id,
+         caption=prefix + event["caption"],
+         reply_parameters={"message_id": event["message_id"]},
+         reply_markup={"force_reply": True, "input_field_placeholder": "Balas dengan headline baru"})
+    return True
+
+
 def main():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["client_payload"]
     bot = "bot" + os.environ["EDITOR_BOT_TOKEN"]
     api = "https://api.telegram.org/" + bot + "/"
     reply = {"chat_id": event["chat_id"], "reply_parameters": json.dumps({
         "message_id": event["message_id"], "allow_sending_without_reply": True})}
-    stage = "unduh foto"
+    stage = "menu atau revisi"
     try:
+        if controls(api, event):
+            return
+        stage = "unduh foto"
         path = requests.post(api+"getFile", data={"file_id": event["file_id"]},
                              timeout=25).json()["result"]["file_path"]
         r = requests.get("https://api.telegram.org/file/"+bot+"/"+path, timeout=45)
@@ -224,9 +272,19 @@ def main():
         stage = "olah foto"
         base = prepare(photo)
         stage = "headline dan template"
-        title, caption = editorial(event["caption"])
+        if event.get("action") == "revise":
+            title = " ".join(event["headline"].upper().split())
+            caption = event["caption"]
+        else:
+            title, caption = editorial(event["caption"])
         png = encode(compose(base, title))
         stage = "kirim PNG"
+        if "owner" in event:
+            owner = event["owner"]
+            original = event.get("original_id", event["message_id"])
+            reply["reply_markup"] = json.dumps({"inline_keyboard": [[{
+                "text": "Edit Teks / Ulangi", "callback_data": f"redo:{owner}:{original}"
+            }]]})
         result = requests.post(api+"sendDocument", data={**reply, "caption": caption},
             files={"document": ("DHM.png", png, "image/png")}, timeout=90)
         if not result.json()["ok"]:
