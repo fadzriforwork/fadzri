@@ -433,11 +433,16 @@
     "video_fallback": false
   },
   "ef80490cb5199b3b8bd9068b13dc9373582178f5a6bb5b942ece4f681b73b8fb": {
+    "followup": "single",
+    "media_message_ids": [
+      131
+    ],
     "original_caption": true,
     "shortcode": "Dg35eXmGDDr",
-    "state": "media_sending",
+    "state": "media_sent",
     "url": "https://www.instagram.com/p/Dg35eXmGDDr/",
-    "username": "ussfeeds"
+    "username": "ussfeeds",
+    "video_fallback": false
   },
   "ff21de1e0822a50f56e3b557d366c722228a094a6cda326d357cc398770a3c9f": {
     "shortcode": "Dg1PCBmEv6L",
