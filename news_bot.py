@@ -526,7 +526,11 @@ def original_button(post):
     return json.dumps({"inline_keyboard": [[{"text": LINK_BUTTON, "url": post.url}]]}, ensure_ascii=False)
 
 
-def telegram(session, token, target, method, data, files=None):
+def telegram(session, token, target, method, data, files=None, retries=2):
+    # Pace every send, including album follow-ups and fallback uploads.
+    if getattr(session, 'dhm_sent_request', False):
+        time.sleep(2)
+    session.dhm_sent_request = True
     try:
         with ExitStack() as stack:
             multipart_files = {
@@ -551,6 +555,15 @@ def telegram(session, token, target, method, data, files=None):
             return [item["message_id"] for item in result]
     if isinstance(payload, dict) and payload.get("ok") is False:
         code = payload.get("error_code")
+        if code == 429 and retries:
+            params = payload.get('parameters')
+            wait = params.get('retry_after') if isinstance(params, dict) else None
+            if type(wait) is not int or wait < 1:
+                wait = 5
+            if wait <= 90:
+                LOG.warning('Telegram 429: menunggu %d detik sebelum mencoba lagi', wait)
+                time.sleep(wait)
+                return telegram(session, token, target, method, data, files, retries - 1)
         if isinstance(code, int) and 400 <= code < 500:
             raise TelegramRejected(code, str(payload.get("description") or "permintaan ditolak"))
     raise TelegramUncertain("Status pengiriman Telegram tidak dapat dipastikan")
@@ -718,12 +731,13 @@ def run(args, config):
     gemini_token = os.getenv("GEMINI_API_KEY", "").strip()
     ocr_executable = shutil.which("tesseract")
     history = json.loads(HISTORY.read_text(encoding="utf-8"))
-    maximum = 1 if args.test else min(5, max(1, int(config["max_news_per_run"])))
+    maximum = 1 if args.test else min(10, max(1, int(config["max_news_per_run"])))
     with requests.Session() as media_session, requests.Session() as session:
         posts = fetch_posts(media_session, apify, config)
         posts.sort(key=lambda p: priority(p, config), reverse=True)
         LOG.info('Mode normal: %d kandidat, %d prioritas', len(posts),
                  sum(priority(p, config) > 0 for p in posts))
+        LOG.info('Batas putaran: %d berita, jeda Telegram: 2 detik', maximum)
         touched = 0
         for post in posts:
             if touched >= maximum:
@@ -750,14 +764,21 @@ def run(args, config):
                         LOG.warning("Visual belum bisa diperiksa; postingan ditunda: @%s %s",
                                     post.username, post.shortcode)
                         continue
-                touched += 1
                 if args.preview:
+                    touched += 1
                     LOG.info("Pratinjau: %s (%s media, %s karakter caption)", post.url, len(post.media),
                              units(post.caption))
                     continue
                 key, record = prior or (record_key(post), {"shortcode": post.shortcode, "url": post.url,
                                                             "username": post.username, "state": "new"})
-                forward(post, key, record, history, media_session, session, token, target, args.git_history)
+                try:
+                    forward(post, key, record, history, media_session, session, token, target, args.git_history)
+                finally:
+                    # Count delivered media even if a later caption reply fails.
+                    if not prior and record.get('media_message_ids'):
+                        touched += 1
+                    elif record.get('state') == 'media_sending':
+                        touched += 1  # Unknown delivery, reserve a slot to avoid oversending.
             except TelegramRejected as error:
                 if error.code in {401, 403}:
                     raise
