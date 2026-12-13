@@ -124,11 +124,16 @@
     "video_fallback": false
   },
   "44eedee86325c5cf9abec3616d2df01e56f8011af66e6d3a4381d0088dd786a3": {
+    "followup": "single",
+    "media_message_ids": [
+      146
+    ],
     "original_caption": true,
     "shortcode": "Dg45TtvPwbS",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg45TtvPwbS/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "52e997965a860f934c9c0c81e3d669be66d916e7af0d94a5febcbd0ee6f819e2": {
     "caption_v2": true,
