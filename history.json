@@ -724,13 +724,18 @@
   },
   "d751f0e1bba5d2f3fdd1158d11a99fe458fb51db664fec11594fd28ec0fc3719": {
     "caption_original": "Melalui unggahan akun Instagram @aksikamisan_tokyo, terlihat sejumlah peserta berkumpul di ruang terbuka dengan mengenakan pakaian serba hitam. Sebuah payung bertuliskan Kamisan Tokyo turut dibentangkan di tengah kegiatan tersebut.\n\nDalam keterangannya, penyelenggara menyebut aksi ini menjadi pengingat bahwa berbagai kasus pelanggaran HAM dari masa lalu hingga saat ini masih menggantung tanpa penyelesaian hukum yang tuntas.\n\nMereka juga menegaskan bahwa jarak geografis dari tanah air tidak menghapus tanggung jawab moral untuk terus merawat ingatan, menolak lupa, dan melawan impunitas.\n\nSelama hak-hak warga negara masih terampas dan suara korban belum mendapatkan keadilan, ruang-ruang solidaritas seperti Aksi Kamisan disebut akan terus hidup di mana pun masyarakat berpijak.\n\nVia @aksikamisan_tokyo",
+    "followup": "single",
     "headline": "Melalui unggahan akun Instagram terlihat sejumlah peserta berkumpul di…",
+    "media_message_ids": [
+      166
+    ],
     "news_text": "Melalui unggahan akun Instagram terlihat sejumlah peserta berkumpul di…\n🕒 1 jam yang lalu",
     "published_at": "2026-12-14T08:25:26+00:00",
     "shortcode": "Dg7BQELkvid",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg7BQELkvid/",
-    "username": "btgfeed"
+    "username": "btgfeed",
+    "video_fallback": false
   },
   "d9f341c1fadfe29a9dad86a3818431faf61bccdc2b09a06791c8ad7bab449be2": {
     "caption_original": "Ekspektasi vs realita belanja online 😭\n\nIbu ini minta refund setelah merasa dress yang datang nggak sesuai dengan foto produk.\n\nNetizen malah ikut bingung...",
