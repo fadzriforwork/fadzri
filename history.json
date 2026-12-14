@@ -173,6 +173,11 @@
     "username": "volix.media",
     "video_fallback": false
   },
+  "60b2a170f9ac59aa1553bf495449a466e416cabafb123f2121ebfbfbe47b0042": {
+    "shortcode": "Dg64FrvG-sD",
+    "state": "skipped_ad",
+    "url": "https://www.instagram.com/p/Dg64FrvG-sD/"
+  },
   "64f6d4c6ab872a9a62aa0bb4c33549d5be22d588f456c6fdaa6c6c5d38807a1d": {
     "followup": "single",
     "media_message_ids": [
