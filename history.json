@@ -57,13 +57,18 @@
   },
   "1f848683286e890db75ad7effd2d49f202d906cb364c3298f7d8ea97eb05bd6a": {
     "caption_original": "Arc’teryx sekarang muncul di supermarket Costco... dan harganya malah lebih murah 👀\n\nBeberapa lokasi Costco di AS dan Kanada diketahui menjual Arc’teryx Practitioner AR Hoody dengan harga sekitar US$249,99 atau sekitar Rp4,6 jutaan.\n\nSebagai perbandingan, Practitioner AR Hoody Women’s tercantum di website resmi Arc’teryx seharga US$360 atau sekitar Rp6,6 jutaan.\n\nArtinya ada selisih sekitar US$110 atau Rp2 jutaan... kurang lebih 30% lebih murah dibanding harga resminya.\n\nLumayan bikin kaget juga sih... brand outdoor premium kayak Arc’teryx sekarang bisa ditemukan di supermarket dengan harga yang justru lebih rendah dari retail resminya 😭",
+    "followup": "single",
     "headline": "Arc’teryx sekarang muncul di supermarket Costco...",
+    "media_message_ids": [
+      168
+    ],
     "news_text": "Arc’teryx sekarang muncul di supermarket Costco...\n🕒 2 jam yang lalu",
     "published_at": "2026-12-14T07:30:03+00:00",
     "shortcode": "Dg66-DgmqIJ",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg66-DgmqIJ/",
-    "username": "lique.id"
+    "username": "lique.id",
+    "video_fallback": false
   },
   "24a37f4070def08e18126130b23fe93c929a3bd04149d5deec32c024b5771582": {
     "followup": "single",
