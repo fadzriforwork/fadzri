@@ -653,13 +653,18 @@
   },
   "def06c6f059a8ac3e561ecc65cbb3a6b7c98bc5b84965453cfd6a58d710ef589": {
     "caption_original": "sumpah ini dzolim banget 😭\n\n[📸: tifanitiraa]",
+    "followup": "single",
     "headline": "sumpah ini dzolim banget 😭",
+    "media_message_ids": [
+      155
+    ],
     "news_text": "sumpah ini dzolim banget 😭\n🕒 1 jam yang lalu",
     "published_at": "2026-12-14T01:53:33+00:00",
     "shortcode": "Dg6UZzsmkJd",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg6UZzsmkJd/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "e68c752c5a82bdf7041c5fa3198530dacd53838a5d864667b4246baf490651e3": {
     "followup": "single",
