@@ -152,13 +152,18 @@
   },
   "4e2c08f9fff190a385dca23f9e8cbad1fb104e430a12312b36f4d5ce27b89474": {
     "caption_original": "Semua monyet dirayakan yha 🥰\n\nFollow @cretivox",
+    "followup": "single",
     "headline": "Semua monyet dirayakan yha 🥰",
+    "media_message_ids": [
+      169
+    ],
     "news_text": "Semua monyet dirayakan yha 🥰\n🕒 1 menit yang lalu",
     "published_at": "2026-12-14T13:07:53+00:00",
     "shortcode": "Dg7hkw0kkJY",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg7hkw0kkJY/",
-    "username": "cretivox"
+    "username": "cretivox",
+    "video_fallback": false
   },
   "52e997965a860f934c9c0c81e3d669be66d916e7af0d94a5febcbd0ee6f819e2": {
     "caption_v2": true,
