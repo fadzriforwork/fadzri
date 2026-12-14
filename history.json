@@ -1015,13 +1015,18 @@
   },
   "e97aee49c905c93c39464e9e4a02abf10177fc2fb4456ecab49ffb01797fe676": {
     "caption_original": "Vokalis Avenged Sevenfold, Matt Shadows, menduga Kerry King jadi alasan bandnya nggak masuk ke playlist radio metal \"The Chamber\" di GTA 6. Gimana menurut lo?",
+    "followup": "single",
     "headline": "Vokalis Avenged Sevenfold, Matt Shadows, menduga Kerry King jadi alasan…",
+    "media_message_ids": [
+      180
+    ],
     "news_text": "Vokalis Avenged Sevenfold, Matt Shadows, menduga Kerry King jadi alasan…\n🕒 4 jam yang lalu",
     "published_at": "2026-12-14T10:45:26+00:00",
     "shortcode": "Dg7RGy-SWC2",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg7RGy-SWC2/",
-    "username": "hai_online"
+    "username": "hai_online",
+    "video_fallback": false
   },
   "ed04313b3faa43d37cac1331e785f6c9882afc9ce4b89ffcbe3461242b4bb2e9": {
     "shortcode": "Dg7UvNqs_hN",
