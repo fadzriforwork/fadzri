@@ -181,9 +181,16 @@ def log_apify_row_error(row, accounts, token):
                 " | ".join(details) or "baris error tidak menyertakan detail")
 
 
+def is_hai(handle):
+    return bool(re.fullmatch(r'hai(?:[._]*(?:online|id|magazine|mag|indonesia|grid|co|com))*', handle))
+
+
 def fetch_posts(session, token, config):
-    accounts = config["instagram_accounts"]
-    handles = dict.fromkeys(profile_handle(account) for account in accounts)
+    handles = dict.fromkeys(profile_handle(value) for value in config["instagram_accounts"])
+    accounts = [name for name in handles if name and not is_hai(name)]
+    if not accounts:
+        return []
+    LOG.info("Target Apify: %s", ", ".join(accounts))
     limit = min(2, max(1, int(config["posts_per_account"])))
     try:
         response = session.post(
@@ -205,7 +212,7 @@ def fetch_posts(session, token, config):
         raise ValueError("Respons dataset Apify bukan JSON") from None
     if not isinstance(rows, list):
         raise ValueError("Apify tidak mengembalikan daftar postingan")
-    groups = {handle: {} for handle in handles if handle}
+    groups = {handle: {} for handle in accounts}
     for row in rows:
         if not isinstance(row, dict):
             LOG.warning("Baris Apify tidak valid (tipe: %s)", type(row).__name__)
@@ -216,7 +223,7 @@ def fetch_posts(session, token, config):
         try:
             owner = profile_handle(row.get("ownerUsername"))
             feed = profile_handle(row.get("inputUrl")) or owner
-            if feed not in groups:
+            if feed not in groups or is_hai(owner):
                 continue
             match = instagram_match(row.get("url"), POST_PATH)
             shortcode = row.get("shortCode")
@@ -238,6 +245,8 @@ def fetch_posts(session, token, config):
             LOG.warning('Baris Apify dilewati: %s', type(exc).__name__)
     if rows and all(isinstance(row, dict) and row.get("error") for row in rows):
         LOG.warning("Semua akun dilewati karena error per profil")
+    for name, items in groups.items():
+        LOG.info("Apify @%s: %d postingan valid", name, len(items))
     latest = (post for group in groups.values()
               for post in sorted(group.values(), key=lambda post: post.published, reverse=True)[:limit])
     unique = {}
