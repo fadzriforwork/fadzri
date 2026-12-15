@@ -624,13 +624,18 @@
   },
   "8c6a4cd2ad0dd64d1b5bb7ce31163f2f4f35d31255929f2cb67ab966308cabbf": {
     "caption_original": "Yura Yunita baru saja berbagi pengalaman yang sangat mengharukan. Dia menerima surat dari seorang penumpang pesawat yang disampaikan oleh pramugari. Surat itu berisi cerita tentang seorang perempuan yang bekerja sebagai pramugari selama 14 tahun, tapi harus berhenti karena didiagnosis menderita kanker serviks.\n\nLagu \"Tutur Batin\" milik Yura menjadi salah satu sumber kekuatan bagi perempuan itu untuk menerima keadaan dan berdamai dengan diri sendiri di tengah perjuangannya melawan penyakit. Setelah melewati masa sulit dan operasi, perempuan itu kini memiliki kabar bahagia - dia sedang mengandung.\n\nKisah ini sangat menyentuh hati Yura dan membuatnya mendoakan pengirim surat. \"Betapa indahnya cara Tuhan menitipkan harapan di tengah ketidakpastian. Sehat selalu yaaa, kamu, keluargamu & kehidupan kecil yang sedang tumbuh di rahimmu. Kupeluk erat, perempuan hebat. Semoga semua hidup berbahagia 🤍,\" tulis Yura.",
+    "followup": "single",
     "headline": "Yura Yunita baru saja berbagi pengalaman yang sangat mengharukan.",
+    "media_message_ids": [
+      213
+    ],
     "news_text": "Yura Yunita baru saja berbagi pengalaman yang sangat mengharukan.\n🕒 2 jam yang lalu",
     "published_at": "2026-12-15T09:59:53+00:00",
     "shortcode": "Dg9w2vaEhXf",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg9w2vaEhXf/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "917f4e29133eac3ef29b6758d8f0b94b629fb28425a17fa51dcef6ce9547726a": {
     "shortcode": "Dg43aTjSepn",
