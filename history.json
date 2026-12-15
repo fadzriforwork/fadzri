@@ -300,13 +300,18 @@
   },
   "57fbb901bb09cee0b7b0cd6e03df575678811e92889407373c107192ebb0f5cd": {
     "caption_original": "Berawal dari unggahan di Threads yang mengajak pengguna beradu foto bersama artis, warga Threads ramai-ramai memamerkan momen kebersamaan dengan tokoh-tokoh terkenal dari berbagai era. Tak hanya bersama artis Indonesia, foto-foto yang dibagikan juga memperlihatkan momen ketika bertemu musisi internasional hingga tokoh legendaris, mulai dari Muhammad Ali, Michael Jackson, Taylor Swift, hingga Cristiano Ronaldo.\n\nKalian juga punya foto bareng artis atau tokoh terkenal?🙋🏻‍♂️\n\nVia: Threads/molcimol",
+    "followup": "single",
     "headline": "Berawal dari unggahan di Threads yang mengajak pengguna beradu foto…",
+    "media_message_ids": [
+      190
+    ],
     "news_text": "Berawal dari unggahan di Threads yang mengajak pengguna beradu foto…\n🕒 15 jam yang lalu",
     "published_at": "2026-12-14T12:06:20+00:00",
     "shortcode": "Dg7aiDCkkdv",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg7aiDCkkdv/",
-    "username": "kulturdomestik"
+    "username": "kulturdomestik",
+    "video_fallback": false
   },
   "60b2a170f9ac59aa1553bf495449a466e416cabafb123f2121ebfbfbe47b0042": {
     "shortcode": "Dg64FrvG-sD",
