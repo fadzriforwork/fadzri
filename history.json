@@ -298,13 +298,18 @@
   },
   "40ac170cb4cc80f8617fb58dbd729bfab1438da6e28be69bda9f2a2e34689630": {
     "caption_original": "Scene streetwear Makassar ga mau kalah!\n\nFenomena war dan antrean panjang untuk brand lokal ga hanya terjadi di Jawa aja. Coba deh lihat Makassar. Ada @hrvd.syndicate dan @nevermind.ltd yang kalau lagi drop sendiri-sendiri aja udah serame itu. Dan sekarang, dua brand ini resmi collab!\n\nWarga Makassar, udah siap war nih? 👀",
+    "followup": "single",
     "headline": "Scene streetwear Makassar ga mau kalah!",
+    "media_message_ids": [
+      217
+    ],
     "news_text": "Scene streetwear Makassar ga mau kalah!\n🕒 4 jam yang lalu",
     "published_at": "2026-12-15T10:47:42+00:00",
     "shortcode": "Dg92MSsMOgo",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg92MSsMOgo/",
-    "username": "lique.id"
+    "username": "lique.id",
+    "video_fallback": false
   },
   "41ee8ef45444cc8ccb921bf8776e75ae002ab43fa4faa451bd1c26a808a63a35": {
     "followup": "single",
