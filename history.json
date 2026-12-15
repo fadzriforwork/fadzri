@@ -879,13 +879,18 @@
   },
   "c40c390db9e4bc10847a6b16a48a2caa01e7e42e419f0ca4afb733f1c3b275da": {
     "caption_original": "Ibrahim Al Abrar (@ibracoding), Siswa SDN 3 Genengsari, Kecamatan Kemusu, Boyolali ini sudah membangun portofolio cyber security melalui unggahan video yang dia bagikan. \n\nIbra menunjukkan proses pembuatan portofolio mulai dari proses penulisan kode dengan HTML, CSS, dan JavaScript hingga proses deploy ke Vercel. Pada halaman Hall of Fame juga terpajang logo NASA, Drexel University, dan Kabupaten Sumedang. \n\nNASA pernah memberi apresiasi dengan memberikan Letter Of Recognition (LOR) pada 9 Juli 2026, Setelah Ibra berhasil menemukan celah keamanan pada suatu sistem publik milik lembaga Amerika Serikat melalui program Vulnerability Disclosure Policy (VDP). \n\nVia: @ibracoding",
+    "followup": "single",
     "headline": "Ibrahim Al Abrar ( Siswa SDN 3 Genengsari, Kecamatan Kemusu, Boyolali ini…",
+    "media_message_ids": [
+      188
+    ],
     "news_text": "Ibrahim Al Abrar ( Siswa SDN 3 Genengsari, Kecamatan Kemusu, Boyolali ini…\n🕒 14 jam yang lalu",
     "published_at": "2026-12-14T13:40:07+00:00",
     "shortcode": "Dg7lQ6rErjS",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg7lQ6rErjS/",
-    "username": "kulturdomestik"
+    "username": "kulturdomestik",
+    "video_fallback": false
   },
   "c40f8b71ae8658292478019a3249bf430d968fd33378642fa2a27ac9e7bd36a2": {
     "followup": "single",
