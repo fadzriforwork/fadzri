@@ -146,13 +146,18 @@
   },
   "3000fa0618bd8d5d8489a99936f5ae6de6a59574236cdd114ad2000f84bec505": {
     "caption_original": "Amid the “Stop the Wedding” trend, a heartwarming sight of an elderly couple at a KRL station offers a beautiful reminder that true love still exists. In the middle of their daily routines, the couple shows that love is not just about finding someone, but about staying together, growing old side by side, and continuing to be there for each other through every stage of life. Because genuine love doesn't fade with age. 🤍🤍🤍🤍🤍🤍\n[Source: @hdr.streetside]",
+    "followup": "single",
     "headline": "Amid the “Stop the Wedding” trend, a heartwarming sight of an elderly…",
+    "media_message_ids": [
+      189
+    ],
     "news_text": "Amid the “Stop the Wedding” trend, a heartwarming sight of an elderly…\n🕒 15 jam yang lalu",
     "published_at": "2026-12-14T12:42:27+00:00",
     "shortcode": "Dg7eqirk7Un",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg7eqirk7Un/",
-    "username": "folkative"
+    "username": "folkative",
+    "video_fallback": false
   },
   "302f39744c08e91e7aa42c343746462766acff5d0216da929d7540d41465b2cb": {
     "shortcode": "Dg7P4WVkv7I",
