@@ -1517,13 +1517,18 @@
   },
   "c2846ed161e3f9c0346e48c40c6ac404030083770a9967eb061a22b855c7fbc2": {
     "caption_original": "spill bahasa tongkrongan elu di kolom komen",
+    "followup": "single",
     "headline": "spill bahasa tongkrongan elu di kolom komen",
+    "media_message_ids": [
+      256
+    ],
     "news_text": "spill bahasa tongkrongan elu di kolom komen\n🕒 1 jam yang lalu",
     "published_at": "2026-12-16T10:18:25+00:00",
     "shortcode": "DhAXxaSE0SF",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhAXxaSE0SF/",
-    "username": "halucymedia"
+    "username": "halucymedia",
+    "video_fallback": false
   },
   "c3dcf5ad96276540db668f5a63f381514da86e94323a6ea373f7ed22fb7cdac7": {
     "followup": "single",
