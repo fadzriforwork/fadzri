@@ -567,13 +567,18 @@
   },
   "70a70626fce04de43be27cf43cbcb329745a2a2fe6914a77185fc5640ad8cdeb": {
     "caption_original": "It’s Dunesday! Dua film box office, Dune: Part Three dan Avengers: Doomsday, resmi tayang di bioskop Indonesia hari ini, Rabu (16/12). Menariknya, kedua film ini sama-sama dibintangi oleh Florence Pugh.\n\nDi Dune: Part Three, Pugh kembali memerankan Princess Irulan, putri Kaisar Shaddam IV yang terlibat dalam dinamika politik Imperium. Sementara di Avengers: Doomsday, ia kembali sebagai Yelena Belova, mantan agen Red Room yang dilatih sebagai Black Widow dan kini menjadi bagian dari New Avengers.\n\nFenomena dua film besar yang hadir pada tanggal rilis berdekatan ini dijuluki para fans sebagai Dunesday, gabungan permainan kata dari Dune dan Doomsday. Istilah ini juga mengingatkan pada fenomena Barbenheimer saat Barbie dan Oppenheimer tayang bersamaan pada 2023.\n\nJadi kalian sudah memilih mau masuk ke Arrakis atau menghadapi Doctor Doom lebih dulu nih?\n\n[📸 Marvel Studios, Warner Bros.]\n-",
+    "followup": "single",
     "headline": "It’s Dunesday!",
+    "media_message_ids": [
+      227
+    ],
     "news_text": "It’s Dunesday!\n🕒 7 menit yang lalu",
     "published_at": "2026-12-16T02:08:19+00:00",
     "shortcode": "Dg_frxEASLS",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg_frxEASLS/",
-    "username": "ussfeeds"
+    "username": "ussfeeds",
+    "video_fallback": false
   },
   "7526b79dc7cb15672be8ba03777e86c673934ad0280088b51c7f15fc6468ea6b": {
     "shortcode": "Dg-Dc6kkqZV",
