@@ -1533,13 +1533,18 @@
   },
   "e6381a5d399d4915f33c5a4fcd674ae277f50da697889e0359ea58985ba911f5": {
     "caption_original": "Setelah viral sepanjang 2026, @adidas kembali bawa Tang Jacket ke 2027 dengan lebih banyak warna dan model 👀\n\nUntuk koleksi Chinese New Year 2027, China Track Top 5.0 hadir dalam 7 pilihan warna, sementara adidas juga menyiapkan beberapa versi lain dengan material dan siluet berbeda.\n\nDetail khas Tiongkok seperti frog button tetap dipertahankan, lalu dipadukan dengan Three Stripes dan berbagai pilihan warna baru.\n\nKayaknya tren Tang Jacket belum selesai ya... warna mana yang paling kalian pilih? 👀",
+    "followup": "single",
     "headline": "Setelah viral sepanjang 2026, kembali bawa Tang Jacket ke 2027 dengan…",
+    "media_message_ids": [
+      229
+    ],
     "news_text": "Setelah viral sepanjang 2026, kembali bawa Tang Jacket ke 2027 dengan…\n🕒 1 jam yang lalu",
     "published_at": "2026-12-16T03:00:03+00:00",
     "shortcode": "Dg_ltHKCcPQ",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg_ltHKCcPQ/",
-    "username": "lique.id"
+    "username": "lique.id",
+    "video_fallback": false
   },
   "e68c752c5a82bdf7041c5fa3198530dacd53838a5d864667b4246baf490651e3": {
     "followup": "single",
