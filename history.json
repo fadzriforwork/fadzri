@@ -2077,13 +2077,18 @@
   },
   "f51a191df890a12bc441b920f87f6fd6d7eb663570aecd9844d62ddcc5cb2521": {
     "caption_original": "Pasangan dokter di Iran ini punya kesepakatan yang beda dari biasanya. Sang istri meminta 313 operasi gratis untuk pasien yang membutuhkan sebagai Haq Mehr atau mahar pernikahan mereka. Permintaan tersebut disanggupi oleh sang suami. Alih-alih menjadikan mahar sebagai sesuatu untuk kepentingan pribadi, keduanya memilih menjadikannya kesempatan untuk membantu orang lain.\n\nsc: propakistani.pk",
+    "followup": "single",
     "headline": "Pasangan dokter di Iran ini punya kesepakatan yang beda dari biasanya.",
+    "media_message_ids": [
+      255
+    ],
     "news_text": "Pasangan dokter di Iran ini punya kesepakatan yang beda dari biasanya.\n🕒 1 jam yang lalu",
     "published_at": "2026-12-16T10:49:01+00:00",
     "shortcode": "DhAbQZtTJf_",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhAbQZtTJf_/",
-    "username": "halucymedia"
+    "username": "halucymedia",
+    "video_fallback": false
   },
   "f92947e4db3d7465fc33857fdb11cf1dc030383016547e25d045b635b2d41567": {
     "caption_original": "Jakarta Governor Pramono Anung has been dubbed the “backbone of good news for Indonesians” by social media users, following a series of positive policies and initiatives introduced across the capital. These include free public transportation for disability companions, plans to provide free education at 20 private special-needs schools, and the expansion of Senior Citizen Schools across all 267 urban villages in Jakarta. The Jakarta administration has also introduced eight free water stations, Rp1 public transportation fares during the Christmas and New Year holidays, and free admission to several tourist attractions across the city. The initiatives have sparked conversations and gained public attention across social media. 🔥🔥🔥🔥",
