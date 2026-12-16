@@ -767,13 +767,18 @@
   },
   "7873d59ddcae877e53535f9a87d68107560e979c62c5c98a324ea4d51f63ddf3": {
     "caption_original": "Baru saja ada seseorang di Threads yang menemukan bungkusan uang Rp50 ribu di jalan dan ingin mengembalikannya kepada pemiliknya, tapi dengan catatan unik: \"tolong beritahu makam terdekat\". Kolom komentar langsung ramai dengan diskusi tentang \"uang tumbal\", sebuah kepercayaan bahwa uang yang ditemukan di jalan sengaja ditaruh untuk tujuan tertentu, meskipun belum terbukti. \n\nBeberapa orang bercanda dengan menyarankan untuk menyetor uang tersebut ke ATM agar \"bebas tumbal\", sementara yang lain berbagi pengalaman serupa. Bagaimana menurutmu, sebaiknya uang yang ditemukan dikembalikan atau dibiarkan saja? Berbagi pendapatmu di kolom komentar.\n\n[📸: am.ran4748]",
+    "followup": "single",
     "headline": "Baru saja ada seseorang di Threads yang menemukan bungkusan uang Rp50 ribu…",
+    "media_message_ids": [
+      258
+    ],
     "news_text": "Baru saja ada seseorang di Threads yang menemukan bungkusan uang Rp50 ribu…\n🕒 1 jam yang lalu",
     "published_at": "2026-12-16T12:56:37+00:00",
     "shortcode": "DhAp4E0mmWJ",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhAp4E0mmWJ/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "7ddfa6ad1c93365520c2a6147c589de865cb0078c65e651a3867260173d40598": {
     "followup": "single",
