@@ -627,13 +627,18 @@
   },
   "6fa6c1cb241553ac097e786dd79a64927a007ada0ee8a9296b2ed55adfb64862": {
     "caption_original": "Como 1907 meraih Golden Growth Award 2026 dalam ajang European Golden Boy Awards di Turin, Italia, pada 14 Desember 2026. Penghargaan ini diberikan atas perkembangan klub yang dinilai menonjol, termasuk upaya dalam mengidentifikasi, merekrut, dan mengembangkan talenta muda. Presiden Como 1907, Mirwan Suwarso, hadir langsung untuk menerima penghargaan tersebut.\n\nPencapaian ini menjadi catatan tersendiri bagi Como karena mereka merupakan klub pertama yang menerima Golden Growth Award sejak European Golden Boy Awards diperkenalkan pada 2003. Dalam beberapa tahun terakhir, Como memang menunjukkan perkembangan signifikan. Setelah memulai kembali perjalanan dari Serie D pada 2017, klub asal Italia tersebut berhasil menapaki setiap divisi hingga kembali ke Serie A pada musim 2024/2025.\n\nVia: @comofootball",
+    "followup": "single",
     "headline": "Como 1907 meraih Golden Growth Award 2026 dalam ajang European Golden Boy…",
+    "media_message_ids": [
+      241
+    ],
     "news_text": "Como 1907 meraih Golden Growth Award 2026 dalam ajang European Golden Boy…\n🕒 1 jam yang lalu",
     "published_at": "2026-12-16T07:12:57+00:00",
     "shortcode": "DhACjAWEYGa",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhACjAWEYGa/",
-    "username": "kulturdomestik"
+    "username": "kulturdomestik",
+    "video_fallback": false
   },
   "7000ac65f7cf6aaee594b4a490c565f3e04e69bdaceb872d4bb049f2e8ead241": {
     "caption_original": "Se-nyaman itu kah?",
