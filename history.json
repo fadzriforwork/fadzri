@@ -407,13 +407,18 @@
   },
   "48fc56b0fa461f7b6cd76b6c118575641e7ca3064ac74c99b18f8064ee76893c": {
     "caption_original": "Bukan cuma jago di lapangan... style mereka juga ikut jadi sorotan sepanjang 2026 👀\n\nDari football, basketball, tennis, sampai motorsport, makin banyak atlet yang sekarang punya pengaruh besar di dunia fashion juga.\n\nAda yang dikenal lewat tailoring, streetwear, sampai tunnel fit yang hampir selalu ditunggu.\n\nKalau menurut kalian, siapa atlet paling stylish di 2026? 👀",
+    "followup": "single",
     "headline": "Bukan cuma jago di lapangan...",
+    "media_message_ids": [
+      235
+    ],
     "news_text": "Bukan cuma jago di lapangan...\n🕒 1 jam yang lalu",
     "published_at": "2026-12-16T05:00:02+00:00",
     "shortcode": "Dg_zZ8kiY2Y",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dg_zZ8kiY2Y/",
-    "username": "lique.id"
+    "username": "lique.id",
+    "video_fallback": false
   },
   "4e2c08f9fff190a385dca23f9e8cbad1fb104e430a12312b36f4d5ce27b89474": {
     "caption_original": "Semua monyet dirayakan yha 🥰\n\nFollow @cretivox",
