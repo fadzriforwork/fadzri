@@ -172,13 +172,18 @@
   },
   "1f898967a4995c600d34238e5871bef7fdafa307911fe79b6cddaf6e5b07f3e2": {
     "caption_original": "Sehat-sehat selalu buat para manager dan HR yang nggak banyak tanya kalau soal cuti. 😇🙏\n\nNgomong-ngomong, siapa yang hari ini juga rela ambil cuti demi nonton Avengers: Doomsday? Spill alasan cuti lo di kolom komentar! 👀",
+    "followup": "single",
     "headline": "Sehat-sehat selalu buat para manager dan HR yang nggak banyak tanya kalau…",
+    "media_message_ids": [
+      259
+    ],
     "news_text": "Sehat-sehat selalu buat para manager dan HR yang nggak banyak tanya kalau…\n🕒 22 menit yang lalu",
     "published_at": "2026-12-16T13:55:09+00:00",
     "shortcode": "DhAwgm3zINI",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhAwgm3zINI/",
-    "username": "volix.media"
+    "username": "volix.media",
+    "video_fallback": false
   },
   "24a37f4070def08e18126130b23fe93c929a3bd04149d5deec32c024b5771582": {
     "followup": "single",
