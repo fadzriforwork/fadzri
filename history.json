@@ -1570,13 +1570,18 @@
   },
   "a1a3a8eb5e910f4d8bd9709aaa7ef1395d89613918ad98ce3b9503bf23b44b54": {
     "caption_original": "Jayjax dan Aloy mencuri perhatian lewat aksi unik saat tampil di Lil Tiger Plus, PIK (@lil_tigerclub).\n\nDalam penampilannya, keduanya terlihat bergaya seperti bayi yang sedang mengempeng, tetapi bukan susu yang mereka nikmati, melainkan cocktail.\n\nAksi tak biasa tersebut menjadi salah satu momen menarik dari penampilan mereka di hadapan pengunjung Lil Tiger Plus. \n\nKonsepnya yang nyeleneh sukses menghadirkan hiburan tersendiri di tengah suasana venue.",
+    "followup": "single",
     "headline": "Jayjax dan Aloy mencuri perhatian lewat aksi unik saat tampil di Lil Tiger…",
+    "media_message_ids": [
+      290
+    ],
     "news_text": "Jayjax dan Aloy mencuri perhatian lewat aksi unik saat tampil di Lil Tiger…\n🕒 1 jam yang lalu",
     "published_at": "2026-12-17T13:02:16+00:00",
     "shortcode": "DhDPPfjyqJe",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhDPPfjyqJe/",
-    "username": "btgfeed"
+    "username": "btgfeed",
+    "video_fallback": false
   },
   "a1fa634067d5769d3972e41c83ebb80a36cd583a25f95ce1937ea989d63c1383": {
     "followup": "single",
