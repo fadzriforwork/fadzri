@@ -1112,13 +1112,18 @@
   },
   "7d2391cff153f716f75a22dbfe3176e6c303babdd46bea3d042be75ab7aff3a3": {
     "caption_original": "Bandung menjadi kota yang paling banyak dipilih untuk menjalani masa pensiun berdasarkan survey GoodStats 2026 bersama PT TASPEN. Hasil dari pertimbangan masyarakat Indonesia mulai dari biaya hidup, akses kesehatan, hingga kualitas lingkungan dalam memilih tempat untuk menjalani masa pensiun. \n\nDari 500 responden, Bandung menempati posisi pertama dengan jumlah 15.6%, dan disusul oleh Yogyakarta di angka 10.8%, justru yang menarik adalah Bali yang kerap kali dikenal sebagai daerah dengan destinasi terbaik justru berada di posisi kesepuluh dengan angka 2%. Selain itu kota lain seperti, Jakarta, Bogor, Surabaya, Medan, Malang, Bekasi, dan Garut juga masuk dalam 10 daftar itu. \n\nVia: @goodstats.id",
+    "followup": "single",
     "headline": "Bandung menjadi kota yang paling banyak dipilih untuk menjalani masa…",
+    "media_message_ids": [
+      295
+    ],
     "news_text": "Bandung menjadi kota yang paling banyak dipilih untuk menjalani masa…\n🕒 2 jam yang lalu",
     "published_at": "2026-12-17T13:14:01+00:00",
     "shortcode": "DhDQqaUkncc",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhDQqaUkncc/",
-    "username": "kulturdomestik"
+    "username": "kulturdomestik",
+    "video_fallback": false
   },
   "7ddfa6ad1c93365520c2a6147c589de865cb0078c65e651a3867260173d40598": {
     "followup": "single",
