@@ -1757,13 +1757,18 @@
   },
   "c153984630cc4a2f2ae7beb23753fc50200cad30a59d2ac49154bac7b7bae5c6": {
     "caption_original": "Suka boleh, ngarang hubungan jangan!",
+    "followup": "single",
     "headline": "Suka boleh, ngarang hubungan jangan!",
+    "media_message_ids": [
+      277
+    ],
     "news_text": "Suka boleh, ngarang hubungan jangan!\n🕒 2 menit yang lalu",
     "published_at": "2026-12-17T08:15:34+00:00",
     "shortcode": "DhCugaeGmWk",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhCugaeGmWk/",
-    "username": "cegilera.id"
+    "username": "cegilera.id",
+    "video_fallback": false
   },
   "c261238b3a35a09c77ecc1abbfbc030ae0beb0587b588afbed3a4ac66f51c630": {
     "caption_original": "Tebing Sungai Air Manna di Desa Bandar Agung, Bengkulu Selatan, sempat menarik perhatian warga setelah longsor akibat hujan deras menyingkap formasi batuan yang menyerupai pintu dan pahatan bangunan kuno. Namun, Kementerian Kebudayaan melalui Balai Pelestarian Kebudayaan (BPK) Wilayah VII Bengkulu menyebut temuan tersebut bukan bangunan peninggalan kerajaan, melainkan formasi batuan alami.\n\nPihak Kementerian Kebudayaan juga menjelaskan bahwa bentuk\nbebatuan tersebut terbentuk melalui proses alam. Dengan demikian, temuan yang sempat membuat warga penasaran itu bukan merupakan bangunan kuno seperti yang ramai diduga.\n\nSource🔎: Detik\nSource📹: Instagram @bp.kebudayaan_bengkulu, Anika Dwi Purnomo",
