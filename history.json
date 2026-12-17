@@ -2360,13 +2360,18 @@
   },
   "e94f777448354371c551a9ce801e94b8de120cad0db3853345ba8b363606b942": {
     "caption_original": "Abis lari 5K, masih kuat masuk mosh pit nggak? \n\nDi Bandung, fun run dan gig hardcore ketemu di satu acara. Di Pace and Mosh, peserta mulai lari jam 6 pagi, terus bisa lanjut moshing bareng Honey, Theatre of Pain, dan Tigris Sondaica. Ada DJ set dari @0ffer.chaos juga.\n\nAcara yang digelar di DIM Social Space pada 6 Desember 2026 ini juga jadi tempat @courage.stuff dan @poleyrum nge-drop koleksi kolaborasi mereka.\nGimana menurut kalian konsepnya? Ada yang ikut kemarin? 👀",
+    "followup": "single",
     "headline": "Abis lari 5K, masih kuat masuk mosh pit nggak?",
+    "media_message_ids": [
+      282
+    ],
     "news_text": "Abis lari 5K, masih kuat masuk mosh pit nggak?\n🕒 1 jam yang lalu",
     "published_at": "2026-12-17T09:00:01+00:00",
     "shortcode": "DhCzsZxmgOF",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhCzsZxmgOF/",
-    "username": "lique.id"
+    "username": "lique.id",
+    "video_fallback": false
   },
   "e97aee49c905c93c39464e9e4a02abf10177fc2fb4456ecab49ffb01797fe676": {
     "caption_original": "Vokalis Avenged Sevenfold, Matt Shadows, menduga Kerry King jadi alasan bandnya nggak masuk ke playlist radio metal \"The Chamber\" di GTA 6. Gimana menurut lo?",
