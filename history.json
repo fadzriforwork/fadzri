@@ -203,13 +203,18 @@
   },
   "1c5d4013f304eae2e411764272b139305aa932eae7da13442555cf9ed67529a6": {
     "caption_original": "Sejumlah netizen membagikan potret masa muda mereka dengan gaya yang dulu dianggap keren. Mulai dari gaya rambut poni lempar, outfit warna-warni, hingga pose foto nyentrik, unggahan tersebut mengundang nostalgia sekaligus gelak tawa.\n\nSeberapa jamet gaya kalian dulu?😭📸\n\nVia: Threads/@yani.adityaa",
+    "followup": "single",
     "headline": "Sejumlah netizen membagikan potret masa muda mereka dengan gaya yang dulu…",
+    "media_message_ids": [
+      289
+    ],
     "news_text": "Sejumlah netizen membagikan potret masa muda mereka dengan gaya yang dulu…\n🕒 2 jam yang lalu",
     "published_at": "2026-12-17T09:30:04+00:00",
     "shortcode": "DhC3CFFEW-G",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhC3CFFEW-G/",
-    "username": "kulturdomestik"
+    "username": "kulturdomestik",
+    "video_fallback": false
   },
   "1cb9024e6d9b17d1fae5c3fc75e8e3174f18538b8b5176aec295396a5e123243": {
     "followup": "single",
