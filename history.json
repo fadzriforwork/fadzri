@@ -2777,12 +2777,17 @@
   },
   "ffbf59797c09f2d19502fafd0213185e446ca48ffa2e714eeabe8c887d1548de": {
     "caption_original": "Apa pendapat kalian tentang ini??",
+    "followup": "single",
     "headline": "Apa pendapat kalian tentang ini??",
+    "media_message_ids": [
+      291
+    ],
     "news_text": "Apa pendapat kalian tentang ini??\n🕒 25 menit yang lalu",
     "published_at": "2026-12-17T13:51:15+00:00",
     "shortcode": "DhDU7BqEkaD",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhDU7BqEkaD/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   }
 }
