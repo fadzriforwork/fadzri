@@ -1218,13 +1218,18 @@
   },
   "9ade760b1d81ae8d8834e7fb76fff43b0da8a4eebb464ac286e6493e9a4c0a32": {
     "caption_original": "Mulai dari bolu zombie, cumi matcha, hingga sourdough batu, netizen Threads ramai-ramai membagikan kreasi masakan mereka yang punya tampilan tak biasa, bahkan terlihat seperti makanan yang mematikan. Ada yang punya pengalaman serupa?☠️🍳\n\nVia: Threads",
+    "followup": "single",
     "headline": "Mulai dari bolu zombie, cumi matcha, hingga sourdough batu, netizen…",
+    "media_message_ids": [
+      271
+    ],
     "news_text": "Mulai dari bolu zombie, cumi matcha, hingga sourdough batu, netizen…\n🕒 2 jam yang lalu",
     "published_at": "2026-12-17T03:58:08+00:00",
     "shortcode": "DhCRC8BCG0x",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhCRC8BCG0x/",
-    "username": "kulturdomestik"
+    "username": "kulturdomestik",
+    "video_fallback": false
   },
   "9c6a0895d59a26983102fd3aabf89b432fb0b57d3db37fcc537aa2d6e1c4079d": {
     "caption_v2": true,
