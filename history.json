@@ -123,13 +123,18 @@
   },
   "0dcd7daf4e6bef5812aca77c24400f3ba3dcf08db06662bc6ce90571321b28b5": {
     "caption_original": "Bandung has emerged as Indonesia’s most preferred city for retirement, according to a 2026 survey conducted by GoodStats in collaboration with PT TASPEN. Among 500 respondents, Bandung ranked first with 15.6%, followed by Yogyakarta at 10.8% and Jakarta at 8.2%. Meanwhile, Bali, despite being widely recognized as a popular destination, ranked tenth with just 2%. The findings highlight the diverse preferences of Indonesians when choosing where to spend their retirement years. Factors such as living costs, access to healthcare, safety, and environmental quality play an important role in shaping these choices.",
+    "followup": "single",
     "headline": "Bandung has emerged as Indonesia’s most preferred city for retirement…",
+    "media_message_ids": [
+      280
+    ],
     "news_text": "Bandung has emerged as Indonesia’s most preferred city for retirement…\n🕒 4 jam yang lalu",
     "published_at": "2026-12-17T04:14:53+00:00",
     "shortcode": "DhCS9lXkwi1",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhCS9lXkwi1/",
-    "username": "folkative"
+    "username": "folkative",
+    "video_fallback": false
   },
   "1172214a73cc2ed772176a8af52e0622a3179e8d654ef5fa3a8cd0c62b49b450": {
     "shortcode": "Dg9tYiHk4p3",
