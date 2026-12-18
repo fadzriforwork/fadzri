@@ -1327,13 +1327,18 @@
   },
   "713ea830a97f233df11a20e7890c7da448d339564633002b84b9269201cf8629": {
     "caption_original": "tulis di komen siapa yg baru tau juga",
+    "followup": "single",
     "headline": "tulis di komen siapa yg baru tau juga",
+    "media_message_ids": [
+      334
+    ],
     "news_text": "tulis di komen siapa yg baru tau juga\n🕒 4 menit yang lalu",
     "published_at": "2026-12-18T15:54:49+00:00",
     "shortcode": "DhGH2-7k4xm",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhGH2-7k4xm/",
-    "username": "halucymedia"
+    "username": "halucymedia",
+    "video_fallback": false
   },
   "71fff2e52f7e5aa917a39b58d4d39581835be753191d5699d536bcfb2bf8bc90": {
     "caption_original": "Dari Loki ke Doctor Doom, Avengers udah menghadapi lawan-lawan tangguh dari berbagai pelosok MCU. Mana aja yang lo paling suka di antara mereka nih? 👀😈\n\n\n\n[Via @marvelstudios]",
