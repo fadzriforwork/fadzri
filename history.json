@@ -1569,13 +1569,18 @@
   },
   "9268c42b327107e8395454f4a2b364a90a0dcab4bef26f9d7fd9e0e4ef4d9b91": {
     "caption_original": "Minister of Religious Affairs Nasaruddin Umar stated that Indonesia is the most devout nation and has the most diligent population when it comes to praying. He made the remarks during the Ministry of Religious Affairs' National Working Meeting on Wednesday (Dec. 16), while presenting the latest Religious Devoutness Index, which currently stands at 84.20. The index is based on a survey conducted by the Ministry of Religious Affairs itself, using a scale of 0 to 100, rather than an international country ranking. It stood at 75.79 in 2018 before rising to 83.58 in 2019. The 2025 score of 84.20 had also previously been announced by the minister during the National Prayer and Reflection event at the National Monument (Monas) on August 1. In addition to the Religious Devoutness Index, the minister also reported that Indonesia's Religious Harmony Index increased from 76.47 in 2024 to 77.89 in 2025. 🤲🏻🤲🏻🇮🇩🇮🇩",
+    "followup": "single",
     "headline": "Minister of Religious Affairs Nasaruddin Umar stated that Indonesia is the…",
+    "media_message_ids": [
+      316
+    ],
     "news_text": "Minister of Religious Affairs Nasaruddin Umar stated that Indonesia is the…\n🕒 5 jam yang lalu",
     "published_at": "2026-12-18T03:09:38+00:00",
     "shortcode": "DhEwNnKTh-f",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhEwNnKTh-f/",
-    "username": "folkative"
+    "username": "folkative",
+    "video_fallback": false
   },
   "95b34cbf53d9bff290e4cb93a1d9e81d5aedf8b9ff13d2273b431e22ecd3af59": {
     "shortcode": "DhAwFoRzlgb",
