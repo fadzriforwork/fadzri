@@ -2725,13 +2725,18 @@
   },
   "eb1b920e1ba1ae38da0bd93e5f415328cad690af1a19dbc06e66c702c51b26b4": {
     "caption_original": "Rezekinya malah melampaui impianya, luar biasa! 🥹\nKapan nih?\n\n[ 📷: farahh24_3 ]",
+    "followup": "single",
     "headline": "Rezekinya malah melampaui impianya, luar biasa!",
+    "media_message_ids": [
+      307
+    ],
     "news_text": "Rezekinya malah melampaui impianya, luar biasa!\n🕒 2 jam yang lalu",
     "published_at": "2026-12-18T03:57:02+00:00",
     "shortcode": "DhE1tvZkufg",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhE1tvZkufg/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "eb46a6c813b10dd9b2ceab3ab05edf478ca150d96c677cfc9ba1987742353ab1": {
     "caption_original": "Sisi gelap sejarah yang paling ngerugiin posisi cewek.",
