@@ -1217,13 +1217,18 @@
   },
   "71fff2e52f7e5aa917a39b58d4d39581835be753191d5699d536bcfb2bf8bc90": {
     "caption_original": "Dari Loki ke Doctor Doom, Avengers udah menghadapi lawan-lawan tangguh dari berbagai pelosok MCU. Mana aja yang lo paling suka di antara mereka nih? 👀😈\n\n\n\n[Via @marvelstudios]",
+    "followup": "single",
     "headline": "Dari Loki ke Doctor Doom, Avengers udah menghadapi lawan-lawan tangguh…",
+    "media_message_ids": [
+      321
+    ],
     "news_text": "Dari Loki ke Doctor Doom, Avengers udah menghadapi lawan-lawan tangguh…\n🕒 2 jam yang lalu",
     "published_at": "2026-12-18T08:04:11+00:00",
     "shortcode": "DhFR_8HErWc",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhFR_8HErWc/",
-    "username": "volix.media"
+    "username": "volix.media",
+    "video_fallback": false
   },
   "73d2fa09c61ad01e369f9fde092ecba5b792a5d1f0d3f1add9a13ed154d475e3": {
     "caption_original": "Freekan? Freekitiww 😌🫵 \n\nFollow @cretivox",
