@@ -2594,13 +2594,18 @@
   },
   "d9972cc160619a7be28d7af85142c850d5b95789c969e2f6621d60b0ce5b553e": {
     "caption_original": "Dari menebak angka dadu di balik gelas hingga menebak PIN HP dari gerakan jari, AI kini bisa membaca banyak hal hanya dari rekaman video.\n\nOpenAI merilis GPT-6.3 Astra pada 11 Desember 2026. Astra bisa memproses suara dan video secara langsung, dan kemampuan itu yang dipakai di uji coba dalam carousel ini. Model ini sudah tersedia di ChatGPT dan Codex untuk pengguna Plus, Pro, Business, Edu, dan Enterprise, serta lewat API untuk developer.\n\nDemo melacak bola tenis dan mengubah model 3D datang langsung dari OpenAI. Sementara itu, uji coba menebak dadu dan PIN HP diunggah pihak lain di X, jadi klaimnya masih perlu dibuktikan lewat pengujian independen.\n\nMenurut lo, kemampuan mana yang paling berguna, dan mana yang bikin khawatir?👀\n\n[📸 via X/@timbidefi, X/@Intelligence_ai, X/@OpenAI & web/openai.com]",
+    "followup": "single",
     "headline": "Dari menebak angka dadu di balik gelas hingga menebak PIN HP dari gerakan…",
+    "media_message_ids": [
+      317
+    ],
     "news_text": "Dari menebak angka dadu di balik gelas hingga menebak PIN HP dari gerakan…\n🕒 1 menit yang lalu",
     "published_at": "2026-12-18T10:07:50+00:00",
     "shortcode": "DhFgJpgkgTY",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhFgJpgkgTY/",
-    "username": "volix.media"
+    "username": "volix.media",
+    "video_fallback": false
   },
   "d99c6292aaa6d369a6a89ba4631f5946399b4594c8144ad5ece1fd2955812803": {
     "caption_original": "“Katakanlah yang benar meskipun itu pahit” menjadi salah satu pesan pembuka Kepala MI6, Blaise Metreweli, dalam pidatonya di Doha Forum, Qatar, Sabtu (5/12). Kutipan tersebut merujuk pada hadits Nabi Muhammad SAW yang diriwayatkan dari Abu Dzar RA oleh Ibnu Hibban, tentang pentingnya menjunjung kejujuran dan menyampaikan kebenaran sekalipun berpotensi mendatangkan kesulitan bagi orang yang mengucapkannya.\n\nPesan tentang kejujuran itu ia kaitkan dengan tugas MI6 untuk mencari dan menyampaikan kebenaran, termasuk ketika kenyataannya sulit didengar. Dari situ, Metreweli memaparkan ancaman keamanan global yang semakin kompleks dan saling berkaitan, serta memperingatkan bahwa dunia pada 2027 masih akan diwarnai konflik, ketegangan, dan risiko eskalasi.\n\nGambaran tersebut mencakup konflik yang meluas, perkembangan teknologi yang mempercepat ancaman, serta kepercayaan antarnegara yang terus terkikis. Melansir AFP, Metreweli juga memperingatkan bahwa AI sudah digunakan untuk mempercepat konflik dan memperbesar ketidakpercayaan, sekaligus membawa risiko gangguan siber yang semakin luas dan rumit.\n\nMeski menggambarkan masa depan yang berat, Metreweli menegaskan bahwa konflik bukan sesuatu yang pasti terjadi. Karena itu, ia mengajak negara-negara memperkuat kesiapan menghadapi masa sulit sekaligus membangun kembali kepercayaan agar perdamaian bisa bertahan. Thoughts?💭\n\n[📸 Doha Forum, AFP]\n-",
