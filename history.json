@@ -153,13 +153,18 @@
   },
   "0f54fc1a82f21024c189ac28e0027056b67979c49c8723d4be65845be25b56b3": {
     "caption_original": "Gimana jadinya kalau @chromeheartsofficial bikin topeng buat Doctor Doom? 😳\n\nGimana menurut kalian, guys?\n\n[📷 : @_makertoast]",
+    "followup": "single",
     "headline": "Gimana jadinya kalau bikin topeng buat Doctor Doom?",
+    "media_message_ids": [
+      300
+    ],
     "news_text": "Gimana jadinya kalau bikin topeng buat Doctor Doom?\n🕒 13 menit yang lalu",
     "published_at": "2026-12-18T04:00:02+00:00",
     "shortcode": "DhE2HhMGmU7",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhE2HhMGmU7/",
-    "username": "lique.id"
+    "username": "lique.id",
+    "video_fallback": false
   },
   "1172214a73cc2ed772176a8af52e0622a3179e8d654ef5fa3a8cd0c62b49b450": {
     "shortcode": "Dg9tYiHk4p3",
