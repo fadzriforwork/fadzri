@@ -782,13 +782,18 @@
   },
   "4715a105ae28dcb518358e54a935346a0a244395fbf00a952aba39088b6dd652": {
     "caption_original": "Turning sacred architecture into art. Zahra Mulika, an artist from Ciamis, West Java, captures the beauty of Islamic landmarks such as the Prophet’s Mosque, Raudhah, and the Kaaba through intricate paintings. Starting her artistic journey in fourth grade, Zahra has since gained recognition beyond Indonesia, with one of her artworks even reaching Europe. 🤍🤍🤍🤍🤍🤍🤍😭😭🇮🇩🇮🇩🇮🇩\n[source: @zhramulika]",
+    "followup": "single",
     "headline": "Turning sacred architecture into art.",
+    "media_message_ids": [
+      333
+    ],
     "news_text": "Turning sacred architecture into art.\n🕒 1 jam yang lalu",
     "published_at": "2026-12-18T12:27:50+00:00",
     "shortcode": "DhFwK_bk8Bz",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhFwK_bk8Bz/",
-    "username": "folkative"
+    "username": "folkative",
+    "video_fallback": false
   },
   "47385f074f1274811feb1138eadd1b3b55650a8f540b5eedd881aae7cb406da0": {
     "shortcode": "Dg7Ob6ZmmYD",
