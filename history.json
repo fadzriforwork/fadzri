@@ -1402,13 +1402,18 @@
   },
   "7503ae6bcd3ff1d79759ccc5f6453c9867c5990dddd8a5d1f7281336e470fd91": {
     "caption_original": "Life Inside Taman Safari membagikan momen Pak Poniran, penjaga badak yang sudah 30 tahun merawat badak di Taman Safari. Di video itu, dia memegang foto lamanya bersama seekor badak, lalu berpose di area badak saat ini.\n\nPoniran bekerja di Taman Safari Bogor sejak 1990 dan menjadi keeper badak putih. Pada 26 Oktober 2020, dia jadi saksi lahirnya bayi badak putih betina bernama Azsyifa, anak dari pasangan Chuma dan Merdeka, dengan berat sekitar 50 kg.\n\nBadak putih termasuk satwa yang hampir terancam punah. Saat Azsyifa lahir, Taman Safari Bogor tercatat memiliki lima ekor badak putih, dua jantan dan tiga betina.\n\nTerima kasih, Pak Poniran 🦏\n\n\n\n[📸 via @lifeinsidesafari]",
+    "followup": "single",
     "headline": "Life Inside Taman Safari membagikan momen Pak Poniran, penjaga badak yang…",
+    "media_message_ids": [
+      337
+    ],
     "news_text": "Life Inside Taman Safari membagikan momen Pak Poniran, penjaga badak yang…\n🕒 18 menit yang lalu",
     "published_at": "2026-12-19T03:46:59+00:00",
     "shortcode": "DhHZXE0kjWp",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhHZXE0kjWp/",
-    "username": "volix.media"
+    "username": "volix.media",
+    "video_fallback": false
   },
   "7526b79dc7cb15672be8ba03777e86c673934ad0280088b51c7f15fc6468ea6b": {
     "shortcode": "Dg-Dc6kkqZV",
