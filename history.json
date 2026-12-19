@@ -2999,13 +2999,18 @@
   },
   "d7c749e00995fd1a3fc548fb040e68d15a1fa6ef89360930145531c30bf9e641": {
     "caption_original": "Sejumlah abdi dalem Keraton Yogyakarta terlihat membawa drone jammer, perangkat pengaman yang berfungsi melumpuhkan kendali drone melalui gangguan sinyal komunikasi. Alat ini dapat menyebabkan drone kehilangan koneksi dengan operatornya sehingga tidak dapat dikendalikan sebagaimana mestinya.\n\nKeberadaan perangkat tersebut menjadi salah satu upaya untuk mengantisipasi penerbangan drone liar di kawasan Keraton Yogyakarta, terutama saat berlangsungnya kegiatan adat dan prosesi penting yang membutuhkan pengamanan serta pembatasan ruang udara.\n\nVia: @jogjaimages, TT/bonapentura",
+    "followup": "single",
     "headline": "Sejumlah abdi dalem Keraton Yogyakarta terlihat membawa drone jammer…",
+    "media_message_ids": [
+      348
+    ],
     "news_text": "Sejumlah abdi dalem Keraton Yogyakarta terlihat membawa drone jammer…\n🕒 44 menit yang lalu",
     "published_at": "2026-12-19T09:14:10+00:00",
     "shortcode": "DhH-zcXEfWd",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhH-zcXEfWd/",
-    "username": "kulturdomestik"
+    "username": "kulturdomestik",
+    "video_fallback": false
   },
   "d7fc3ae2fb7d651b0fb7c275b015d462dd35dd22804f1152c43095f89ed28a25": {
     "shortcode": "DhAYmh0zTAS",
