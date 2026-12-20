@@ -1475,13 +1475,18 @@
   },
   "62845e99dd1cd55c0977c543c1d637ba9acea9cdaf37df2772ce1b9e92fcd425": {
     "caption_original": "Ayah dari Steven Stefanus, yang berusia 26 tahun, bernama Tony Hartono, seorang pendeta, menunjukkan beberapa luka yang terdapat di tubuh anaknya. Ia menyatakan bahwa ada memar dan pembengkakan di wajah Steven, termasuk luka di bibir yang cukup parah hingga mengeluarkan darah.\n\nTony menduga kuat bahwa Steven menjadi korban penganiayaan berat sebelum meninggal di rumah Enji. \"Lihat, ada memar di sini dan pembengkakan di sini. Bahkan giginya sampai terbuka karena cedera di bibir, dan tidak bisa ditutup. Darah juga terlihat di sana,\" kata Tony saat berada di rumah duka Grand Heaven, Pluit, Jakarta Utara, pada Sabtu (19/12/2026).",
+    "followup": "single",
     "headline": "Ayah dari Steven Stefanus, yang berusia 26 tahun, bernama Tony Hartono…",
+    "media_message_ids": [
+      384
+    ],
     "news_text": "Ayah dari Steven Stefanus, yang berusia 26 tahun, bernama Tony Hartono…\n🕒 2 jam yang lalu",
     "published_at": "2026-12-20T13:29:34+00:00",
     "shortcode": "DhLA07IFNnR",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhLA07IFNnR/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "64039622493124e738793a618db8f041be25721df6e9a372ac37e9c946a40652": {
     "shortcode": "DhIR0-pEXIQ",
