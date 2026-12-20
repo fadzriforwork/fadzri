@@ -972,13 +972,18 @@
   },
   "4d35fb0367037f57286d32af5684df3ec4037512b26225b6bc8347b0d1259019": {
     "caption_original": "Masih inget topi Polda Metro Gaya yang sempat rame kemarin? \n\nSekarang mereka balik lagi, sampai bikin Intel Camp segala. Mau ngelatih warga biar makin kalcer, nih? 👀\nDi balik namanya, Intel Camp adalah konsep yang dibikin @dwg.ac.id × @reverseas_. Ceritanya nih, para petugas dikirim ke sana buat latihan supaya lebih sigap merespons laporan kejahatan. Nama INTEL sendiri diambil dari INstitusi TELad-an, permainan kata dari “telat” dan “teladan”.\n\nBakalan cop ga nih biar makin kalcer?",
+    "followup": "single",
     "headline": "Masih inget topi Polda Metro Gaya yang sempat rame kemarin?",
+    "media_message_ids": [
+      364
+    ],
     "news_text": "Masih inget topi Polda Metro Gaya yang sempat rame kemarin?\n🕒 56 menit yang lalu",
     "published_at": "2026-12-20T05:00:00+00:00",
     "shortcode": "DhKGlYglE_t",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhKGlYglE_t/",
-    "username": "lique.id"
+    "username": "lique.id",
+    "video_fallback": false
   },
   "4e2c08f9fff190a385dca23f9e8cbad1fb104e430a12312b36f4d5ce27b89474": {
     "caption_original": "Semua monyet dirayakan yha 🥰\n\nFollow @cretivox",
