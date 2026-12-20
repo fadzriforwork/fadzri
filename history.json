@@ -2464,13 +2464,18 @@
   },
   "a4e88703d833f692c9560ab2810a0760a9948a8fcad3f2e3ae8b388ae9b0082a": {
     "caption_original": "Seorang perempuan yang menuduh seorang pria melakukan catcalling akhirnya meminta maaf langsung kepada korban setelah mengetahui bahwa pria tersebut adalah seorang penyandang disabilitas, dan dia mengaku \"tidak tahu apa-apa\" tentang hal itu.\n\n[📹 : fortunnalim]",
+    "followup": "single",
     "headline": "Seorang perempuan yang menuduh seorang pria melakukan catcalling akhirnya…",
+    "media_message_ids": [
+      371
+    ],
     "news_text": "Seorang perempuan yang menuduh seorang pria melakukan catcalling akhirnya…\n🕒 2 jam yang lalu",
     "published_at": "2026-12-20T05:31:36+00:00",
     "shortcode": "DhKKIHKmvWc",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhKKIHKmvWc/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "a6225fe35e6d40219d537cff4e67ce0002d0000d6f1d3ad5fac2643f3296672c": {
     "caption_original": "Persoalan cicilan mobil sport miliaran rupiah berujung dugaan aksi penembakan! Nama Enji Baskoro, mantan suami Ayu Ting Ting, ikut menjadi sorotan setelah insiden yang terjadi di\nDepok, Jawa Barat.\n\nEnji diduga terlibat dalam penembakan terhadap seorang pria\nyang disebut sebagai rekannya.\n\nPeristiwa ini kabarnya bermula ketika pemilik showroom datang untuk menagih cicilan mobil yang belum dibayarkan.\nAlih-alih menyelesaikan persoalan pembayaran, Enji justru diduga mengeluarkan senjata api dan melepaskan tembakan.\nPolisi sudah membenarkan adanya peristiwa tersebut. Namun, kasus yang menyeret putra mantan Kapolri Bambang Hendarso Danuri ini masih dalam penyelidikan.",
