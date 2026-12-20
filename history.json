@@ -2862,13 +2862,18 @@
   },
   "c2ef6a80770c1e750569da25cf9ad6a9fd33b46b71868345b793d6b02c8d24b6": {
     "caption_original": "Siapa yang dari kecil udah kenal @crocs? Sendal bolong-bolong ini seumuran sama kalian yang lahir di 2002, lho. 😭 \n\nBuat yang waktu itu masih SD, sekitar 2012 @crocs udah gede banget. Penjualan tahunannya bahkan udah tembus US$1 miliar sejak 2011. Jadi pas beberapa tahun kemudian sendal ini muncul di runway Balenciaga, rasanya kayak lihat sendal zaman kecil tiba-tiba masuk fashion week. Kok iso, guys? \n\nDi  kali ini, kita bahas gimana @crocs berawal dari sendal buat naik kapal, sampai akhirnya orang rela ngumpulin Jibbitz buat ngisi lubangnya satu-satu.\n\nKalian pertama kali punya @crocs umur berapa? Masih inget warna pertamanya nggak? 👀",
+    "followup": "single",
     "headline": "Siapa yang dari kecil udah kenal Sendal bolong-bolong ini seumuran sama…",
+    "media_message_ids": [
+      366
+    ],
     "news_text": "Siapa yang dari kecil udah kenal Sendal bolong-bolong ini seumuran sama…\n🕒 1 jam yang lalu",
     "published_at": "2026-12-20T04:00:05+00:00",
     "shortcode": "DhJ_vORB1Jz",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhJ_vORB1Jz/",
-    "username": "lique.id"
+    "username": "lique.id",
+    "video_fallback": false
   },
   "c3dcf5ad96276540db668f5a63f381514da86e94323a6ea373f7ed22fb7cdac7": {
     "followup": "single",
