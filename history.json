@@ -2214,13 +2214,18 @@
   },
   "916e14aecb466ca8f6586863cce0d4f4b2e6d10524235c2190bbb662f155328b": {
     "caption_original": "The Temper Trap (@thetempertrap) bakal manggung di The Sounds Project Vol. 10. Band asal Melbourne ini dikenal lewat album debut Conditions, yang ngelahirin \"Sweet Disposition\", \"Fader\", dan \"Science of Fear\".\n\nThe Sounds Project Vol. 10 bakal digelar 6, 7, 8 Agustus 2027 di Ecovention & Ecopark Ancol, Jakarta.\n\nSiapa yang ga sabar nyanyi bareng \"Sweet Disposition\" secara langsung? 🎶\n\n[📸 via Instagram/@thesoundsproject, YouTube/The Temper Trap]",
+    "followup": "single",
     "headline": "The Temper Trap ( bakal manggung di The Sounds Project Vol.",
+    "media_message_ids": [
+      388
+    ],
     "news_text": "The Temper Trap ( bakal manggung di The Sounds Project Vol.\n🕒 5 jam yang lalu",
     "published_at": "2026-12-20T14:42:38+00:00",
     "shortcode": "DhLJMAlEqER",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhLJMAlEqER/",
-    "username": "volix.media"
+    "username": "volix.media",
+    "video_fallback": false
   },
   "917f4e29133eac3ef29b6758d8f0b94b629fb28425a17fa51dcef6ce9547726a": {
     "shortcode": "Dg43aTjSepn",
