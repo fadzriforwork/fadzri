@@ -208,13 +208,18 @@
   },
   "0be84a61479b5c15074b495646f29a6b3246bce39e09639824d22ed668718bc4": {
     "caption_original": "Semangat buat lo yang naro orang di lagu ini, cegies.",
+    "followup": "single",
     "headline": "Semangat buat lo yang naro orang di lagu ini, cegies.",
+    "media_message_ids": [
+      408
+    ],
     "news_text": "Semangat buat lo yang naro orang di lagu ini, cegies.\n🕒 2 menit yang lalu",
     "published_at": "2026-12-21T10:19:45+00:00",
     "shortcode": "DhNP5EuNWMJ",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhNP5EuNWMJ/",
-    "username": "cegilera.id"
+    "username": "cegilera.id",
+    "video_fallback": false
   },
   "0bf96758f972e8d1d3374594134184b22515ae749b333ad046130293dc0787ce": {
     "shortcode": "Dg7prXVGEBU",
