@@ -3205,13 +3205,18 @@
   },
   "c0b689b94efca8ceb68711acec671c8187aa038151d4c3198b59a6609e293fc9": {
     "caption_original": "Merawat orang tua yang masih kita miliki adalah berkah yang tak terkalahkan. Tapi bagaimana jika kita ingin membuatnya bahagia, tapi kondisi keuangan kita masih sangat terbatas?\n\nSeorang pemuda dari Bandung, yang membagikan kisahnya melalui akun adont_ajah, memiliki pengalaman yang sangat mengharukan. Saat menyisir rambut ibunya, ia bertanya mengapa ibunya lebih memilih tinggal dengannya, bukan dengan kedua kakaknya yang memiliki kehidupan lebih mapan. Dengan percaya diri, ibunya menjawab, “Nanti juga rejekinya akan lebih banyak.” Pemuda itu kemudian meminta maaf karena belum bisa membuat ibunya bangga dan bahagia. Ia lalu memeluk ibunya dari belakang, dan mereka berdua tidak bisa menahan air mata. Menjelang Hari Ibu, kisah ini mengingatkan kita bahwa kita tidak perlu menunggu menjadi kaya untuk membuat orang tua bahagia, karena kesempatan untuk menemani dan merawat mereka adalah anugerah yang tidak akan kita miliki selamanya.\n\n[📹: adont_ajah]",
+    "followup": "single",
     "headline": "Merawat orang tua yang masih kita miliki adalah berkah yang tak terkalahkan.",
+    "media_message_ids": [
+      405
+    ],
     "news_text": "Merawat orang tua yang masih kita miliki adalah berkah yang tak terkalahkan.\n🕒 1 jam yang lalu",
     "published_at": "2026-12-21T07:11:33+00:00",
     "shortcode": "DhM6XDemDvS",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhM6XDemDvS/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "c116e9e1bbde2338e626d5a6b5d8ab7bdc4723e9d77c837577f466cf6d0be440": {
     "caption_original": "Udah ya, jangan nanya-nanya lagi.",
