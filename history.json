@@ -562,13 +562,18 @@
   },
   "2284a5174b834ba2ffcbdb096fdc609a34186a18cb2d02f6f6aeb83ba805f551": {
     "caption_original": "Wrapped tahun ini rame banget di timeline, dan ada beberapa hasil yang susah dilupain. \n\nBener sih, Spotify Wrapped itu cerminan dari jati diri yang sesungguhnya. 😇🙏🏼\n\nCoba deh, lo share hasil Spotify 2026 Wrapped yang paling bikin lo kepikiran sampai sekarang. 👀",
+    "followup": "single",
     "headline": "Wrapped tahun ini rame banget di timeline, dan ada beberapa hasil yang…",
+    "media_message_ids": [
+      415
+    ],
     "news_text": "Wrapped tahun ini rame banget di timeline, dan ada beberapa hasil yang…\n🕒 37 menit yang lalu",
     "published_at": "2026-12-21T11:29:48+00:00",
     "shortcode": "DhNX6jxkhC4",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhNX6jxkhC4/",
-    "username": "volix.media"
+    "username": "volix.media",
+    "video_fallback": false
   },
   "24a37f4070def08e18126130b23fe93c929a3bd04149d5deec32c024b5771582": {
     "followup": "single",
