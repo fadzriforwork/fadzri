@@ -3724,13 +3724,18 @@
   },
   "daa38a9d47b872440e5ac39b141b1486547aa944cf42cfbd958e392f9675a4b2": {
     "caption_original": "Kim Taehyung kembali mencuri perhatian setelah dinobatkan sebagai Pria Tertampan di Dunia untuk keempat kalinya berturut-turut!",
+    "followup": "single",
     "headline": "Kim Taehyung kembali mencuri perhatian setelah dinobatkan sebagai Pria…",
+    "media_message_ids": [
+      400
+    ],
     "news_text": "Kim Taehyung kembali mencuri perhatian setelah dinobatkan sebagai Pria…\n🕒 3 jam yang lalu",
     "published_at": "2026-12-21T02:58:32+00:00",
     "shortcode": "DhMdZGkxow5",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhMdZGkxow5/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "dcb2b073d2c4833769b185bee8cc657d64647695a4bf4705391c878657aa453f": {
     "shortcode": "DhJ8T_Cki9x",
