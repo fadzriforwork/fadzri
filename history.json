@@ -1387,13 +1387,18 @@
   },
   "4b1b33ea364989ac7391c3038fab3edfb4d532efbc3cf0fb3f6ef05eb80e3692": {
     "caption_original": "Langit cerah membuat pemandangan Kota Jakarta terlihat jelas dari kawasan Bojong Koneng, Kabupaten Bogor, Jawa Barat. Panorama deretan gedung pencakar langit ibu kota dari kejauhan tersebut diabadikan oleh akun Instagram @kingahafizm, dengan jarak pandang sekitar 58 kilometer.🏙️📸",
+    "followup": "single",
     "headline": "Langit cerah membuat pemandangan Kota Jakarta terlihat jelas dari kawasan…",
+    "media_message_ids": [
+      447
+    ],
     "news_text": "Langit cerah membuat pemandangan Kota Jakarta terlihat jelas dari kawasan…\n🕒 30 menit yang lalu",
     "published_at": "2026-12-22T09:45:42+00:00",
     "shortcode": "DhPwzARE47H",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhPwzARE47H/",
-    "username": "kulturdomestik"
+    "username": "kulturdomestik",
+    "video_fallback": false
   },
   "4d35fb0367037f57286d32af5684df3ec4037512b26225b6bc8347b0d1259019": {
     "caption_original": "Masih inget topi Polda Metro Gaya yang sempat rame kemarin? \n\nSekarang mereka balik lagi, sampai bikin Intel Camp segala. Mau ngelatih warga biar makin kalcer, nih? 👀\nDi balik namanya, Intel Camp adalah konsep yang dibikin @dwg.ac.id × @reverseas_. Ceritanya nih, para petugas dikirim ke sana buat latihan supaya lebih sigap merespons laporan kejahatan. Nama INTEL sendiri diambil dari INstitusi TELad-an, permainan kata dari “telat” dan “teladan”.\n\nBakalan cop ga nih biar makin kalcer?",
