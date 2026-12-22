@@ -5302,13 +5302,18 @@
   },
   "ffab48c7fda10d33561b12a8d363ca538e803893277fb86c8689e43a4e3d426b": {
     "caption_original": "Seorang gadis berusia 15 tahun di Gorakhpur, India, nekat menelan ponselnya sendiri setelah kepergok sang ibu sedang menelepon pacarnya. Diduga, aksi nekat itu dilakukan karena takut HP miliknya disita.\n\nBukannya masalah selesai, gadis tersebut justru mengalami sakit perut hebat hingga harus dilarikan ke rumah sakit. Hasil rontgen menunjukkan ada ponsel di dalam perutnya, sehingga dokter memutuskan melakukan operasi darurat untuk mengeluarkannya. Operasi berhasil dan kini dirinya sedang menjalani masa pemulihan.\n\nsc: cnnindonesia.com",
+    "followup": "single",
     "headline": "Seorang gadis berusia 15 tahun di Gorakhpur, India, nekat menelan…",
+    "media_message_ids": [
+      459
+    ],
     "news_text": "Seorang gadis berusia 15 tahun di Gorakhpur, India, nekat menelan…\n🕒 7 jam yang lalu",
     "published_at": "2026-12-22T07:11:10+00:00",
     "shortcode": "DhPfGQSTvc8",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhPfGQSTvc8/",
-    "username": "halucymedia"
+    "username": "halucymedia",
+    "video_fallback": false
   },
   "ffbf59797c09f2d19502fafd0213185e446ca48ffa2e714eeabe8c887d1548de": {
     "caption_original": "Apa pendapat kalian tentang ini??",
