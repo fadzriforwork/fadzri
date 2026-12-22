@@ -3237,13 +3237,18 @@
   },
   "a23076078a61f10e15481c515b065c119eff3b029eb80a63f7100cf48700ec88": {
     "caption_original": "Direktorat Jenderal Pajak (DJP) bisa menyandera atau menahan sementara penunggak pajak yang tidak kooperatif hingga utangnya lunas. \n\nLangkah ini menjadi opsi paling akhir setelah seluruh tahapan penagihan ditempuh.\n\nSebelum disandera, wajib pajak harus lebih dulu melalui pemeriksaan hingga terbit Surat Ketetapan Pajak (SKP), lalu masuk tahap penagihan mulai dari surat teguran, surat paksa, pelacakan aset, pemblokiran rekening, penyitaan, sampai lelang. \n\nJika hasil penjualan aset belum cukup, DJP bisa mencegah wajib pajak bepergian ke luar negeri sebelum opsi penyanderaan dijalankan.\n\nAturan ini berlaku bagi penanggung pajak dengan utang minimal Rp 100 juta yang diragukan itikad baiknya. Masa penyanderaan maksimal enam bulan dan bisa diperpanjang enam bulan lagi tanpa menghapus utang pajak.\n\nVia Detik",
+    "followup": "single",
     "headline": "Direktorat Jenderal Pajak (DJP) bisa menyandera atau menahan sementara…",
+    "media_message_ids": [
+      444
+    ],
     "news_text": "Direktorat Jenderal Pajak (DJP) bisa menyandera atau menahan sementara…\n🕒 19 menit yang lalu",
     "published_at": "2026-12-22T09:55:34+00:00",
     "shortcode": "DhPx4DKyok0",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhPx4DKyok0/",
-    "username": "btgfeed"
+    "username": "btgfeed",
+    "video_fallback": false
   },
   "a2394620fa9d5a0938cd04cfb17f7e64e998c83e098a59b75dc1f670d433ce49": {
     "followup": "single",
