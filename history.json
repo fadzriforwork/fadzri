@@ -1552,13 +1552,18 @@
   },
   "508be97ba47b56442e0579afca068ff5303fee3a3dcc65c36d51482c904cd20f": {
     "caption_original": "ketika makeup artist dan dokternya sama semua 😭",
+    "followup": "single",
     "headline": "ketika makeup artist dan dokternya sama semua 😭",
+    "media_message_ids": [
+      472
+    ],
     "news_text": "ketika makeup artist dan dokternya sama semua 😭\n🕒 1 jam yang lalu",
     "published_at": "2026-12-23T03:07:03+00:00",
     "shortcode": "DhRn-DtmI3m",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhRn-DtmI3m/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "514a6d5ce23ac9165606677b23304407d83a7828b1e3062242879acdb7b6db86": {
     "caption_original": "Jurnalis Matt Law menyerukan agar klub-klub Premier League menolak menjual pemainnya kepada Manchester United pada bursa transfer Januari 2027. \n\nMenurutnya, klub rival memiliki kesempatan untuk memperbesar peluang degradasi Setan Merah dengan tidak membantu mereka memperkuat skuad.\n\nDalam tulisannya, Law menilai setiap klub memiliki tanggung jawab kepada suporternya untuk melakukan segala upaya agar Manchester United terdegradasi dari Premier League musim ini.\n\nIa bahkan menyebut kemungkinan melihat MU turun kasta sebagai momen yang mungkin hanya terjadi sekali dalam satu generasi. \n\nKarena itu, Law menganggap klub-klub rival seharusnya tidak memberikan bantuan apa pun melalui aktivitas transfer Januari mendatang.\n\nVia X/matt_law_dt\n📸 Yahoo & Manchester United",
