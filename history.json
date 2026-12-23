@@ -2497,13 +2497,18 @@
   },
   "710e4f6460a74340070f046e334f46ce2282db7cb2db573eea022a92260ab291": {
     "caption_original": "Clint Eastwood dikenal sebagai salah satu ikon Hollywood yang telah berkarya selama lebih dari tujuh dekade. Namanya melejit lewat peran koboi dalam trilogi Dollars karya Sergio Leone dan karakter Harry Callahan dalam Dirty Harry.\n\nTak hanya sebagai aktor, Eastwood juga dikenal sebagai sutradara dengan empat piala Oscar lewat Unforgiven (1992) dan Million Dollar Baby (2004). Ia terus berkarya hingga usia 90-an, dengan Juror  (2024) menjadi proyek penyutradaraan terakhirnya. Sementara itu, keluarga menyampaikan bahwa prosesi pemakaman akan digelar secara tertutup dan mengajak publik mendukung lembaga amal yang menjadi perhatian Eastwood sebagai pengganti karangan bunga.\n\nSource🔎: CNN, BBC",
+    "followup": "single",
     "headline": "Clint Eastwood dikenal sebagai salah satu ikon Hollywood yang telah…",
+    "media_message_ids": [
+      481
+    ],
     "news_text": "Clint Eastwood dikenal sebagai salah satu ikon Hollywood yang telah…\n🕒 1 jam yang lalu",
     "published_at": "2026-12-23T04:47:26+00:00",
     "shortcode": "DhRzW-2OWGE",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhRzW-2OWGE/",
-    "username": "cretivox"
+    "username": "cretivox",
+    "video_fallback": false
   },
   "713ea830a97f233df11a20e7890c7da448d339564633002b84b9269201cf8629": {
     "caption_original": "tulis di komen siapa yg baru tau juga",
