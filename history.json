@@ -3224,13 +3224,18 @@
   },
   "92dcc43f5a47df67f2a6072b201f283e6f98b02ee4f974bc75261d78fc981588": {
     "caption_original": "gimana menurut kalian?",
+    "followup": "single",
     "headline": "gimana menurut kalian?",
+    "media_message_ids": [
+      485
+    ],
     "news_text": "gimana menurut kalian?\n🕒 2 jam yang lalu",
     "published_at": "2026-12-23T05:44:26+00:00",
     "shortcode": "DhR5-yrGivo",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhR5-yrGivo/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "9341e3687b9ff1e88a5417ea2da5f05729c31223906edba3853a5f63da23bb29": {
     "caption_original": "Cincin dari luxury brand asal Amerika Serikat, Chrome Hearts, menjadi salah satu mas kawin dalam pernikahan @set1awanade dan @gagitusil. Brand yang identik dengan estetika rock dan gothic ini dikenal lewat koleksi jewelry, aksesori, hingga fashion dengan desain silver yang bold dan detail ornamen ikonis. Kali ini, perhiasannya dihadirkan sebagai mas kawin dalam momen sakral pernikahan keduanya.\n\nHappy wedding!💍\n\nVia: @set1awanade, @gagitusil, TT/kent.hadi",
