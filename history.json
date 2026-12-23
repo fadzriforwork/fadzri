@@ -2070,13 +2070,18 @@
   },
   "5ae7102fadbba5dda6978c531e4d39194941b533899c137891aaee09e6bf07b6": {
     "caption_original": "duh mana gw banget lagii 🤩💕",
+    "followup": "single",
     "headline": "duh mana gw banget lagii 🤩💕",
+    "media_message_ids": [
+      504
+    ],
     "news_text": "duh mana gw banget lagii 🤩💕\n🕒 2 jam yang lalu",
     "published_at": "2026-12-23T11:28:00+00:00",
     "shortcode": "DhShQvQRZOC",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhShQvQRZOC/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "5be728f93eba37823b72cd5efb1dec3932c75e284eee907520868fbcc29db118": {
     "caption_original": "Sidang perdana kasus kematian Silva Nur Intania Putri, siswi SMAN 7 Malang, resmi digelar di Pengadilan Negeri Surabaya pada Selasa (22/12). Empat terdakwa yang masih berusia anak menjalani persidangan secara tertutup sesuai ketentuan sistem peradilan pidana anak.\n\nProses persidangan ini turut menjadi sorotan setelah Hotman Paris, kuasa hukum keluarga korban, memprotes pembatasan akses bagi ibu Silva, Mistiani. Hotman sebelumnya menyampaikan bahwa ibu korban berpotensi hanya bisa masuk saat diperiksa sebagai saksi. Di sisi lain, ketentuan sidang tertutup diterapkan untuk melindungi identitas anak yang berhadapan dengan hukum.\n\nSource📹: Kompas, ANTARA News, Detik",
