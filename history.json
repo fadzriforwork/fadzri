@@ -1697,13 +1697,18 @@
   },
   "4f7910f8e21844e4d24b141c9972efb7a315040f31bd1763e8e221911931ff88": {
     "caption_original": "Bangunan bersejarah berusia 121 tahun, Stasiun Bendono berdiri di ketinggian 711 mdpl kini dimanfaatkan menjadi ruang publik dan tempat ngopi. \n\nBerlokasi di Kecamatan Jambu, Kabupaten Semarang, Stasiun Bendono diresmikan sejak 1 Februari 1905 oleh perusahaan kereta api Belanda Netherlandsch-Indische Spoorweg Maatchappij (NISM), sebagai bagian dari jalur Ambara - Secang untuk kereta bergerigi pertama di Indonesia mengangkut hasil perkebunan. \n\nVia: @tinoindra",
+    "followup": "single",
     "headline": "Bangunan bersejarah berusia 121 tahun, Stasiun Bendono berdiri di…",
+    "media_message_ids": [
+      502
+    ],
     "news_text": "Bangunan bersejarah berusia 121 tahun, Stasiun Bendono berdiri di…\n🕒 40 menit yang lalu",
     "published_at": "2026-12-23T13:40:00+00:00",
     "shortcode": "DhSwZ4aEs_C",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhSwZ4aEs_C/",
-    "username": "kulturdomestik"
+    "username": "kulturdomestik",
+    "video_fallback": false
   },
   "5008b28ceaf4a5bcb471410c57b6f26bc13e193b33806c439e0774e27d8a1466": {
     "shortcode": "DhFuth4ErdB",
