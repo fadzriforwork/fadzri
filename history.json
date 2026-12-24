@@ -3022,13 +3022,18 @@
   },
   "7c1cbf2dc688a314dead6fb983b874e3b00178b19838b96eb126b2b35d85e5e7": {
     "caption_original": "Kabar tiga warga Batam yang disebut mengajukan permohonan suntik mati ke pengadilan akibat tekanan ekonomi menjadi sorotan publik. Informasi tersebut turut menyebut ketiganya ingin bertemu Presiden Prabowo untuk menyampaikan kondisi yang mereka hadapi. Namun, kabar ini kemudian dipertanyakan setelah muncul pernyataan bahwa tidak ada permohonan atau gugatan suntik mati yang diajukan ke pengadilan oleh ketiga warga tersebut.\n\nMenanggapi informasi yang beredar, Polda Kepulauan Riau melakukan penyelidikan untuk memastikan kebenaran kabar tersebut. Sementara itu, Pemkot Batam turut mengungkap latar belakang ketiga warga yang dikaitkan dengan pemberitaan ini. Polisi juga mendalami dugaan pemberitaan hoaks agar informasi yang beredar tidak menimbulkan kesalahpahaman di masyarakat.\n\nSource🔎: CNN Indonesia, Tribun News",
+    "followup": "single",
     "headline": "Kabar tiga warga Batam yang disebut mengajukan permohonan suntik mati ke…",
+    "media_message_ids": [
+      509
+    ],
     "news_text": "Kabar tiga warga Batam yang disebut mengajukan permohonan suntik mati ke…\n🕒 33 menit yang lalu",
     "published_at": "2026-12-24T03:44:35+00:00",
     "shortcode": "DhUQ_dfsCD-",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhUQ_dfsCD-/",
-    "username": "cretivox"
+    "username": "cretivox",
+    "video_fallback": false
   },
   "7d13171c44b97820ec89430620627bc03597ab0a9a9a7f1779b35f343b2d45c2": {
     "shortcode": "DhPF82tE58e",
