@@ -2105,13 +2105,18 @@
   },
   "58386be672f8eb105e4c8e942bd9588ca15a19f03b10cd035a9996a36c29fbe1": {
     "caption_original": "Seorang anggota grup Facebook Komunitas Laptop Gaming Indonesia membagikan tampilan karakter Presiden Prabowo Subianto dalam game Grand Theft Auto VI (GTA VI). Mod tersebut menampilkan sosok Prabowo yang mengenakan setelan jas hitam dan berjalan di salah satu sudut kota dalam game.\n\nKalau karakternya seperti ini, kira-kira misi apa yang paling seru dicoba di Vice City?🎮👀\n\nVia: Facebook",
+    "followup": "single",
     "headline": "Seorang anggota grup Facebook Komunitas Laptop Gaming Indonesia membagikan…",
+    "media_message_ids": [
+      518
+    ],
     "news_text": "Seorang anggota grup Facebook Komunitas Laptop Gaming Indonesia membagikan…\n🕒 11 menit yang lalu",
     "published_at": "2026-12-24T08:16:59+00:00",
     "shortcode": "DhUwHhASadQ",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhUwHhASadQ/",
-    "username": "kulturdomestik"
+    "username": "kulturdomestik",
+    "video_fallback": false
   },
   "59f456b5cdcf4014b993356935818a8c0943405ca73b4928fc58cef31a5bfe02": {
     "caption_original": "Dudut memberikan komentar pedas kepada Nikita Mirzani mengenai gaya berpakaian yang dia anggap tidak pantas: \"Orang sudah bosan dengan gaya stylingmu yang gitu-gitu aja, baik itu hijab maupun baju muslim, tidak seharusnya distyling seperti itu, jangan buta dengan undangan ke sana-sini",
