@@ -463,13 +463,18 @@
   },
   "1071c118b6c9c3b5a5f944955c9549482e25a84afdbe8a9516304ac5bb0fb2a0": {
     "caption_original": "Dasari Ramakrishna (36), seorang pria asal Tenali, Andhra Pradesh, India, laporin pacarnya ke polisi setelah ngaku jual ginjal demi bantu lunasin utang ceweknya. Berdasarkan laporan kepolisian, Ramakrishna ngaku dijanjiin bayaran sekitar ₹7 lakh atau 700 ribu rupee lewat perantara. Namun, ia cuman mau nnerima sebagian uang itu dan menyerahkannya kepada sang kekasih buat bayar utang. Setelah transaksi berlangsung, Ramakrishna ngaku ditinggalkan oleh perempuan itu. Laporannya kemudian bikin penyelidikan dugaan perdagangan organ ilegal yang libatin sejumlah perantara dan pihak rumah sakit. Polisi udah berhasil nangkap beberapa orang yang diduga jadi perantara, sementara perempuan yang dilaporkan masih dalam pencarian.\nsc: deccanchronicle.com",
+    "followup": "single",
     "headline": "Dasari Ramakrishna (36), seorang pria asal Tenali, Andhra Pradesh, India…",
+    "media_message_ids": [
+      522
+    ],
     "news_text": "Dasari Ramakrishna (36), seorang pria asal Tenali, Andhra Pradesh, India…\n🕒 20 menit yang lalu",
     "published_at": "2026-12-24T09:53:38+00:00",
     "shortcode": "DhU7SFZTYKR",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhU7SFZTYKR/",
-    "username": "halucymedia"
+    "username": "halucymedia",
+    "video_fallback": false
   },
   "1172214a73cc2ed772176a8af52e0622a3179e8d654ef5fa3a8cd0c62b49b450": {
     "shortcode": "Dg9tYiHk4p3",
