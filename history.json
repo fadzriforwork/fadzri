@@ -5151,13 +5151,18 @@
   },
   "c567751b42a94bcb709d230f0793e232e295e103498dce0a5693997ffcedb3ba": {
     "caption_original": "Congrats kakkk, you deserve it @alin_ojol 🥹\n\nFollow kalii @cretivox\n\nSource 📹: Instagram @alin_ojol",
+    "followup": "single",
     "headline": "Congrats kakkk, you deserve it 🥹",
+    "media_message_ids": [
+      538
+    ],
     "news_text": "Congrats kakkk, you deserve it 🥹\n🕒 6 jam yang lalu",
     "published_at": "2026-12-24T14:00:01+00:00",
     "shortcode": "DhVUEdHRvWV",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhVUEdHRvWV/",
-    "username": "cretivox"
+    "username": "cretivox",
+    "video_fallback": false
   },
   "c6ddb172139149ea062b56cdc85b8d5da18619465929c4a2d7476628718d021a": {
     "caption_original": "Tahun depan, sejumlah film yang pertama kali tayang antara 1980-an hingga 2010-an dijadwalkan kembali ke layar lebar lewat sekuel dan versi barunya. \n\nRentangnya hampir lima dekade, dari Friday the 13th (1980) hingga Spider-Man: Into the Spider-Verse (2018).\n\nFilm apa yang paling lo tunggu? \n\n\n\n[📸 via web/themoviedb.org]",
