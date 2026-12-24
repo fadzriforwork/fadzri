@@ -1572,13 +1572,18 @@
   },
   "470895445c7d87829f94356d7cc68374270d0424c9b65d31e45fd9be212560a7": {
     "caption_original": "kebiasaan mukbang tapi makan seblak 😭",
+    "followup": "single",
     "headline": "kebiasaan mukbang tapi makan seblak 😭",
+    "media_message_ids": [
+      514
+    ],
     "news_text": "kebiasaan mukbang tapi makan seblak 😭\n🕒 32 menit yang lalu",
     "published_at": "2026-12-24T05:40:42+00:00",
     "shortcode": "DhUeJY4h8UY",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhUeJY4h8UY/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "4715a105ae28dcb518358e54a935346a0a244395fbf00a952aba39088b6dd652": {
     "caption_original": "Turning sacred architecture into art. Zahra Mulika, an artist from Ciamis, West Java, captures the beauty of Islamic landmarks such as the Prophet’s Mosque, Raudhah, and the Kaaba through intricate paintings. Starting her artistic journey in fourth grade, Zahra has since gained recognition beyond Indonesia, with one of her artworks even reaching Europe. 🤍🤍🤍🤍🤍🤍🤍😭😭🇮🇩🇮🇩🇮🇩\n[source: @zhramulika]",
