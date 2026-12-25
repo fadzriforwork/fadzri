@@ -6228,13 +6228,18 @@
   },
   "e6561cf19a28a68fc3701c531a916e6837686c6220ee7947f4c770bf6fed6fe9": {
     "caption_original": "Di balik tren thrifting yang terus berkembang, ada persoalan lain yang perlu dilihat. Kementerian Keuangan melalui Direktorat Jenderal Bea dan Cukai mencatat telah melakukan 577 penindakan terhadap peredaran pakaian bekas impor ilegal di berbagai wilayah Indonesia hingga 20 Desember 2026. Total barang yang ditindak diperkirakan mencapai 1.226 ton, dengan nilai sekitar Rp69,07 miliar.\n\nSalah satu penindakan dilakukan melalui operasi gabungan Bea Cukai dan Polri yang berhasil mengungkap pengiriman 10 peti kemas berisi sekitar 2.720 bal pakaian bekas dari Pontianak menuju Pelabuhan Tanjung Priok, dengan perkiraan nilai mencapai Rp21,76 miliar.\n\nTren pakaian bekas menjadi bagian dari gaya berpakaian masyarakat. Namun di sisi lain, peredaran barang impor ilegal juga menjadi persoalan serius bagi pelaku industri lokal yang harus bersaing di tengah tekanan pasar.\n\nVia: kemenkeugoid",
+    "followup": "single",
     "headline": "Di balik tren thrifting yang terus berkembang, ada persoalan lain yang…",
+    "media_message_ids": [
+      560
+    ],
     "news_text": "Di balik tren thrifting yang terus berkembang, ada persoalan lain yang…\n🕒 1 jam yang lalu",
     "published_at": "2026-12-25T12:20:06+00:00",
     "shortcode": "DhXw2gzn7n8",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhXw2gzn7n8/",
-    "username": "kulturdomestik"
+    "username": "kulturdomestik",
+    "video_fallback": false
   },
   "e68c752c5a82bdf7041c5fa3198530dacd53838a5d864667b4246baf490651e3": {
     "followup": "single",
