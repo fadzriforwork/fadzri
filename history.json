@@ -3829,13 +3829,18 @@
   },
   "8afe5316e439c453c87588b3f6a82cda4ba20bcfde523d1ee5cdfb922a082015": {
     "caption_original": "Ternyata sejarah Natal di beberapa tempat gak se-holly jolly itu.",
+    "followup": "single",
     "headline": "Ternyata sejarah Natal di beberapa tempat gak se-holly jolly itu.",
+    "media_message_ids": [
+      558
+    ],
     "news_text": "Ternyata sejarah Natal di beberapa tempat gak se-holly jolly itu.\n🕒 2 menit yang lalu",
     "published_at": "2026-12-25T14:10:19+00:00",
     "shortcode": "DhX9gwemmLT",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhX9gwemmLT/",
-    "username": "cegilera.id"
+    "username": "cegilera.id",
+    "video_fallback": false
   },
   "8b12abbf043453b7644df9e62951edf9cc857af0db0a76cab859723b5636fb90": {
     "shortcode": "Dg944QFkiVO",
