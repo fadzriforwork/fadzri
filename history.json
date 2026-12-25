@@ -2712,13 +2712,18 @@
   },
   "6534a0e615af5df836b89e2208cced60f4b8c16acbb45a895539b34ad1e154ee": {
     "caption_original": "Jeans @uniqlo x @jw_anderson hilang dimaling. 🥲\n\nDi Threads, @/mghaniilman cerita rumahnya di Salemba, Jakarta Pusat, kemasukan maling. Salah satu barang yang katanya ikut dibawa adalah jeans UNIQLO × JW ANDERSON. \n\nAda-ada aja ya musibah😭",
+    "followup": "single",
     "headline": "Jeans x hilang dimaling.",
+    "media_message_ids": [
+      544
+    ],
     "news_text": "Jeans x hilang dimaling.\n🕒 21 menit yang lalu",
     "published_at": "2026-12-25T04:00:01+00:00",
     "shortcode": "DhW3synn49D",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhW3synn49D/",
-    "username": "lique.id"
+    "username": "lique.id",
+    "video_fallback": false
   },
   "65c4c4663bccf982d46de23d6ecf06119c4c243b8c1fbb921825e138bd15dbf4": {
     "caption_original": "gimana menurut kalian?",
