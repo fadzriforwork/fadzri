@@ -4184,13 +4184,18 @@
   },
   "98dac48bbb40a09de343f8b1e1820999b3f9474291a3839df449636ae9bdb781": {
     "caption_original": "Cinta tak mengenal batas! 🇮🇳❤️🇰🇷 Seorang pria India dan pasangannya dari Korea Selatan membuat banyak orang terkesan dengan foto-foto mereka yang menggemaskan. Penampilan cantiknya dalam saree tradisional India menunjukkan dengan indah bagaimana cinta dapat menyatukan dua budaya yang berbeda.\n\nSumber: venom(X)",
+    "followup": "single",
     "headline": "Cinta tak mengenal batas!",
+    "media_message_ids": [
+      565
+    ],
     "news_text": "Cinta tak mengenal batas!\n🕒 6 jam yang lalu",
     "published_at": "2026-12-25T09:58:59+00:00",
     "shortcode": "DhXgs8Kmu-2",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhXgs8Kmu-2/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "9948b681fcf5d5b4661cb97e2b1f9afc7f1c827e60c5b81cbb6c1f90bdf4ea54": {
     "followup": "single",
