@@ -4141,13 +4141,18 @@
   },
   "99e8dc673760c83f5e06ee86b46f4a7c4b821c3e8c7a16f7afbd7d3962923fec": {
     "caption_original": "Berawal dari pertanyaan seorang netizen di Threads yang mencari rekomendasi brand lokal dengan produk yang sepenuhnya diproduksi di Indonesia. Unggahan tersebut kemudian ramai mendapat tanggapan dari sejumlah brand yang turut memperkenalkan produk mereka, mulai dari proses pengerjaan yang melibatkan pengrajin lokal hingga penggunaan material dari dalam negeri.\n\nPunya rekomendasi brand lokal lainnya? Coba tag di komen!👇\n\nVia: Threads",
+    "followup": "single",
     "headline": "Berawal dari pertanyaan seorang netizen di Threads yang mencari…",
+    "media_message_ids": [
+      553
+    ],
     "news_text": "Berawal dari pertanyaan seorang netizen di Threads yang mencari…\n🕒 27 menit yang lalu",
     "published_at": "2026-12-25T09:43:26+00:00",
     "shortcode": "DhXe7ArEbzX",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhXe7ArEbzX/",
-    "username": "kulturdomestik"
+    "username": "kulturdomestik",
+    "video_fallback": false
   },
   "9a2bf172b2682d2a049c3eec74b423eafa7dd3f8a4e64cc5ed1593f5da30457b": {
     "followup": "single",
