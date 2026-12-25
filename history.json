@@ -1111,13 +1111,18 @@
   },
   "2b53606261bf92f8f7a8f088924f33c9883c409b4e80b41158972ca15a41e325": {
     "caption_original": "@ipc.dome baru saja dibuka sebagai Sport Dome sekaligus indoor running track terbesar se Indonesia yang berlokasi di Kemayoran, Jakarta Utara. \n\nDengan lintasan sepanjang kurang lebih 400 meter menggunakan permukaan rubber dan sudah dilengkapi dengan AC, cocok buat yang mau lari tanpa terkena sinar matahari dan kehujanan. \n\nSelain track lari disediakan juga lapangan tenis, padel, hingga alat hybrid training dan work out. Fasilitas lain seperti kursi dan meja, loker, shower room juga bisa digunakan untuk menunjang kenyamanan dan keamanan para pengunjung. \n\nVia: @ipc.dome",
+    "followup": "single",
     "headline": "baru saja dibuka sebagai Sport Dome sekaligus indoor running track…",
+    "media_message_ids": [
+      559
+    ],
     "news_text": "baru saja dibuka sebagai Sport Dome sekaligus indoor running track…\n🕒 5 menit yang lalu",
     "published_at": "2026-12-25T14:07:21+00:00",
     "shortcode": "DhX9IC0EvSe",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhX9IC0EvSe/",
-    "username": "kulturdomestik"
+    "username": "kulturdomestik",
+    "video_fallback": false
   },
   "2bc65f1c479de5188a6fb6aaeb199aedee3d64b1413b42bd60ead9f515e77a7d": {
     "caption_original": "kalian aja gais yang ngomong, aku lagi menjaga lisan 😭",
