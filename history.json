@@ -488,13 +488,18 @@
   },
   "0f9766ced48cb2edf77fdd1165e10a38ad1ff35bc6d568c7fecd4d681e491163": {
     "caption_original": "@ishowspeed bertemu dengan Carmen, member girl group K-pop HEARTS2HEARTS, saat melakukan livestream di Korea Selatan pada 26 Desember 2026. Dalam pertemuannya, Speed sempat menanyakan asal Carmen yang ternyata dari Bali. Keduanya pun langsung ngobrol menggunakan bahasa Indonesia. Bahkan, Speed sempat mengatakan “Aku cinta Indonesia” yang kemudian dibalas Carmen dengan “Aku cinta kamu”. Sampe salting gitu!😂😭\n\nVia: IShowSpeed",
+    "followup": "single",
     "headline": "bertemu dengan Carmen, member girl group K-pop HEARTS2HEARTS, saat…",
+    "media_message_ids": [
+      573
+    ],
     "news_text": "bertemu dengan Carmen, member girl group K-pop HEARTS2HEARTS, saat…\n🕒 1 menit yang lalu",
     "published_at": "2026-12-26T06:01:23+00:00",
     "shortcode": "DhZqKYbuWW3",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhZqKYbuWW3/",
-    "username": "kulturdomestik"
+    "username": "kulturdomestik",
+    "video_fallback": false
   },
   "103c98d684808117d54945ed953725cb54e3587c2da1ff4a5e735fc81342b707": {
     "shortcode": "DhU1POnh5Wr",
