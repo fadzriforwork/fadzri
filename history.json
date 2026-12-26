@@ -5849,13 +5849,18 @@
   },
   "d2f8fb6e6d6ca10e1bd0687c959341d695f4ddce240a640bf06e3d35eddf9ac6": {
     "caption_original": "Boiyen (Yeni Rahmawati) baru saja membuka suara tentang perceraian dengan mantan suaminya, Rully Anggi Akbar, dalam obrolan bersama Desta dan Gofar Hilman. Ia mengungkapkan bahwa mereka bercerai tanpa pernah memiliki hubungan suami istri. Meski demikian, Boiyen mengaku bahwa ia tetap menjalani hidup lajangnya dengan penuh kebahagiaan.\n\nMereka menikah pada 15 November 2025 di ICE BSD, Tangerang Selatan, namun hanya bertahan sekitar dua bulan sebelum Boiyen mengajukan gugatan cerai ke Pengadilan Agama Tigaraksa pada 20 Januari 2026. Persidangan dimulai pada 27 Januari 2026 dan mereka resmi bercerai pada April 2026.\n\nKuasa hukum Boiyen, Anselmus Mallofiks, menjelaskan bahwa perceraian disebabkan oleh hambatan komunikasi, termasuk ketidaktahuan Boiyen tentang masalah hukum yang dihadapi Rully. Boiyen juga menyatakan bahwa tabiat mantan suaminya sulit berubah meskipun sudah diberi kesempatan.",
+    "followup": "single",
     "headline": "Boiyen (Yeni Rahmawati) baru saja membuka suara tentang perceraian dengan…",
+    "media_message_ids": [
+      574
+    ],
     "news_text": "Boiyen (Yeni Rahmawati) baru saja membuka suara tentang perceraian dengan…\n🕒 21 menit yang lalu",
     "published_at": "2026-12-26T05:41:36+00:00",
     "shortcode": "DhZoAwxvuRO",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhZoAwxvuRO/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "d30036a02e420d94a1780f2e141362ba3999fae354f5940b4fc13236287db2db": {
     "followup": "single",
