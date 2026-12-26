@@ -6154,13 +6154,18 @@
   },
   "dcef1bb2703dfcaada8ca6c38b53eb673fc5e5f00aa7f8dd1b1e95d26b906b40": {
     "caption_original": "Ini dia usia brand-brand sportswear ternama di dunia! Ada yang udah 128 tahun, lho. 👀\n\n• Saucony — 128 tahun\n• New Balance & Mizuno — 120 tahun\n• Salomon — 79 tahun\n• PUMA — 78 tahun\n• adidas & ASICS — 77 tahun\n• Reebok — 68 tahun\n• Nike — 62 tahun\n• Under Armour — 30 tahun\n• lululemon — 28 tahun\n• Alo — 19 tahun\n• HOKA — 17 tahun\n• On — 16 tahun\n• SKIMS — 7 tahun\n\nSwipe buat lihat tahun berdirinya. Tahun berapa brand favorit mu lahir? 👇",
+    "followup": "single",
     "headline": "Ini dia usia brand-brand sportswear ternama di dunia!",
+    "media_message_ids": [
+      576
+    ],
     "news_text": "Ini dia usia brand-brand sportswear ternama di dunia!\n🕒 40 menit yang lalu",
     "published_at": "2026-12-26T07:30:01+00:00",
     "shortcode": "DhZ0h9uH42m",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhZ0h9uH42m/",
-    "username": "lique.id"
+    "username": "lique.id",
+    "video_fallback": false
   },
   "ddb048e5b4cbfcc50e5e0250fd1ac6551315d8569c7f4e874565c1d7e0dad3a5": {
     "followup": "single",
