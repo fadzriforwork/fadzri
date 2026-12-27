@@ -3807,13 +3807,18 @@
   },
   "7c49fa0d9c920731021ab5d126fe9a0380e8451371f202fd83a98b0ddd5eaae3": {
     "caption_original": "Si bapak ini awalnya berniat mencari pendamping baru, tapi malah mengalami kejutan yang tidak terduga!\n\nAnaknya sampai terkejut dan tidak bisa menahan tawa setelah membaca percakapan antara bapaknya dan orang yang dicintainya.\n\nTidak seperti yang diharapkan, hubungan mereka tidak berlanjut ke arah yang serius, melainkan berakhir dengan saling memblokir satu sama lain.\n\nDrama cinta para bapak-bapak memang tidak pernah membosankan! Menurutmu, siapa yang paling menarik perhatian dalam percakapan ini?\n\n[📸: anjasrenaldy12]",
+    "followup": "single",
     "headline": "Si bapak ini awalnya berniat mencari pendamping baru, tapi malah mengalami…",
+    "media_message_ids": [
+      611
+    ],
     "news_text": "Si bapak ini awalnya berniat mencari pendamping baru, tapi malah mengalami…\n🕒 1 jam yang lalu",
     "published_at": "2026-12-27T10:29:54+00:00",
     "shortcode": "Dhct1CMml5h",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dhct1CMml5h/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "7d13171c44b97820ec89430620627bc03597ab0a9a9a7f1779b35f343b2d45c2": {
     "shortcode": "DhPF82tE58e",
