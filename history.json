@@ -3857,13 +3857,18 @@
   },
   "799fc7013a9222957f3fa373a25583807773eddeea9cedf074991f063f0336c4": {
     "caption_original": "sakit sih ini jujur 😭",
+    "followup": "single",
     "headline": "sakit sih ini jujur 😭",
+    "media_message_ids": [
+      625
+    ],
     "news_text": "sakit sih ini jujur 😭\n🕒 5 jam yang lalu",
     "published_at": "2026-12-27T14:03:14+00:00",
     "shortcode": "DhdGKGyPhr3",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhdGKGyPhr3/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "79fe26af2a602ac3c9ded74940ef0d8c78b90245c3f6044e6f55444090ba75ab": {
     "shortcode": "DhIchHiktH3",
