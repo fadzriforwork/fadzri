@@ -2810,13 +2810,18 @@
   },
   "6069bf7a4a3fb6a5ce4705126e5fb474173d11cc4328aba646f418e5b9950bcf": {
     "caption_original": "An Indonesian tourist has been sentenced to five days in jail in Singapore after taking an iPhone 15 Pro that was left behind in a restroom at Jewel Changi Airport. The 41-year-old man, identified as Panji Rizki, pleaded guilty to dishonest misappropriation after taking the phone on November 7, 2026. He was fined S$1,800 but will serve five days in prison as he was unable to pay the fine. The phone was recovered through CCTV investigations and returned to its rightful owner.",
+    "followup": "single",
     "headline": "An Indonesian tourist has been sentenced to five days in jail in Singapore…",
+    "media_message_ids": [
+      599
+    ],
     "news_text": "An Indonesian tourist has been sentenced to five days in jail in Singapore…\n🕒 3 menit yang lalu",
     "published_at": "2026-12-27T04:12:58+00:00",
     "shortcode": "DhcCXzazF0B",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhcCXzazF0B/",
-    "username": "folkative"
+    "username": "folkative",
+    "video_fallback": false
   },
   "60b2a170f9ac59aa1553bf495449a466e416cabafb123f2121ebfbfbe47b0042": {
     "shortcode": "Dg64FrvG-sD",
