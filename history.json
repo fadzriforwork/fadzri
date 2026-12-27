@@ -967,13 +967,18 @@
   },
   "206f6ea36b642e863ad76b1f15e80d7f4b12e899a3551c5866ef54e443456c5d": {
     "caption_original": "Kegiatan warga +62 di akhir tahun emang sepadet itu sih. 😮‍💨\n\nBuat yang masih kerja semangat, buat yang udah liburan semoga healingnya lancar. \n\nKalau lo, apa kegiatan tersibuk lo di akhir tahun ini?\n\n\n\n[📸 via @nityazzahra, @lakkunaa, @emirianzaa]",
+    "followup": "single",
     "headline": "Kegiatan warga +62 di akhir tahun emang sepadet itu sih.",
+    "media_message_ids": [
+      604
+    ],
     "news_text": "Kegiatan warga +62 di akhir tahun emang sepadet itu sih.\n🕒 1 jam yang lalu",
     "published_at": "2026-12-27T07:04:27+00:00",
     "shortcode": "DhcWUW0Erd_",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhcWUW0Erd_/",
-    "username": "volix.media"
+    "username": "volix.media",
+    "video_fallback": false
   },
   "2284a5174b834ba2ffcbdb096fdc609a34186a18cb2d02f6f6aeb83ba805f551": {
     "caption_original": "Wrapped tahun ini rame banget di timeline, dan ada beberapa hasil yang susah dilupain. \n\nBener sih, Spotify Wrapped itu cerminan dari jati diri yang sesungguhnya. 😇🙏🏼\n\nCoba deh, lo share hasil Spotify 2026 Wrapped yang paling bikin lo kepikiran sampai sekarang. 👀",
