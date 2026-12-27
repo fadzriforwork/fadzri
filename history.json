@@ -5243,13 +5243,18 @@
   },
   "b20596a7e6d5a91427d81f0155484c398e62e3355b20995fdddd9f7f9aaa434d": {
     "caption_original": "Demi cinta, orang bisa melakukan hal-hal yang tidak biasa dan berisiko. Seperti yang dialami oleh seorang gadis remaja 15 tahun di Assam, India, yang memutuskan untuk menyuntikkan darah pacarnya ke tubuhnya sendiri, meskipun pacarnya telah terdiagnosis positif HIV.\n\nTindakan gadis ini tentu mengejutkan banyak orang, termasuk keluarganya dan masyarakat luas. Berita tentang kasus ini telah menjadi perbincangan hangat di media sosial selama seminggu terakhir, membuat banyak orang terkejut dan prihatin dengan keputusan yang diambil oleh gadis tersebut.",
+    "followup": "single",
     "headline": "Demi cinta, orang bisa melakukan hal-hal yang tidak biasa dan berisiko.",
+    "media_message_ids": [
+      598
+    ],
     "news_text": "Demi cinta, orang bisa melakukan hal-hal yang tidak biasa dan berisiko.\n🕒 11 menit yang lalu",
     "published_at": "2026-12-27T02:02:24+00:00",
     "shortcode": "DhbzvbNvU4m",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhbzvbNvU4m/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "b217c58a378d0162d33b8401d48f5fc190f9f4afba4119d1251cf91971c9a079": {
     "caption_original": "keren banget, ga ada obat sih ini 😭",
