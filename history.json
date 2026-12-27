@@ -4967,13 +4967,18 @@
   },
   "a237bfc92284f65b652c92fca421619ca5681f4cc16c36e777fc7ec5778d4f00": {
     "caption_original": "Jangan sampe ucapan kita justru bikin orang takut buat nyari pertolongan.",
+    "followup": "single",
     "headline": "Jangan sampe ucapan kita justru bikin orang takut buat nyari pertolongan.",
+    "media_message_ids": [
+      614
+    ],
     "news_text": "Jangan sampe ucapan kita justru bikin orang takut buat nyari pertolongan.\n🕒 58 menit yang lalu",
     "published_at": "2026-12-27T13:05:53+00:00",
     "shortcode": "Dhc_murmrz0",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dhc_murmrz0/",
-    "username": "cegilera.id"
+    "username": "cegilera.id",
+    "video_fallback": false
   },
   "a2394620fa9d5a0938cd04cfb17f7e64e998c83e098a59b75dc1f670d433ce49": {
     "followup": "single",
