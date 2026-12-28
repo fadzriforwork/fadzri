@@ -1591,13 +1591,18 @@
   },
   "381c87f935266b24efd8143123d90d533d6b852a459d156face616d159eada56": {
     "caption_original": "Lagi lihat-lihat video konser BTS, malah salfok sama outfit penontonnya. 😭🔥\n\nARMY pada niat banget nyiapin outfit. Ada yang bahkan rela bikin sendiri!\n\nSiapa lagi nih yang outfit-nya seniat ini ke konser BTS? Gas tag orangnya! 👇",
+    "followup": "single",
     "headline": "Lagi lihat-lihat video konser BTS, malah salfok sama outfit penontonnya.",
+    "media_message_ids": [
+      629
+    ],
     "news_text": "Lagi lihat-lihat video konser BTS, malah salfok sama outfit penontonnya.\n🕒 50 menit yang lalu",
     "published_at": "2026-12-28T03:40:49+00:00",
     "shortcode": "DhejzwZH45i",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhejzwZH45i/",
-    "username": "lique.id"
+    "username": "lique.id",
+    "video_fallback": false
   },
   "3829748e38dfcb65193ea191fc679b934988cf13dbd3f071944d910efd936f80": {
     "caption_original": "Once again, Salah Claus comes to spread joy around the globe this Christmas…😂🎅🎄\n\n\n\n[Via @mosalah]",
