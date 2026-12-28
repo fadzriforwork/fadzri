@@ -1067,13 +1067,18 @@
   },
   "248fd4d1b65bb185ca2ae8f733cbb3507737392b9ce37ddf6b0259f559961591": {
     "caption_original": "Gak cocok ya gapapa, gak perlu sampe dihina juga.",
+    "followup": "single",
     "headline": "Gak cocok ya gapapa, gak perlu sampe dihina juga.",
+    "media_message_ids": [
+      648
+    ],
     "news_text": "Gak cocok ya gapapa, gak perlu sampe dihina juga.\n🕒 1 jam yang lalu",
     "published_at": "2026-12-28T13:00:01+00:00",
     "shortcode": "Dhfj4NgmkL8",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dhfj4NgmkL8/",
-    "username": "cegilera.id"
+    "username": "cegilera.id",
+    "video_fallback": false
   },
   "249cabbeccc2b8980c393a8b4e91a35c5762d784b7859eaf9087a94a25e3898b": {
     "shortcode": "DhZxZxtEZZg",
