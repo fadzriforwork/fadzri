@@ -4998,13 +4998,18 @@
   },
   "9a33add342b711a9d6d5bfcf2ed1e5d79cae61536879986e6a84f972fe77032c": {
     "caption_original": "Konser besar seperti BTS World Tour ‘ARIRANG’ di Jakarta berhasil meningkatkan aktivitas ekonomi dan konsumsi di bidang hiburan dan pariwisata.\n\nSementara itu, data dari Otoritas Jasa Keuangan (OJK) hingga Oktober 2026 menunjukkan adanya pertumbuhan pada pembiayaan digital, seperti:\n\nPaylater yang meningkat 24,92% (yoy) dengan total baki debet sebesar Rp32,13 triliun dari 35,5 juta rekening.\n\nPinjaman Daring (Pinjol Legal) yang tumbuh 14,25% (yoy) mencapai Rp106,16 triliun, dengan tingkat wanprestasi (TWP90) sebesar 5,93%.\n\nData ini menunjukkan bahwa masyarakat sangat mengandalkan layanan kredit digital untuk memenuhi berbagai kebutuhan, mulai dari transaksi sehari-hari, akomodasi, hingga konsumsi gaya hidup.",
+    "followup": "single",
     "headline": "Konser besar seperti BTS World Tour ‘ARIRANG’ di Jakarta berhasil…",
+    "media_message_ids": [
+      647
+    ],
     "news_text": "Konser besar seperti BTS World Tour ‘ARIRANG’ di Jakarta berhasil…\n🕒 1 jam yang lalu",
     "published_at": "2026-12-28T13:11:23+00:00",
     "shortcode": "DhflFjGvaNW",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhflFjGvaNW/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "9ade760b1d81ae8d8834e7fb76fff43b0da8a4eebb464ac286e6493e9a4c0a32": {
     "caption_original": "Mulai dari bolu zombie, cumi matcha, hingga sourdough batu, netizen Threads ramai-ramai membagikan kreasi masakan mereka yang punya tampilan tak biasa, bahkan terlihat seperti makanan yang mematikan. Ada yang punya pengalaman serupa?☠️🍳\n\nVia: Threads",
