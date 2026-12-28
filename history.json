@@ -1556,13 +1556,18 @@
   },
   "36af21a4f7d26f07df1af071c77aa22f78773282a0ea024b7a97e17f84cebe12": {
     "caption_original": "ARMY berusia 63 tahun ini nekat hadir ke konser BTS di Jakarta tanpa tiket! Pudjiastuti, seorang ARMY asal Jakarta, muncul dalam liputan CNN Indonesia bersama ARMY lainnya. Ia mengungkapkan bahwa lagu \"Who\" dari Jimin sangat membantunya selama proses pemulihan. Melihat semangatnya yang luar biasa pada usia 63 tahun, sungguh mengharukan! \n\nApakah kalian tahu ada ARMY lain dengan kisah yang tak kalah menyentuh di konser ini? Bagikan cerita kalian!",
+    "followup": "single",
     "headline": "ARMY berusia 63 tahun ini nekat hadir ke konser BTS di Jakarta tanpa tiket!",
+    "media_message_ids": [
+      626
+    ],
     "news_text": "ARMY berusia 63 tahun ini nekat hadir ke konser BTS di Jakarta tanpa tiket!\n🕒 49 menit yang lalu",
     "published_at": "2026-12-28T01:31:14+00:00",
     "shortcode": "DheU-sDmLEr",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DheU-sDmLEr/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "36faf5fed6d3e548f5c8256127f856652c1de56fce0d1e299b8b8e2add6dd16e": {
     "shortcode": "DhHT_hllAUz",
