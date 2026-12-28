@@ -1336,13 +1336,18 @@
   },
   "296497f4fb92a850b7f0a699af8b1ca8c301a26224b79b3a1a616f9338af3d83": {
     "caption_original": "Seorang petugas Pemadam Kebakaran (DAMKAR) bernama Septian Dwi membagikan kisah bagaimana membentuk dan mempersiapkan fisik untuk memantaskan diri dengan seragam dan pekerjaannya melalui video yang dia unggah pada akun pribadinya @septian.amd\n\nBukan hanya membangun penampilan fisik, tetapi Septian juga mempersiapkan kekuatan mental, kemampuan, pengentahuan, dan kesiapannya menghadapi berbagai situasi. Pilihannya untuk fokus dalam berproses menjadi tanggungjawab setelah menyadari banyak celah yang harus dia benahi agar lebih siap di masa depan. \n\nVia: @septian.amd",
+    "followup": "single",
     "headline": "Seorang petugas Pemadam Kebakaran (DAMKAR) bernama Septian Dwi membagikan…",
+    "media_message_ids": [
+      654
+    ],
     "news_text": "Seorang petugas Pemadam Kebakaran (DAMKAR) bernama Septian Dwi membagikan…\n🕒 7 jam yang lalu",
     "published_at": "2026-12-28T12:44:13+00:00",
     "shortcode": "Dhfh_szn2sf",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dhfh_szn2sf/",
-    "username": "kulturdomestik"
+    "username": "kulturdomestik",
+    "video_fallback": false
   },
   "2b1b89791d30a488dbf9a3cdb47ab2a08949804546c8387aa8b0a5f9acd9625e": {
     "caption_original": "Kalau atlet diminta bawa nama daerah, siapa yang bantu mereka sampai ke tempat tanding?\n\n@vicious_pain cerita kalau mereka yang membiayai tiket pesawat rider skateboard mereka buat berangkat ke Kejurnas \"Piala Ibu Negara\" 2026. Menurut versi yang dibagikan brand lokal ini, ada pihak yang meminta rider membawa nama daerah dan organisasi, sementara dukungan untuk keberangkatannya datang dari @vicious_pain. Situasi itu bahkan sempat bikin ridernya kepikiran buat batal berangkat.\n\nGimana menurut kalian nih?",
