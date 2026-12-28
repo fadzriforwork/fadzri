@@ -833,13 +833,18 @@
   },
   "1ca9df2d41e8dc06b8b9e3fd3960ed2c3deb67e0350181a93fa10db06652a5b9": {
     "caption_original": "Yaaa klo hujan ya begini😪\n\nHari-hari benerin earphone mbulet😑",
+    "followup": "single",
     "headline": "Yaaa klo hujan ya begini😪",
+    "media_message_ids": [
+      628
+    ],
     "news_text": "Yaaa klo hujan ya begini😪\n🕒 52 detik yang lalu",
     "published_at": "2026-12-28T04:30:01+00:00",
     "shortcode": "DhepiwvH0U-",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhepiwvH0U-/",
-    "username": "lique.id"
+    "username": "lique.id",
+    "video_fallback": false
   },
   "1cb9024e6d9b17d1fae5c3fc75e8e3174f18538b8b5176aec295396a5e123243": {
     "followup": "single",
