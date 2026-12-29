@@ -7918,13 +7918,18 @@
   },
   "e5ff5a9d87c5eb1dc4e85a13a1ba4083ab7412593c81240775a293133a9d6993": {
     "caption_original": "Ini menarik banget kalo dipikir-pikir.",
+    "followup": "single",
     "headline": "Ini menarik banget kalo dipikir-pikir.",
+    "media_message_ids": [
+      684
+    ],
     "news_text": "Ini menarik banget kalo dipikir-pikir.\n🕒 1 jam yang lalu",
     "published_at": "2026-12-29T11:00:02+00:00",
     "shortcode": "Dhh65Cjmp20",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dhh65Cjmp20/",
-    "username": "cegilera.id"
+    "username": "cegilera.id",
+    "video_fallback": false
   },
   "e6007a67b6ebf3e0bd1d1fb6d4324b2091890095f25c4be97707752df336e130": {
     "caption_original": "Orang-orang udah pada cuti ya? 😳\n\nFollow kalii @cretivox",
