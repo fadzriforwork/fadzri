@@ -2262,13 +2262,18 @@
   },
   "452434bcf58eba48eaffa5b03460bac29d085ac8f6a1e8666c1b36f9d310f7a9": {
     "caption_original": "jadi pengen jualan disana \n\nsc: X/InfoTanpaJeda",
+    "followup": "single",
     "headline": "jadi pengen jualan disana",
+    "media_message_ids": [
+      691
+    ],
     "news_text": "jadi pengen jualan disana\n🕒 2 jam yang lalu",
     "published_at": "2026-12-29T11:34:10+00:00",
     "shortcode": "Dhh-sgvTo9F",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dhh-sgvTo9F/",
-    "username": "halucymedia"
+    "username": "halucymedia",
+    "video_fallback": false
   },
   "453acb4dc80a92b95518ee0f29e519c14f3cac66430404e78461a6ec81451633": {
     "caption_original": "Hanya 96 jam setelah dirilis, GPT-6.3 Astra sudah membuat orang-orang terkesan.\n\nDari merekonstruksi dokumen yang terlipat dan mengidentifikasi mobil yang lewat hingga mencoba memprediksi lemparan dadu, membaca bibir, dan mendeteksi kebohongan, pengguna menguji Astra dengan cara-cara yang belum pernah ada sebelumnya.\n\nEksperimen-eksperimen awal ini menawarkan wawasan menarik tentang apa yang bisa dilakukan oleh kecerdasan buatan multimodal, mendorong batas-batas bagaimana kita berinteraksi dengan teknologi dan dunia sekitar kita.",
