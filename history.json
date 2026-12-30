@@ -3265,13 +3265,18 @@
   },
   "5b9e81e1b52ffdd98a28a0fcc10f31d8bd0e19fafe6e10f0bc95ab2e1d027778": {
     "caption_original": "Wajah Voldemort di film Harry Potter awalnya dirancang jauh lebih seram dari yang selama ini kita lihat. \n\nDari gambar rancangan awalnya, tampilan penjahat utama itu terlihat begitu menyeramkan seperti sosok dalam mimpi buruk.\n\nNamun, pembuat film memutuskan untuk membatalkan desain tersebut. Mereka menilai tampilannya terlalu menakutkan dan khawatir bisa membuat penonton anak-anak trauma.\n\nSebagai gantinya, mereka memilih tampilan Voldemort yang pucat dan mirip hantu seperti yang akhirnya muncul di film.",
+    "followup": "single",
     "headline": "Wajah Voldemort di film Harry Potter awalnya dirancang jauh lebih seram…",
+    "media_message_ids": [
+      712
+    ],
     "news_text": "Wajah Voldemort di film Harry Potter awalnya dirancang jauh lebih seram…\n🕒 1 jam yang lalu",
     "published_at": "2026-12-30T07:13:20+00:00",
     "shortcode": "DhkFuAwkvau",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhkFuAwkvau/",
-    "username": "btgfeed"
+    "username": "btgfeed",
+    "video_fallback": false
   },
   "5bca973d6bfb1ce675de45c3034a8f4cfe3671f36a53354d2cbace049d4c80be": {
     "shortcode": "DhemTqhHzIK",
