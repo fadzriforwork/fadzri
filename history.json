@@ -5900,13 +5900,18 @@
   },
   "a19b8e5202c6934deaac47748150a333ba376a5f65f4f55e1d38bf65cbaca5d4": {
     "caption_original": "Konser BTS Day 3 di Jakarta jadi momen spesial bagi ARMY karena turut diwarnai perayaan ulang tahun Kim Taehyung alias V. Meski ulang tahunnya jatuh pada 30 Desember, para penggemar sudah lebih dulu merayakannya di momen konser pada 29 Desember.\n\nMomen istimewa ini dirayakan oleh ARMY, bukan cuma di dalam venue, tetapi juga di area luar konser. Suasana penuh antusiasme terlihat dari para penggemar yang ikut merayakan hari spesial sang idola. Selamat ulang tahun, Taehyung!\n\nSource 📹: Threads @vaneshaptry neomu9iyowo, @btsbase7ina Instagram @update7.bts",
+    "followup": "single",
     "headline": "Konser BTS Day 3 di Jakarta jadi momen spesial bagi ARMY karena turut…",
+    "media_message_ids": [
+      705
+    ],
     "news_text": "Konser BTS Day 3 di Jakarta jadi momen spesial bagi ARMY karena turut…\n🕒 1 jam yang lalu",
     "published_at": "2026-12-30T02:59:50+00:00",
     "shortcode": "DhjotVDG2vi",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhjotVDG2vi/",
-    "username": "cretivox"
+    "username": "cretivox",
+    "video_fallback": false
   },
   "a19e7af0f0dba88d823fbaff6d28eb3d0abf2a28f8981b45a977002d848054b1": {
     "shortcode": "DhPF6AIE4tZ",
