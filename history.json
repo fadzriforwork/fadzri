@@ -454,6 +454,11 @@
     "username": "lique.id",
     "video_fallback": false
   },
+  "0b7f5d589d4e02db37e621c2fe9ec344421aefc13893dbda4713490699f2d116": {
+    "shortcode": "DhkLFzYmyOv",
+    "state": "skipped_ad",
+    "url": "https://www.instagram.com/p/DhkLFzYmyOv/"
+  },
   "0b93ccab3cd02fa2e57a0d399cc612c5098582e171f24befcdd47febaaa74322": {
     "followup": "single",
     "media_message_ids": [
