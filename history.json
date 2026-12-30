@@ -4612,13 +4612,18 @@
   },
   "79e7baf4d62486209ac2dd1f49b68f83c3bbf909b5db321684503fb59b0d30a1": {
     "caption_original": "Animator Indonesia dibalik karya animasi Si Nopal curhat di threads perihal maraknya animasi AI yang dibuat secara instan dan masif. Begitu juga elera netizen yang menikmati konten animasi AI akan berdampak pada karya animasi lain yang dibuat tanpa bantuan AI menjadi semakin tertutup.\n\nDirinya juga mengaku kesulitan sampai begadang dan mati-matian untuk menyamakan jangkauan konten animasi AI, dan meminta adanya kebijakan yang jelas sebelum animasi lokal Indonesia asli semakin tenggelam. \n\nVia: Threads/@si_nopal",
+    "followup": "single",
     "headline": "Animator Indonesia dibalik karya animasi Si Nopal curhat di threads…",
+    "media_message_ids": [
+      723
+    ],
     "news_text": "Animator Indonesia dibalik karya animasi Si Nopal curhat di threads…\n🕒 1 jam yang lalu",
     "published_at": "2026-12-30T12:47:54+00:00",
     "shortcode": "DhksAc6lqp7",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhksAc6lqp7/",
-    "username": "kulturdomestik"
+    "username": "kulturdomestik",
+    "video_fallback": false
   },
   "79fe26af2a602ac3c9ded74940ef0d8c78b90245c3f6044e6f55444090ba75ab": {
     "shortcode": "DhIchHiktH3",
