@@ -8575,13 +8575,18 @@
   },
   "ef0e57da8e611600037183dbb1bdd013c29f0989cefc1183672c13c642f0295c": {
     "caption_original": "Amid the viral “Oh Miskin Ini” trend on Threads, Sandiaga Uno offered a different perspective through his own post. Rather than joining in on the mockery, he took the opportunity to remember his wife, Nur Asia, who once sold all her jewelry to help fund their business during the 1998 economic crisis. He wrapped up his post with a simple yet heartfelt line: “Oh, this is my wife.” A reminder of the person who stood by his side and supported him when they were building everything from the ground up. 🥺🥺🥺🤍🤍🤍🤍🤍🤍\n[Credit: Threads/@sandiuno]",
+    "followup": "single",
     "headline": "Amid the viral “Oh Miskin Ini” trend on Threads, Sandiaga Uno offered a…",
+    "media_message_ids": [
+      701
+    ],
     "news_text": "Amid the viral “Oh Miskin Ini” trend on Threads, Sandiaga Uno offered a…\n🕒 5 menit yang lalu",
     "published_at": "2026-12-30T04:17:18+00:00",
     "shortcode": "DhjxkqKE5Ue",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhjxkqKE5Ue/",
-    "username": "folkative"
+    "username": "folkative",
+    "video_fallback": false
   },
   "ef80490cb5199b3b8bd9068b13dc9373582178f5a6bb5b942ece4f681b73b8fb": {
     "followup": "single",
