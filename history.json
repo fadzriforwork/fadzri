@@ -4267,13 +4267,18 @@
   },
   "6f2457475a6391b22e1b139e062994e3d8c0ffa535be922b2b1e0ec328602a60": {
     "caption_original": "banyak yang pelru dibahas ini, terlalu random memang kakak ini 😭\n\n[📹: chikuwacheesebkl]",
+    "followup": "single",
     "headline": "banyak yang pelru dibahas ini, terlalu random memang kakak ini 😭",
+    "media_message_ids": [
+      750
+    ],
     "news_text": "banyak yang pelru dibahas ini, terlalu random memang kakak ini 😭\n🕒 1 jam yang lalu",
     "published_at": "2026-12-31T10:22:06+00:00",
     "shortcode": "DhnACn-PEZA",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhnACn-PEZA/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "6f39f09e5f0998f53311e2683d1445d1b20a165afbedb65f091912d0bf07f253": {
     "shortcode": "DhKB8_DmLX8",
