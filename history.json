@@ -381,13 +381,18 @@
   },
   "0907407f60f43e96b341abdba6694e8104eb3579e49aa89d85ca5d1c5db8dcf3": {
     "caption_original": "Pemerintah Sulawesi Tenggara mengajak semua warga untuk bergabung dalam perayaan Malam Tahun Baru 2027 yang diselenggarakan oleh Dinas Komunikasi dan Informatika. Acara ini akan berlangsung di Pelataran Eks MTQ Kendari pada 31 Desember 2026, pukul 21.00-00.00 WITA, dan terbuka untuk umum.\n\nMelalui akun media sosial resmi diskominfosultra, panitia mengumumkan bahwa penyanyi Ghea Youbi akan menjadi bintang tamu utama yang akan menghibur para hadirin. Selain musik, acara ini juga akan menyajikan nuansa religius dan mendukung pemberdayaan ekonomi masyarakat.\n\nAcara ini akan diisi dengan berbagai kegiatan, termasuk Dzikir Akbar dan Doa Bersama untuk menyambut tahun baru, hiburan seni dari artis ibu kota, serta Bazar UMKM yang menampilkan produk dari pelaku usaha lokal Sulawesi Tenggara.",
+    "followup": "single",
     "headline": "Pemerintah Sulawesi Tenggara mengajak semua warga untuk bergabung dalam…",
+    "media_message_ids": [
+      744
+    ],
     "news_text": "Pemerintah Sulawesi Tenggara mengajak semua warga untuk bergabung dalam…\n🕒 2 jam yang lalu",
     "published_at": "2026-12-31T06:05:36+00:00",
     "shortcode": "DhmiwxemG5b",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhmiwxemG5b/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "092d9e055bcf191275fdbcfbc2330325119d39c0525170c6a95bde4239ad2aa1": {
     "caption_original": "Pesawat Pelita Air IP213 rute Surabaya–Jakarta mengalami insiden asap dan kobaran api di kabin pada Kamis (24/12). Sekitar 10 menit setelah lepas landas, asap muncul dari perangkat berbaterai lithium di kompartemen bagasi kabin. Api sempat dipadamkan, tetapi kembali muncul hingga penumpang meminta pesawat kembali ke Bandara Juanda. Pesawat akhirnya mendarat dengan selamat dan 162 penumpang selamat.\n\nInsiden tersebut diduga dipicu baterai lithium yang mengalami gangguan hingga terbakar. Fenomena thermal runaway dapat menyebabkan suhu baterai meningkat tak terkendali dan memicu api. Pelita Air menyatakan akan melakukan investigasi serta menyediakan opsi reschedule dan refund bagi penumpang terdampak.\n\nSource🔎: Kumparan, Detik.\nSource📹: @Michellelinks, @Chatlinetheresia, dan @Pelitaair di Threads.",
