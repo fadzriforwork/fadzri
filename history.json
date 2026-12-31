@@ -4902,13 +4902,18 @@
   },
   "7a459d3307f085f450296b3844931af995843c22923682f80d9c5d39976a16aa": {
     "caption_original": "Janji tahun ini gak ngomong doang deh. Makanya kita mulai dari yang simple-simple aja dulu. 😇🙏🏼",
+    "followup": "single",
     "headline": "Janji tahun ini gak ngomong doang deh.",
+    "media_message_ids": [
+      762
+    ],
     "news_text": "Janji tahun ini gak ngomong doang deh.\n🕒 58 menit yang lalu",
     "published_at": "2026-12-31T17:05:01+00:00",
     "shortcode": "DhnuQ2IEtIv",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhnuQ2IEtIv/",
-    "username": "volix.media"
+    "username": "volix.media",
+    "video_fallback": false
   },
   "7a50358d375f90fadef4d3874a292df68017a163c759bc301d49e218a95a7e74": {
     "shortcode": "DhCYIa_lFu5",
