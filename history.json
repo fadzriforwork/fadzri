@@ -7032,13 +7032,18 @@
   },
   "bb5c821baeb1850ec92434cae8e9a7e90ba88c66ffe1ab4f4d94cc31f92867a4": {
     "caption_original": "Buat kalian yang mau bikin brand fashion, ini dia 7 istilah yang bakal sering kalian temuin. 👀\n\nLanjut ke Part 2! Kali ini kita bahas yang basic dulu, kayak colorway pas milih warna produk, lookbook buat ngenalin koleksi, sampai restock pas stok mulai habis.\n\nAda istilah fashion lain yang menurut kalian orang perlu tahu juga? Share di komen dan jangan lupa save kalau butuh! 👇",
+    "followup": "single",
     "headline": "Buat kalian yang mau bikin brand fashion, ini dia 7 istilah yang bakal…",
+    "media_message_ids": [
+      742
+    ],
     "news_text": "Buat kalian yang mau bikin brand fashion, ini dia 7 istilah yang bakal…\n🕒 25 menit yang lalu",
     "published_at": "2026-12-31T08:00:04+00:00",
     "shortcode": "Dhmv4tmHz-T",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dhmv4tmHz-T/",
-    "username": "lique.id"
+    "username": "lique.id",
+    "video_fallback": false
   },
   "bb6253efd22649bdc2ab0c4b3c3d68d2ee83686f15057209a5e358221d0b9083": {
     "shortcode": "Dhaz3TNzKOH",
