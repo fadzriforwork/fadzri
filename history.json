@@ -5836,13 +5836,18 @@
   },
   "99fd04f0b1c667dc948f58756a960739cde041a00a41dd7c6e9c19e54861fb0b": {
     "caption_original": "Pemuda ini mengundang warga Threads untuk bergabung dalam rombongan besan dan membawa hantaran di pernikahannya yang digelar di Jatibening Baru, Bekasi, karena hanya tiga orang dari keluarganya di Semarang yang bisa hadir. Ia bahkan belum bisa membayar mereka, dengan berujar \"Jangan sarapan duluu biar nanti dikenyanginn kakakk\". Namun, beberapa netizen benar-benar hadir pada Sabtu (26/12/2026) pagi, membawa hantaran, dan berfoto bersama pengantin di pelaminan.",
+    "followup": "single",
     "headline": "Pemuda ini mengundang warga Threads untuk bergabung dalam rombongan besan…",
+    "media_message_ids": [
+      736
+    ],
     "news_text": "Pemuda ini mengundang warga Threads untuk bergabung dalam rombongan besan…\n🕒 24 menit yang lalu",
     "published_at": "2026-12-31T03:57:12+00:00",
     "shortcode": "DhmUEUWmMAP",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhmUEUWmMAP/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "9a2bf172b2682d2a049c3eec74b423eafa7dd3f8a4e64cc5ed1593f5da30457b": {
     "followup": "single",
