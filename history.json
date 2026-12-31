@@ -6803,13 +6803,18 @@
   },
   "b0b3131f7290542682e6ba67880f1b21c0d7fb20d466559ff4cdcf94e7caa43a": {
     "caption_original": "Sebelum ngecap macem-macem, coba lo pelajarin dulu.",
+    "followup": "single",
     "headline": "Sebelum ngecap macem-macem, coba lo pelajarin dulu.",
+    "media_message_ids": [
+      741
+    ],
     "news_text": "Sebelum ngecap macem-macem, coba lo pelajarin dulu.\n🕒 1 jam yang lalu",
     "published_at": "2026-12-31T05:00:01+00:00",
     "shortcode": "DhmbSdvj0wf",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhmbSdvj0wf/",
-    "username": "cegilera.id"
+    "username": "cegilera.id",
+    "video_fallback": false
   },
   "b0d94a5aaacf8781b130d29ac2158ab1ca3edfb9aadbc0f6a0141e5a4d889942": {
     "shortcode": "Dg9qoM3FNHV",
