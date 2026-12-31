@@ -1901,13 +1901,18 @@
   },
   "314320ef12ec9a3dc8d20eee7e2003c6073ac9d6ac32b1d6d7ea04c78079fab9": {
     "caption_original": "@ishowspeed resmi akan kunjungi Indonesia setelah menyelesaikan streaming malam tahun barunya di Dubai. Hal tersebut dikonfirmasi langsung oleh kameramen ishowspeed yaitu Slipz di X, yang membalas sebuah postingan yang mengomentari tayangan streaming ishowspeed selanjutnya ternyata ke dilanjutkan ke Dubai dulu dan bukan langsung ke Indonesia dengan menuliskan “Dw we will be there soon haha”.\n\nVia: IShowSpeed X/txtdaripodcast/slipz",
+    "followup": "single",
     "headline": "resmi akan kunjungi Indonesia setelah menyelesaikan streaming malam tahun…",
+    "media_message_ids": [
+      749
+    ],
     "news_text": "resmi akan kunjungi Indonesia setelah menyelesaikan streaming malam tahun…\n🕒 1 jam yang lalu",
     "published_at": "2026-12-31T10:45:38+00:00",
     "shortcode": "DhnCz22n8ME",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhnCz22n8ME/",
-    "username": "kulturdomestik"
+    "username": "kulturdomestik",
+    "video_fallback": false
   },
   "3155dc5d1cf18f8983f4f13f7615564349435ea1e5d0d790c2a4f60eac0882c7": {
     "caption_original": "Izin adalah hak,\nalasan adalah seni.",
