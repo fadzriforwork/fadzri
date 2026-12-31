@@ -4812,13 +4812,18 @@
   },
   "7b179874422178f8dc14ec8ec8bd3a6d79af3174a0614a54e496b65a607c7c9f": {
     "caption_original": "Untuk semua warga Indonesia yang sepanjang tahun ini kehilangan rumah, orang-orang tersayang, atau rasa aman, terima kasih sudah bertahan sejauh ini. Kalian sudah melewati banyak hal yang nggak mudah.\n\nTerima kasih juga untuk para relawan, petugas, dan warga yang terus saling membantu dan menjaga di tengah masa-masa sulit. Untuk keluarga yang kehilangan orang tersayang, doa kami selalu menyertai kalian.\n\nSemoga 2027 membawa lebih banyak kabar baik, memberi ruang untuk pulih, dan menjadi awal yang lebih baik bagi mereka yang masih berjuang untuk kembali membangun hidupnya.🤍🇮🇩\n\n[📸 via Dok. BNPB & Dok. Badan Geologi PVMBG]",
+    "followup": "single",
     "headline": "Untuk semua warga Indonesia yang sepanjang tahun ini kehilangan rumah…",
+    "media_message_ids": [
+      748
+    ],
     "news_text": "Untuk semua warga Indonesia yang sepanjang tahun ini kehilangan rumah…\n🕒 1 jam yang lalu",
     "published_at": "2026-12-31T09:00:05+00:00",
     "shortcode": "Dhmv9QUhCrr",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dhmv9QUhCrr/",
-    "username": "volix.media"
+    "username": "volix.media",
+    "video_fallback": false
   },
   "7b411632cdd1f7440abeddd5954974fde7f37cbb7d8c1502813932bbc4b58eda": {
     "caption_original": "Polri jadi pihak yang paling banyak diadukan masyarakat ke Komnas HAM sepanjang Januari-November 2026, dengan 662 aduan. Di urutan berikutnya ada korporasi dengan 376 aduan.\n\n\"Pihak yang paling banyak diadukan yaitu Polri sebanyak 662,\" kata Ketua Komnas HAM Anis Hidayah dalam dokumen Catatan Kritis Situasi HAM.\n\nSecara keseluruhan, Komnas HAM menerima 2.416 aduan dari berbagai pihak. Hak memperoleh keadilan jadi yang paling banyak diadukan dengan 792 aduan, disusul hak atas kesejahteraan 744 aduan dan hak atas rasa aman 337 aduan.\n\nGimana menurut lo?👀\n\n \n\n[📸 ANTARA FOTO/Rahmad/YU]",
