@@ -8001,13 +8001,18 @@
   },
   "cd80060f7a9aaaf6846a736adc94240a44904dcaaaeb094f923f4f7582651998": {
     "caption_original": "Kabar bahagia datang dari Dita Karang, mantan anggota Secret Number asal Indonesia, yang resmi dilamar kekasihnya, Jun Curry Ahn, seorang pemain biola sekaligus YouTuber Korea-Amerika.\n\nMomen romantis tersebut dibagikan melalui unggahan kolaborasi Instagram pada Kamis (31/12/2026). Dalam foto yang dibagikan, Jun terlihat melamar Dita di Grounds For Sculpture.\n\nDita turut menuliskan kalimat “I’ll be yours” dalam unggahannya. Kabar pertunangan ini langsung dibanjiri ucapan selamat dan doa dari warganet.\n\nSelamat untuk Dita dan Jun!",
+    "followup": "single",
     "headline": "Kabar bahagia datang dari Dita Karang, mantan anggota Secret Number asal…",
+    "media_message_ids": [
+      751
+    ],
     "news_text": "Kabar bahagia datang dari Dita Karang, mantan anggota Secret Number asal…\n🕒 2 jam yang lalu",
     "published_at": "2026-12-31T09:18:48+00:00",
     "shortcode": "Dhm431tmDp_",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/Dhm431tmDp_/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "cdbe0355cdac5278a95d201561342dd19a535b928c784bbfbc5e382b8af4a935": {
     "caption_original": "Apa barang berukuran besar yang pernah kalian temui? Coba komen!👇\n\nVia: Threads",
