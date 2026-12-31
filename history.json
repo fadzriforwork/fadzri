@@ -9495,13 +9495,18 @@
   },
   "ed2b6f45e21c354fa5f9f7334b539bce6fe31d7253f18f99d7e0ad3504076f84": {
     "caption_original": "Selamat tahun baru gengs!🥳\n\nInget yak udah 2027 nih, jangan salah-salah ngisi tanggal👀",
+    "followup": "single",
     "headline": "Selamat tahun baru gengs!🥳",
+    "media_message_ids": [
+      763
+    ],
     "news_text": "Selamat tahun baru gengs!🥳\n🕒 1 jam yang lalu",
     "published_at": "2026-12-31T17:00:04+00:00",
     "shortcode": "DhntsHJkh0x",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhntsHJkh0x/",
-    "username": "volix.media"
+    "username": "volix.media",
+    "video_fallback": false
   },
   "ed3936d5c2da47084765307538513990c0c4fd63d9917847b920426c89408761": {
     "shortcode": "DhAdX_ehX3U",
