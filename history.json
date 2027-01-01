@@ -5834,13 +5834,18 @@
   },
   "917066a9b5f8d84b4f954055ad850cc1f478d2296bbb7cd0d85de88d71fd26c7": {
     "caption_original": "Sejumlah artis dan influencer membagikan komitmen mereka untuk berhenti merokok, bahkan ada yang sudah lebih dulu berhasil meninggalkan kebiasaan tersebut. Lewat pengalaman dan cerita yang mereka bagikan, para figur publik ini turut mengajak masyarakat untuk mulai menjalani hidup lebih sehat tanpa rokok.\n\nAjakan tersebut juga banyak mendapat respons positif. Banyak orang ikut membagikan keinginan dan komitmen mereka untuk berhenti merokok. Semoga semakin banyak yang terinspirasi untuk mengambil langkah serupa!\n\nSource📷: Threads @Irwandiferry, @Dr.tirta, @Mister.aloy, @giapratamamd, @fiersabesari, sakasemara, dan @fbaharudin_09",
+    "followup": "single",
     "headline": "Sejumlah artis dan influencer membagikan komitmen mereka untuk berhenti…",
+    "media_message_ids": [
+      781
+    ],
     "news_text": "Sejumlah artis dan influencer membagikan komitmen mereka untuk berhenti…\n🕒 7 menit yang lalu",
     "published_at": "2027-01-01T11:53:32+00:00",
     "shortcode": "DhpvX_JmKqC",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhpvX_JmKqC/",
-    "username": "cretivox"
+    "username": "cretivox",
+    "video_fallback": false
   },
   "917f4e29133eac3ef29b6758d8f0b94b629fb28425a17fa51dcef6ce9547726a": {
     "shortcode": "Dg43aTjSepn",
