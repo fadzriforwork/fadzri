@@ -8849,13 +8849,18 @@
   },
   "d9968514b731de06281c8b6476a71d4b5b54680bb0f0e350b6e55a8b5384ce91": {
     "caption_original": "ga kebayang sakitnya gimana 😭\n\n[📸: indrasihombingofficial]",
+    "followup": "single",
     "headline": "ga kebayang sakitnya gimana 😭",
+    "media_message_ids": [
+      780
+    ],
     "news_text": "ga kebayang sakitnya gimana 😭\n🕒 4 jam yang lalu",
     "published_at": "2027-01-01T05:55:39+00:00",
     "shortcode": "DhpGa2lGDlV",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhpGa2lGDlV/",
-    "username": "feelsgood.id_"
+    "username": "feelsgood.id_",
+    "video_fallback": false
   },
   "d9972cc160619a7be28d7af85142c850d5b95789c969e2f6621d60b0ce5b553e": {
     "caption_original": "Dari menebak angka dadu di balik gelas hingga menebak PIN HP dari gerakan jari, AI kini bisa membaca banyak hal hanya dari rekaman video.\n\nOpenAI merilis GPT-6.3 Astra pada 11 Desember 2026. Astra bisa memproses suara dan video secara langsung, dan kemampuan itu yang dipakai di uji coba dalam carousel ini. Model ini sudah tersedia di ChatGPT dan Codex untuk pengguna Plus, Pro, Business, Edu, dan Enterprise, serta lewat API untuk developer.\n\nDemo melacak bola tenis dan mengubah model 3D datang langsung dari OpenAI. Sementara itu, uji coba menebak dadu dan PIN HP diunggah pihak lain di X, jadi klaimnya masih perlu dibuktikan lewat pengujian independen.\n\nMenurut lo, kemampuan mana yang paling berguna, dan mana yang bikin khawatir?👀\n\n[📸 via X/@timbidefi, X/@Intelligence_ai, X/@OpenAI & web/openai.com]",
