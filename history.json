@@ -973,13 +973,18 @@
   },
   "1603e246f2519d59de363a3d0733b14fcf4ea4eb63ba79f7a392c991bc078acd": {
     "caption_original": "Mereka yang berkarya, orang lain yang dipuja. Miris, ya.",
+    "followup": "single",
     "headline": "Mereka yang berkarya, orang lain yang dipuja.",
+    "media_message_ids": [
+      770
+    ],
     "news_text": "Mereka yang berkarya, orang lain yang dipuja.\n🕒 24 menit yang lalu",
     "published_at": "2027-01-01T08:00:42+00:00",
     "shortcode": "DhpWYwZGkWO",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhpWYwZGkWO/",
-    "username": "cegilera.id"
+    "username": "cegilera.id",
+    "video_fallback": false
   },
   "17810efac2cc1c41cef4cda25b6310156ce2dfe0bb7b19d8eb1dbeef544a8906": {
     "caption_original": "Ada pemandangan yang bikin seorang wisatawan asal Jepang terkejut saat berkunjung ke Taipei Main Station, Taiwan. Ia melihat banyak orang Indonesia duduk berkelompok di lantai stasiun sambil menunggu waktu.\n\nUnggahan tersebut viral hingga ditonton jutaan kali dan mengundang reaksi warganet Jepang. Pasalnya, kebiasaan duduk di lantai seperti itu dianggap nggak lazim di Jepang.\n\nsc/reddit.com",
