@@ -8709,13 +8709,18 @@
   },
   "d7ef5f94eabd09357419920222e47eff5bf9743c7a54057e2059a19da1030b72": {
     "caption_original": "Video pemanen madu asal Indonesia, @jajang_estiloe, menempati posisi teratas dalam “GoPro Top 5 Videos of 2026”. Rekamannya memperlihatkan aksi memanen madu langsung dari sarang lebah di atas pohon tinggi menggunakan GoPro HERO13 Black. Dari sudut pandang orang pertama, Jajang merekam proses yang penuh risiko karena harus berhadapan langsung dengan koloni lebah liar di tengah hutan. Aksi tersebut bersanding dengan empat video olahraga ekstrem lainnya, yakni ski salju, motocross, jetski, dan downhill. \n\nVia: GoPro",
+    "followup": "single",
     "headline": "Video pemanen madu asal Indonesia, menempati posisi teratas dalam “GoPro…",
+    "media_message_ids": [
+      772
+    ],
     "news_text": "Video pemanen madu asal Indonesia, menempati posisi teratas dalam “GoPro…\n🕒 2 jam yang lalu",
     "published_at": "2027-01-01T06:19:25+00:00",
     "shortcode": "DhpJI5-n6Uu",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhpJI5-n6Uu/",
-    "username": "kulturdomestik"
+    "username": "kulturdomestik",
+    "video_fallback": false
   },
   "d7fc3ae2fb7d651b0fb7c275b015d462dd35dd22804f1152c43095f89ed28a25": {
     "shortcode": "DhAYmh0zTAS",
