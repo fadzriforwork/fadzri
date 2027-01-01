@@ -5839,13 +5839,18 @@
   },
   "93612e29ac8547b08e0289a4af0095250897ff419de8db07e29304c2987da388": {
     "caption_original": "Berbagai adegan megah di film MCU ternyata terlihat jauh berbeda saat proses syuting berlangsung. \n\nBanyak pengambilan gambar dilakukan di depan latar green screen atau blue screen dengan properti fisik terbatas serta peralatan studio yang masih terlihat di sekitar set.\n\nUntuk kostum rumit maupun karakter digital, aktor kerap mengenakan setelan motion capture yang dilengkapi titik sensor gerak. \n\nPada adegan yang melibatkan karakter CGI berukuran kecil, pemeran pengganti berkostum hijau polos juga dipakai di lokasi sebagai acuan gerak dan arah pandang pemain lain. \n\nSeluruh latar kosong, kostum sensor, hingga properti sederhana tersebut kemudian diolah pada tahap pascaproduksi. \n\nDi tahap inilah tim efek visual membangun lingkungan sekitar, melapisi tubuh aktor dengan kostum atau zirah digital, menambahkan efek cahaya, serta memunculkan karakter CGI secara utuh.",
+    "followup": "single",
     "headline": "Berbagai adegan megah di film MCU ternyata terlihat jauh berbeda saat…",
+    "media_message_ids": [
+      766
+    ],
     "news_text": "Berbagai adegan megah di film MCU ternyata terlihat jauh berbeda saat…\n🕒 19 menit yang lalu",
     "published_at": "2027-01-01T06:00:02+00:00",
     "shortcode": "DhpG808Er7k",
-    "state": "media_sending",
+    "state": "complete",
     "url": "https://www.instagram.com/p/DhpG808Er7k/",
-    "username": "btgfeed"
+    "username": "btgfeed",
+    "video_fallback": false
   },
   "939f16b5f620e591054029ae29814c4b059749db0dfcf145f24f6560a7e6ae2b": {
     "shortcode": "DhNDc1jEmx1",
